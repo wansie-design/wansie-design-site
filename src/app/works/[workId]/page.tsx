@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 
-import { AppContainer } from "@/shared/layouts/app-container";
+import { Container } from "@/shared/design-system/container";
 
 interface Props {
   params: Promise<{ workId: string }>;
@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function Page() {
   return (
-    <AppContainer className="py-10">
+    <Container className="py-10">
       <h1>{`{WORKのタイトル}`}</h1>
-    </AppContainer>
+    </Container>
   );
 }

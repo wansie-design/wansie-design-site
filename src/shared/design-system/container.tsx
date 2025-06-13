@@ -1,15 +1,15 @@
 import { type ComponentPropsWithRef, type ElementType } from "react";
 
-import { cn } from "../design-system/lib/cn";
+import { cn } from "@/shared/design-system/lib/cn";
 
-export interface AppContainerProps extends ComponentPropsWithRef<"div"> {
+export interface ContainerProps extends ComponentPropsWithRef<"div"> {
   /**
    * @default "div"
    */
   as?: ElementType;
 }
 
-export function AppContainer(props: AppContainerProps) {
+export function Container(props: ContainerProps) {
   const { as: Component = "div", className, ...rest } = props;
 
   return (

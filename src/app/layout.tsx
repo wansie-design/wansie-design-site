@@ -1,4 +1,4 @@
-import "./globals.css";
+import "../shared/design-system/styles/globals.css";
 
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_JP } from "next/font/google";

@@ -1,4 +1,4 @@
-import "../src/app/globals.css";
+import "../src/shared/design-system/styles/globals.css";
 
 import type { Preview } from "@storybook/nextjs-vite";
 

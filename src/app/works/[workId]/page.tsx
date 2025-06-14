@@ -5,9 +5,6 @@ import { Container } from "@/shared/design-system/container";
 interface Props {
   params: Promise<{ workId: string }>;
 }
-export const metadata: Metadata = {
-  title: "WORKS | WANSIE DESIGN",
-};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars

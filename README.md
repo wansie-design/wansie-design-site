@@ -26,6 +26,8 @@ https://code.visualstudio.com/ からダウンロードしてください。
   - 自動修正（Autofix）に対応します。
 - `npm run format`
   - Prettierを実行してコードフォーマットを行います。
+- `npm run storybook`
+  - Storybookで作られたコンポーネントカタログを起動します。
 
 **その他のコマンド**
 

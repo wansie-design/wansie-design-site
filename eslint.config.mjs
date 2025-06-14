@@ -2,6 +2,7 @@ import { FlatCompat } from "@eslint/eslintrc";
 import prettierConfig from "eslint-config-prettier";
 import reactPlugin from "eslint-plugin-react";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
+import storybook from "eslint-plugin-storybook";
 import { dirname } from "path";
 import tseslint from "typescript-eslint";
 import { fileURLToPath } from "url";
@@ -74,10 +75,14 @@ const reactConfig = {
   },
 };
 
+// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+const storybookConfig = storybook.configs["flat/recommended"];
+
 export default tseslint.config(
   ...nextConfigs,
   prettierConfig,
   baseConfig,
   typescriptConfig,
   reactConfig,
+  storybookConfig,
 );

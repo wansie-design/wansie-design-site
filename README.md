@@ -37,3 +37,11 @@ https://code.visualstudio.com/ からダウンロードしてください。
 ## ドキュメント全般
 
 [このリポジトリの`docs`ディレクトリ](https://github.com/hasedev0001/wansie-design-site/tree/develop/docs)を参照してください。
+
+## GitHubの設定について
+
+Issue, プルリクエストに関わる設定値は次のようにしています。
+
+- プルリクエストのマージオプション: 3つとも有効（既定）。どれを選んでもOKです。
+- プルリクエストをマージした後の、自動ブランチ削除: ON
+- プルリクエストをマージした後の、関連Issueの自動クローズ: OFF

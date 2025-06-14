@@ -33,3 +33,7 @@ https://code.visualstudio.com/ からダウンロードしてください。
 
 - `npx tsc --noEmit`
   - TypeScriptの型チェックを行います。
+
+## ドキュメント全般
+
+[このリポジトリの`docs`ディレクトリ](https://github.com/hasedev0001/wansie-design-site/tree/develop/docs)を参照してください。

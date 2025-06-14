@@ -1,9 +1,21 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
+import { Inter, Noto_Sans_JP } from "next/font/google";
 
 import { Footer } from "@/layouts/footer";
 import { Header } from "@/layouts/header";
+import { cn } from "@/shared/design-system/lib/cn";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const notoSansJp = Noto_Sans_JP({
+  variable: "--font-noto-sans-jp",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "WANSIE DESIGN",
@@ -16,7 +28,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className="flex min-h-dvh flex-col">
+      <body
+        className={cn(
+          "flex min-h-dvh flex-col",
+          `${inter.variable} ${notoSansJp.variable} font-sans`,
+        )}
+      >
         <Header />
         <main>{children}</main>
         <Footer className="mt-auto" />

@@ -20,7 +20,7 @@ function PrimaryNavLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
       // TODO: font familyをMont（あるいはその他）にする
-      className="inline-flex h-6 items-center text-sm font-bold tracking-[0.05em] text-white underline-offset-4 hover:underline"
+      className="inline-flex h-6 items-center text-sm font-bold tracking-[0.05em] text-white underline-offset-4 outline-current hover:underline"
       href={href}
     >
       {label}
@@ -32,7 +32,7 @@ function SecondaryNavLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
       // TODO: デザイントークンを利用する
-      className="inline-flex h-6 items-center text-xs font-medium text-[#D9D9D9] underline-offset-4 hover:underline"
+      className="inline-flex h-6 items-center text-xs font-medium text-[#D9D9D9] underline-offset-4 outline-current hover:underline"
       href={href}
     >
       {label}

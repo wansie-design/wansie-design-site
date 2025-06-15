@@ -13,6 +13,6 @@ export function Container(props: ContainerProps) {
   const { as: Component = "div", className, ...rest } = props;
 
   return (
-    <Component className={cn("container mx-auto px-4", className)} {...rest} />
+    <Component className={cn("container mx-auto px-5", className)} {...rest} />
   );
 }

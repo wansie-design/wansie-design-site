@@ -17,7 +17,7 @@ export function ViewMoreButton(props: ViewMoreButtonProps) {
       className={cn(
         // TODO: デザイントークンを利用する
         // TODO: font familyをMont（あるいはその他）にする
-        "inline-flex h-6 cursor-pointer items-start border-b border-b-gray-300 text-xs leading-0 font-semibold outline-offset-2 outline-[#1F1F1F] transition-colors hover:border-b-[#000000] focus-visible:outline-2",
+        "inline-flex h-6 cursor-pointer items-start border-b border-b-gray-300 text-xs leading-0 font-semibold transition-colors hover:border-b-[#000000]",
         className,
       )}
       {...rest}

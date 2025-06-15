@@ -1,16 +1,11 @@
 import "../shared/design-system/styles/globals.css";
 
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_JP } from "next/font/google";
+import { Noto_Sans_JP } from "next/font/google";
 
 import { Footer } from "@/layouts/footer";
 import { Header } from "@/layouts/header";
 import { cn } from "@/shared/design-system/lib/cn";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
 
 const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -31,7 +26,7 @@ export default function RootLayout({
       <body
         className={cn(
           "flex min-h-dvh flex-col",
-          `${inter.variable} ${notoSansJp.variable} font-sans`,
+          `${notoSansJp.variable} font-sans`,
         )}
       >
         <Header />

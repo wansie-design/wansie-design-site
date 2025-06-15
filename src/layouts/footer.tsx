@@ -19,8 +19,7 @@ const secondaryNavItems = [
 function PrimaryNavLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
-      // TODO: font familyをMont（あるいはその他）にする
-      className="inline-flex h-6 items-center text-sm font-bold tracking-[0.05em] text-white underline-offset-4 outline-current hover:underline"
+      className="font-montserrat inline-flex h-6 items-center text-sm font-bold tracking-[0.05em] text-white underline-offset-4 outline-current hover:underline"
       href={href}
     >
       {label}
@@ -53,8 +52,7 @@ export function Footer(props: FooterProps) {
     >
       <Container>
         <div className="sm:flex sm:justify-between lg:items-center">
-          <div className="text-white">
-            {/* TODO: font familyをMont（あるいはその他）にする */}
+          <div className="font-montserrat text-white">
             <p className="text-3xl font-bold">WANSIE DESIGN</p>
             <p className="mt-1 text-sm">online for all brands.</p>
           </div>

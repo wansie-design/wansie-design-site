@@ -8,7 +8,7 @@ export function Header() {
   return (
     <Container
       as="header"
-      className="flex h-14 items-center justify-between bg-gray-100"
+      className="font-montserrat flex h-14 items-center justify-between bg-gray-100"
     >
       <div>
         <Link href="/">WANSIE DESIGN</Link>

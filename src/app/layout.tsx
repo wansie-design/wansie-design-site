@@ -1,7 +1,7 @@
 import "../shared/design-system/styles/globals.css";
 
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
+import { Montserrat, Noto_Sans_JP } from "next/font/google";
 
 import { Footer } from "@/layouts/footer";
 import { Header } from "@/layouts/header";
@@ -9,6 +9,11 @@ import { cn } from "@/shared/design-system/lib/cn";
 
 const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
+  subsets: ["latin"],
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
 });
 
@@ -26,7 +31,7 @@ export default function RootLayout({
       <body
         className={cn(
           "flex min-h-dvh flex-col",
-          `${notoSansJp.variable} font-sans`,
+          `${notoSansJp.variable} ${montserrat.variable} font-sans`,
         )}
       >
         <Header />

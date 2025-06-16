@@ -4,9 +4,8 @@ import { type ComponentPropsWithRef, type FC } from "react";
 import { cn } from "@/shared/design-system/lib/cn";
 
 export interface OutlinedButtonProps
-  extends Omit<ComponentPropsWithRef<"button">, "type" | "children"> {
+  extends Omit<ComponentPropsWithRef<"button">, "type"> {
   rightIcon: "arrow-right" | "arrow-down";
-  children: string;
   alignType: "left" | "center";
 }
 

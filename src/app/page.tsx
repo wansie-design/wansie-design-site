@@ -1,3 +1,4 @@
+import { ContactBanner } from "@/feature/contact/ui/contact-banner";
 import { HeadingLv1 } from "@/features/top-page/ui/heading";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
@@ -23,7 +24,7 @@ export default function Home() {
       <div className="flex h-[400px] items-center justify-center bg-gray-300 text-gray-600 md:h-[560px]">
         ヒーローヘッダーが入ります
       </div>
-      <Container className="py-20">
+      <Container className="pt-20 pb-24 md:pb-48">
         <HeadingLv1 bordered>ABOUT US</HeadingLv1>
         {mockContentLayout(5, cn("mt-12"))}
         <HeadingLv1 className="mt-32" bordered>
@@ -42,6 +43,7 @@ export default function Home() {
           <HeadingLv1 id="news">NEWS</HeadingLv1>
           {mockContentLayout(15, "w-[740px]")}
         </div>
+        <ContactBanner className="mx-auto mt-10 md:mt-20" />
       </Container>
     </>
   );

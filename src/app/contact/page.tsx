@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <PagePrimaryHeading>CONTACT</PagePrimaryHeading>
-      <Container className="py-20">
+      <Container className="pt-20 pb-20">
         <PlaceholderList>
           {Array.from({ length: 10 }).map((_, i) => (
             <Placeholder className="h-12" key={i}>

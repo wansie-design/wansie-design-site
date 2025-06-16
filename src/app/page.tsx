@@ -33,7 +33,9 @@ export default function Home() {
         SERVICE MENU
       </HeadingLv1>
       {mockContentLayout(5, cn("mt-14"))}
-      <HeadingLv1 className="mt-28 text-center">CLIENT</HeadingLv1>
+      <HeadingLv1 className="mt-28 text-center indent-[0.04em]">
+        CLIENT
+      </HeadingLv1>
       {mockContentLayout(5, cn("mt-5"))}
       <div className="mt-36 flex justify-between">
         <HeadingLv1 id="news">NEWS</HeadingLv1>

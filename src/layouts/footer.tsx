@@ -59,10 +59,6 @@ export function Footer(props: FooterProps) {
               画像とテキストが入ります
             </div>
           </div>
-
-          {/* <div className="mt-6 flex h-[355px] items-center justify-center bg-gray-300 text-gray-600 md:mt-11">
-            画像とテキストが入ります
-          </div> */}
         </Container>
       </div>
       <div

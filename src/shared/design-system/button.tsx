@@ -12,6 +12,7 @@ export function Button(props: ButtonProps) {
   return (
     <button
       className={cn(
+        // TODO: デザイントークンを利用する
         "h-16 cursor-pointer rounded-full border border-[#1F1F1F] bg-[#1F1F1F] px-6 text-lg font-medium text-white transition-colors hover:not-disabled:bg-white hover:not-disabled:text-[#1F1F1F] disabled:cursor-not-allowed disabled:opacity-30",
         className,
       )}

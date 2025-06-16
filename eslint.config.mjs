@@ -68,6 +68,8 @@ const reactConfig = {
     "react/prop-types": "off",
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-fragments.md
     "react/jsx-fragments": "error",
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/self-closing-comp.md
+    "react/self-closing-comp": "error",
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/function-component-definition.md
     "react/function-component-definition": "error",
     // https://typescript-eslint.io/rules/consistent-type-definitions/

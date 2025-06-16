@@ -2,6 +2,7 @@ import Link from "next/link";
 import { type ComponentPropsWithRef } from "react";
 
 import { Container } from "@/shared/design-system/container";
+import { Placeholder } from "@/shared/ui/placeholder";
 
 const primaryNavItems = [
   { href: "/works", label: "WORKS" },
@@ -52,12 +53,12 @@ export function Footer(props: FooterProps) {
             OUR OTHER SERVICE
           </h2>
           <div className="mx-auto mt-6 flex max-w-[1080px] flex-col justify-between gap-y-5 md:mt-11 md:flex-row md:gap-y-0">
-            <div className="flex h-[355px] items-center justify-center bg-gray-300 text-gray-600 md:mt-11 md:w-[457px]">
+            <Placeholder className="h-[355px] md:mt-11 md:w-[457px]">
               画像とテキストが入ります
-            </div>
-            <div className="flex h-[355px] items-center justify-center bg-gray-300 text-gray-600 md:mt-11 md:w-[457px]">
+            </Placeholder>
+            <Placeholder className="h-[355px] md:mt-11 md:w-[457px]">
               画像とテキストが入ります
-            </div>
+            </Placeholder>
           </div>
         </Container>
       </div>

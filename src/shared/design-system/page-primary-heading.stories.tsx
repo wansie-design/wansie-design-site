@@ -5,7 +5,6 @@ import { PagePrimaryHeading } from "./page-primary-heading";
 const meta = {
   title: "design-system/PagePrimaryHeading",
   component: PagePrimaryHeading,
-  // parameters: { layout: "centered" },
   argTypes: {
     style: { control: "object" },
   },
@@ -25,6 +24,6 @@ export const Default: Story = {
 export const WithBackgroundImage: Story = {
   args: {
     children: "LOREM IPSUM",
-    backgroundImgUrl: "/images/example-human.png",
+    backgroundImgUrl: "/images/heading-bg-human-and-clothes.png",
   },
 };

@@ -1,23 +1,21 @@
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
+import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";
 
 import { HeadingLv1 } from "./feature/top-page/ui/heading";
 
 const mockContentLayout = (n: number, className?: string) => (
-  <div className={cn("flex flex-col gap-y-1", className)}>
+  <PlaceholderList className={className}>
     {Array.from({ length: n }).map((_, i) => {
       const num = i + 1;
 
       return (
-        <div
-          key={i}
-          className="flex h-12 items-center justify-center bg-gray-300 text-gray-600"
-        >
+        <Placeholder key={i} className="h-12 bg-gray-300 text-gray-600">
           Dummy content ({num} / {n})
-        </div>
+        </Placeholder>
       );
     })}
-  </div>
+  </PlaceholderList>
 );
 
 export default function Home() {
@@ -26,7 +24,7 @@ export default function Home() {
       <div className="flex h-[400px] items-center justify-center bg-gray-300 text-gray-600 md:h-[560px]">
         ヒーローヘッダーが入ります
       </div>
-      <Container className="py-10">
+      <Container className="py-20">
         <HeadingLv1 bordered>ABOUT US</HeadingLv1>
         {mockContentLayout(5, cn("mt-12"))}
         <HeadingLv1 className="mt-32" bordered>

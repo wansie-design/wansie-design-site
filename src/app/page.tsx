@@ -1,8 +1,7 @@
+import { HeadingLv1 } from "@/features/top-page/ui/heading";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";
-
-import { HeadingLv1 } from "./feature/top-page/ui/heading";
 
 const mockContentLayout = (n: number, className?: string) => (
   <PlaceholderList className={className}>

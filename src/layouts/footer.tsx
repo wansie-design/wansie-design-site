@@ -2,7 +2,6 @@ import Link from "next/link";
 import { type ComponentPropsWithRef } from "react";
 
 import { Container } from "@/shared/design-system/container";
-import { cn } from "@/shared/design-system/lib/cn";
 
 const primaryNavItems = [
   { href: "/works", label: "WORKS" },
@@ -42,29 +41,58 @@ function SecondaryNavLink({ href, label }: { href: string; label: string }) {
 export type FooterProps = Omit<ComponentPropsWithRef<"footer">, "children">;
 
 export function Footer(props: FooterProps) {
-  const { className, ...rest } = props;
-
   return (
-    <footer
-      // TODO: デザイントークンを利用する
-      className={cn("bg-[#676565] pt-8 pb-7 md:pt-[4.5rem]", className)}
-      {...rest}
-    >
-      <Container>
-        <div className="sm:flex sm:justify-between lg:items-center">
-          <div className="font-montserrat text-white">
-            <p className="text-3xl font-bold">WANSIE DESIGN</p>
-            <p className="mt-1 text-sm">online for all brands.</p>
+    <footer {...props}>
+      <div
+        // TODO: デザイントークンを利用する
+        className="bg-[#3E3E3E] py-12 md:py-28"
+      >
+        <Container>
+          <h2 className="font-montserrat text-center text-2xl font-bold text-white sm:text-3xl md:text-[2.5rem]">
+            OUR OTHER SERVICE
+          </h2>
+          <div className="mx-auto mt-6 flex max-w-[1080px] flex-col justify-between gap-y-5 md:mt-11 md:flex-row md:gap-y-0">
+            <div className="flex h-[355px] items-center justify-center bg-gray-300 text-gray-600 md:mt-11 md:w-[457px]">
+              画像とテキストが入ります
+            </div>
+            <div className="flex h-[355px] items-center justify-center bg-gray-300 text-gray-600 md:mt-11 md:w-[457px]">
+              画像とテキストが入ります
+            </div>
           </div>
-          <div className="mt-8 flex gap-x-10 sm:mt-0 lg:hidden">
-            <ul className="flex flex-col gap-y-1.5">
+        </Container>
+      </div>
+      <div
+        // TODO: デザイントークンを利用する
+        className="bg-[#676565] pt-8 pb-7 md:pt-[4.5rem]"
+      >
+        <Container>
+          <div className="sm:flex sm:justify-between lg:items-center">
+            <div className="font-montserrat text-white">
+              <p className="text-2xl font-bold md:text-3xl">WANSIE DESIGN</p>
+              <p className="mt-1 text-sm">online for all brands.</p>
+            </div>
+            <div className="mt-8 flex gap-x-10 sm:mt-0 lg:hidden">
+              <ul className="flex flex-col gap-y-1.5">
+                {primaryNavItems.map(({ href, label }) => (
+                  <li key={href}>
+                    <PrimaryNavLink href={href} label={label} />
+                  </li>
+                ))}
+              </ul>
+              <ul className="flex flex-col gap-y-1.5">
+                {secondaryNavItems.map(({ href, label }) => (
+                  <li key={href}>
+                    <SecondaryNavLink href={href} label={label} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ul className="hidden lg:flex lg:items-center lg:gap-x-7">
               {primaryNavItems.map(({ href, label }) => (
                 <li key={href}>
                   <PrimaryNavLink href={href} label={label} />
                 </li>
               ))}
-            </ul>
-            <ul className="flex flex-col gap-y-1.5">
               {secondaryNavItems.map(({ href, label }) => (
                 <li key={href}>
                   <SecondaryNavLink href={href} label={label} />
@@ -72,23 +100,11 @@ export function Footer(props: FooterProps) {
               ))}
             </ul>
           </div>
-          <ul className="hidden lg:flex lg:items-center lg:gap-x-7">
-            {primaryNavItems.map(({ href, label }) => (
-              <li key={href}>
-                <PrimaryNavLink href={href} label={label} />
-              </li>
-            ))}
-            {secondaryNavItems.map(({ href, label }) => (
-              <li key={href}>
-                <SecondaryNavLink href={href} label={label} />
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="text-2xs mt-11 text-center text-white">
-          &copy; mid inc. All rights reserved.
-        </p>
-      </Container>
+          <p className="text-2xs mt-11 text-center text-white">
+            &copy; mid inc. All rights reserved.
+          </p>
+        </Container>
+      </div>
     </footer>
   );
 }

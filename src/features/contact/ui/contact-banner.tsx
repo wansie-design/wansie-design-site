@@ -4,7 +4,7 @@ import { type ComponentPropsWithRef } from "react";
 import { ButtonLink } from "@/shared/design-system/button";
 import { cn } from "@/shared/design-system/lib/cn";
 
-import { BringPowerToYourBrandsLogo } from "./assets/bring-power-to-your-brands-logo";
+import { BringPowerToYourBrandsLogo } from "./bring-power-to-your-brands-logo";
 
 export function ContactBanner({
   className,

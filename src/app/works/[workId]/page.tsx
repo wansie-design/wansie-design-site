@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 
-import { ContactBanner } from "@/feature/contact/ui/contact-banner";
+import { ContactBanner } from "@/features/contact/ui/contact-banner";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
 import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";

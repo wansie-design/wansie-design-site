@@ -1,4 +1,4 @@
-import { ContactBanner } from "@/feature/contact/ui/contact-banner";
+import { ContactBanner } from "@/features/contact/ui/contact-banner";
 import { HeadingLv1 } from "@/features/top-page/ui/heading";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";

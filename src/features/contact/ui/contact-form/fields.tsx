@@ -5,7 +5,7 @@ import { type ComponentPropsWithRef, useState } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
 
-export function FormLabel(props: ComponentPropsWithRef<"label">) {
+export function FieldLabel(props: ComponentPropsWithRef<"label">) {
   const { className, ...rest } = props;
 
   return (
@@ -21,20 +21,17 @@ export function FormLabel(props: ComponentPropsWithRef<"label">) {
 
 // ----------------------------------------
 
-export interface TextFieldProps extends ComponentPropsWithRef<"input"> {
-  isError?: boolean;
-}
-
-export function TextField(props: TextFieldProps) {
-  const { isError, className, ...rest } = props;
-
+export function TextField({
+  className,
+  ...rest
+}: ComponentPropsWithRef<"input">) {
   return (
     <input
       type="text"
       className={cn(
         // TODO: デザイントークンを利用する
-        "h-[3.125rem] rounded-full border border-[#B6B6B6] px-6 text-sm tracking-[0.25em] transition-[color,box-shadow] placeholder:text-[#848484]",
-        isError && "border-red-600 bg-red-50",
+        "h-[3.125rem] rounded-full border border-[#B6B6B6] px-6 text-sm tracking-[0.25em] transition-colors placeholder:text-[#848484]",
+        "[[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
         className,
       )}
       {...rest}
@@ -44,19 +41,16 @@ export function TextField(props: TextFieldProps) {
 
 // ----------------------------------------
 
-export interface TextareaFieldProps extends ComponentPropsWithRef<"textarea"> {
-  isError?: boolean;
-}
-
-export function TextareaField(props: TextareaFieldProps) {
-  const { isError, className, ...rest } = props;
-
+export function TextareaField({
+  className,
+  ...rest
+}: ComponentPropsWithRef<"textarea">) {
   return (
     <textarea
       className={cn(
         // TODO: デザイントークンを利用する
         "block rounded-[1.25rem] border border-[#B6B6B6] px-6 py-4 text-sm leading-[1.6] tracking-[0.25em] transition-colors placeholder:text-[#848484]",
-        isError && "border-red-600 bg-red-50",
+        "[[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
         className,
       )}
       {...rest}
@@ -77,14 +71,12 @@ export interface SelectOption {
 
 export interface SelectFieldProps
   extends Omit<ComponentPropsWithRef<"select">, "children"> {
-  options: SelectOption[];
+  options: readonly SelectOption[];
   placeholder?: string;
-  isError?: boolean;
 }
 
 export function SelectField(props: SelectFieldProps) {
-  const { options, placeholder, isError, value, onChange, className, ...rest } =
-    props;
+  const { options, placeholder, value, onChange, className, ...rest } = props;
   const initialValue = useInitialValue(value);
   const [changed, setChanged] = useState(false);
 
@@ -101,8 +93,8 @@ export function SelectField(props: SelectFieldProps) {
         className={cn(
           // TODO: デザイントークンを利用する
           "h-[3.125rem] appearance-none rounded-full border border-[#B6B6B6] px-6 text-sm tracking-[0.25em] transition-colors [-webkit-appearance:none]",
-          !initialValue && !changed && "text-[#848484]",
-          isError && "border-red-600 bg-red-50",
+          placeholder && !initialValue && !changed && "text-[#848484]",
+          "[[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
           className,
         )}
         {...rest}
@@ -126,12 +118,32 @@ export function SelectField(props: SelectFieldProps) {
 
 // ----------------------------------------
 
-export function FormErrorText(props: ComponentPropsWithRef<"p">) {
+export function FieldDescription(props: ComponentPropsWithRef<"p">) {
   const { className, ...rest } = props;
 
   return (
     <p
-      className={cn("text-xs tracking-[0.15em] text-red-600", className)}
+      // TODO: デザイントークンを利用する
+      className={cn(
+        "text-xs leading-[1.6] tracking-[0.15em] text-[#808080]",
+        className,
+      )}
+      {...rest}
+    />
+  );
+}
+
+// ----------------------------------------
+
+export function FieldErrorText(props: ComponentPropsWithRef<"p">) {
+  const { className, ...rest } = props;
+
+  return (
+    <p
+      className={cn(
+        "text-xs leading-[1.6] tracking-[0.15em] text-red-600",
+        className,
+      )}
       {...rest}
     />
   );

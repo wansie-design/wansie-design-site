@@ -1,8 +1,10 @@
 import { type Metadata } from "next";
 
+import { ContactForm } from "@/features/contact/ui/contact-form";
+import { TextAnchor } from "@/features/contact/ui/text-anchor";
+import { BackButton } from "@/shared/design-system/back-button";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
-import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";
 
 export const metadata: Metadata = {
   title: "CONTACT | WANSIE DESIGN",
@@ -12,14 +14,27 @@ export default function Page() {
   return (
     <>
       <PagePrimaryHeading>CONTACT</PagePrimaryHeading>
-      <Container className="pt-20 pb-20">
-        <PlaceholderList>
-          {Array.from({ length: 10 }).map((_, i) => (
-            <Placeholder className="h-12" key={i}>
-              ここにコンテンツが入ります。
-            </Placeholder>
-          ))}
-        </PlaceholderList>
+      <Container className="pt-12 pb-24 md:pt-24 md:pb-48">
+        <div className="space-y-2 leading-[1.6] md:space-y-0 md:text-center">
+          <p>
+            Wansie
+            Designへのお問い合わせは、必要事項を入力の上、下記フォームよりお願いいたします。
+          </p>
+          <p>
+            <TextAnchor target="_blank" href="https://wansie.tokyo/uniform/">
+              Wansie Uniform
+            </TextAnchor>
+            や、
+            <TextAnchor target="_blank" href="https://mid-group.co/">
+              株式会社mid
+            </TextAnchor>
+            へのお問い合わせは、お手数ですが各サイトよりお願いいたします。
+          </p>
+        </div>
+        <ContactForm className="mt-14 md:mt-16" />
+        <div className="mt-14 flex justify-center md:mt-28">
+          <BackButton />
+        </div>
       </Container>
     </>
   );

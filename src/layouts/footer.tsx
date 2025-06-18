@@ -19,7 +19,7 @@ const secondaryNavItems = [
 function PrimaryNavLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
-      className="font-montserrat inline-flex h-6 items-center text-sm font-bold tracking-[0.05em] text-white underline-offset-4 outline-current hover:underline"
+      className="inline-flex h-6 items-center text-sm font-bold tracking-[0.05em] text-white underline-offset-4 outline-current hover:underline"
       href={href}
     >
       {label}
@@ -49,7 +49,7 @@ export function Footer(props: FooterProps) {
         className="bg-[#3E3E3E] py-12 md:py-28"
       >
         <Container>
-          <h2 className="font-montserrat text-center text-2xl font-bold text-white sm:text-3xl md:text-[2.5rem]">
+          <h2 className="text-center text-2xl font-bold text-white sm:text-3xl md:text-[2.5rem]">
             OUR OTHER SERVICE
           </h2>
           <div className="mx-auto mt-6 flex max-w-[1080px] flex-col justify-between gap-y-5 md:mt-11 md:flex-row md:gap-y-0">
@@ -68,7 +68,7 @@ export function Footer(props: FooterProps) {
       >
         <Container>
           <div className="sm:flex sm:justify-between lg:items-center">
-            <div className="font-montserrat text-white">
+            <div className="text-white">
               <p className="text-2xl font-bold md:text-3xl">WANSIE DESIGN</p>
               <p className="mt-1 text-sm">online for all brands.</p>
             </div>

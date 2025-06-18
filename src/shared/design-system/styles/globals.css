@@ -16,9 +16,8 @@
   --color-foreground: var(--foreground);
 
   --font-sans:
-    var(--font-noto-sans-jp), "Helvetica Neue", Arial,
+    "Helvetica Neue", Arial, var(--font-noto-sans-jp),
     "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "sans-serif";
-  --font-montserrat: var(--font-montserrat), "sans-serif";
 
   --text-2xs: 0.625rem;
 }

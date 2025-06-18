@@ -25,7 +25,7 @@ export function OutlinedButton(props: OutlinedButtonProps) {
         // TODO: デザイントークンを利用する
         alignType === "left" && "leading-0",
         alignType === "center" && "relative",
-        "font-montserrat inline-flex h-6 cursor-pointer items-start border-b border-b-gray-300 text-xs font-semibold transition-colors hover:border-b-[#000000]",
+        "inline-flex h-6 cursor-pointer items-start border-b border-b-gray-300 text-xs font-semibold transition-colors hover:border-b-[#000000]",
         className,
       )}
       {...rest}

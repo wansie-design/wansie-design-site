@@ -16,7 +16,7 @@ export function HeadingLv1(props: HeadingLv1Props) {
     <h2
       // TODO: デザイントークンを利用する
       className={cn(
-        "font-montserrat text-3xl font-bold tracking-[0.04em] sm:text-4xl md:text-[3.25rem]",
+        "text-3xl font-bold tracking-[0.04em] sm:text-4xl md:text-[3.25rem]",
         bordered && "block border-t border-t-[#000000] pt-4",
         className,
       )}

@@ -19,6 +19,7 @@
   --font-sans:
     "Helvetica Neue", Arial, var(--font-noto-sans-jp),
     "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "sans-serif";
+  --font-dm-serif-text: var(--font-dm-serif-text);
 
   /* 2xsだけフォントサイズを追加 */
   /* line-heightはすべて1.6に上書き */

@@ -1,4 +1,6 @@
 import { ContactBanner } from "@/features/contact/ui/contact-banner";
+import { serviceItems } from "@/features/service/data";
+import { ServiceCardGrid } from "@/features/service/ui/service-card";
 import { HeadingLv1 } from "@/features/top-page/ui/heading";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
@@ -34,7 +36,12 @@ export default function Home() {
         <HeadingLv1 className="mt-48" id="service-menu" bordered>
           SERVICE MENU
         </HeadingLv1>
-        {mockContentLayout(5, cn("mt-14"))}
+        <p className="mt-5 text-sm">
+          ブランドやプロダクトの立ち上げ・発信に必要なクリエイティブとシステム開発をワンストップで対応しています。
+          <br />
+          ロゴやWEBサイトの制作、EC構築、CMS開発、SNS運用設計など、幅広い領域をカバー。
+        </p>
+        <ServiceCardGrid className="mt-14" items={serviceItems} />
         <HeadingLv1 className="mt-28 text-center indent-[0.04em]">
           CLIENT
         </HeadingLv1>

@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --line-height: 1.6;
 }
 
 @theme inline {
@@ -19,12 +20,42 @@
     "Helvetica Neue", Arial, var(--font-noto-sans-jp),
     "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "sans-serif";
 
+  /* 2xsだけフォントサイズを追加 */
+  /* line-heightはすべて1.6に上書き */
   --text-2xs: 0.625rem;
+  --text-2xs--line-height: var(--line-height);
+  --text-xs: 0.75rem;
+  --text-xs--line-height: var(--line-height);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: var(--line-height);
+  --text-base: 1rem;
+  --text-base--line-height: var(--line-height);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: var(--line-height);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: var(--line-height);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: var(--line-height);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: var(--line-height);
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: var(--line-height);
+  --text-5xl: 3rem;
+  --text-5xl--line-height: var(--line-height);
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: var(--line-height);
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: var(--line-height);
+  --text-8xl: 6rem;
+  --text-8xl--line-height: var(--line-height);
+  --text-9xl: 8rem;
+  --text-9xl--line-height: var(--line-height);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  line-height: var(--line-height);
 }
 
 @layer base {

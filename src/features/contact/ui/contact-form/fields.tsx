@@ -49,7 +49,7 @@ export function TextareaField({
     <textarea
       className={cn(
         // TODO: デザイントークンを利用する
-        "block rounded-[1.25rem] border border-[#B6B6B6] px-6 py-4 text-sm leading-[1.6] tracking-[0.25em] transition-colors placeholder:text-[#848484]",
+        "block rounded-[1.25rem] border border-[#B6B6B6] px-6 py-4 text-sm tracking-[0.25em] transition-colors placeholder:text-[#848484]",
         "[[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
         className,
       )}
@@ -124,10 +124,7 @@ export function FieldDescription(props: ComponentPropsWithRef<"p">) {
   return (
     <p
       // TODO: デザイントークンを利用する
-      className={cn(
-        "text-xs leading-[1.6] tracking-[0.15em] text-[#808080]",
-        className,
-      )}
+      className={cn("text-xs tracking-[0.15em] text-[#808080]", className)}
       {...rest}
     />
   );
@@ -140,10 +137,7 @@ export function FieldErrorText(props: ComponentPropsWithRef<"p">) {
 
   return (
     <p
-      className={cn(
-        "text-xs leading-[1.6] tracking-[0.15em] text-red-600",
-        className,
-      )}
+      className={cn("text-xs tracking-[0.15em] text-red-600", className)}
       {...rest}
     />
   );

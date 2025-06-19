@@ -1,7 +1,7 @@
 import "../shared/design-system/styles/globals.css";
 
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
+import { DM_Serif_Text, Noto_Sans_JP } from "next/font/google";
 
 import { Footer } from "@/layouts/footer";
 import { Header } from "@/layouts/header";
@@ -10,6 +10,13 @@ import { cn } from "@/shared/design-system/lib/cn";
 const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
   subsets: ["latin"],
+});
+
+const dmSerifText = DM_Serif_Text({
+  variable: "--font-dm-serif-text",
+  weight: "400",
+  subsets: ["latin"],
+  fallback: ["serif"],
 });
 
 export const metadata: Metadata = {
@@ -26,7 +33,7 @@ export default function RootLayout({
       <body
         className={cn(
           "flex min-h-dvh flex-col",
-          `${notoSansJp.variable} font-sans`,
+          `${notoSansJp.variable} ${dmSerifText.variable} font-sans`,
         )}
       >
         <Header />

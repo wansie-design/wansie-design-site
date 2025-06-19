@@ -15,7 +15,7 @@ export default function Page() {
     <>
       <PagePrimaryHeading>CONTACT</PagePrimaryHeading>
       <Container className="pt-12 pb-24 md:pt-24 md:pb-48">
-        <div className="space-y-2 leading-[1.6] md:space-y-0 md:text-center">
+        <div className="space-y-2 md:space-y-0 md:text-center">
           <p>
             Wansie
             Designへのお問い合わせは、必要事項を入力の上、下記フォームよりお願いいたします。

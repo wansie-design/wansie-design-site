@@ -15,7 +15,7 @@ export default function NotFound() {
           strokeWidth={1.5}
           color="var(--color-gray-300)"
         />
-        <div className="mt-8 space-y-2.5 leading-[1.6] sm:text-center">
+        <div className="mt-8 space-y-2.5 sm:text-center">
           <p>申し訳ありませんが、お探しのページは見つかりませんでした。</p>
           <p>ページが移動・削除されたか、URLが間違っている可能性があります。</p>
         </div>

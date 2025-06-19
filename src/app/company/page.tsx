@@ -44,7 +44,7 @@ function CompanyInfoList({ records, className }: CompanyInfoListProps) {
   return (
     <dl
       className={cn(
-        "space-y-5 text-xs leading-[1.6] tracking-[0.25em] md:space-y-10",
+        "space-y-5 text-xs tracking-[0.25em] md:space-y-10",
         className,
       )}
     >

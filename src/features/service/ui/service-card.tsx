@@ -1,5 +1,3 @@
-import { type CSSProperties } from "react";
-
 import { cn } from "@/shared/design-system/lib/cn";
 
 function leftFillNum(num: number, targetLength: number) {
@@ -33,8 +31,10 @@ export interface ServiceCardGridProps {
 export function ServiceCardGrid({ className, items }: ServiceCardGridProps) {
   return (
     <div
-      className={cn("flex flex-wrap justify-between gap-y-7", className)}
-      style={{ "--gutter": "calc(var(--spacing)*4)" } as CSSProperties}
+      className={cn(
+        "grid gap-x-4 gap-y-7 md:grid-cols-2 md:grid-rows-3 lg:grid-cols-3 lg:grid-rows-2",
+        className,
+      )}
     >
       {items.map(
         ({
@@ -47,11 +47,7 @@ export function ServiceCardGrid({ className, items }: ServiceCardGridProps) {
         }) => (
           <div
             key={no}
-            className={cn(
-              "bg-[#F1F0EA] px-4 pt-4 pb-8 sm:px-7 sm:pt-7 sm:pb-14",
-              "md:w-[calc(calc(100%/2)-calc(var(--gutter)*1))]",
-              "lg:w-[calc(calc(100%/3)-calc(var(--gutter)*2))]",
-            )}
+            className="bg-[#F1F0EA] px-4 pt-4 pb-8 sm:px-7 sm:pt-7 sm:pb-14"
           >
             <div className="relative flex h-8 items-center">
               <hr className="w-full" />

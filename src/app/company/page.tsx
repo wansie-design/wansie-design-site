@@ -15,28 +15,20 @@ const companyRecords = [
   { title: "代表", description: "代表取締役社長 廣田将大", position: "left" },
   {
     title: "住所",
-    // TODO: 文言確認
-    description: `株式東京都新宿区新宿5-11-25\nアソルティ新宿五丁目ビル 201`,
+    description: `東京都新宿区新宿5-11-25\nアソルティ新宿五丁目ビル 201`,
     position: "left",
-    className: cn("md:h-20"),
   },
   { title: "資本金", description: "1,735万円", position: "right" },
   { title: "電話番号", description: "03-6869-7785", position: "right" },
   {
     title: "主要取引",
-    // TODO: 文言確認
-    description: `銀行さわやか信用金庫\n新宿西支店\n楽天銀行 第二営業支店`,
+    description: `さわやか信用金庫 新宿西支店\n楽天銀行 第二営業支店`,
     position: "right",
-    className: cn("md:h-20"),
   },
 ] as const;
 
 interface CompanyInfoListProps {
-  records: ReadonlyArray<{
-    title: string;
-    description: string;
-    className?: string;
-  }>;
+  records: ReadonlyArray<{ title: string; description: string }>;
   className?: string;
 }
 
@@ -51,11 +43,8 @@ function CompanyInfoList({ records, className }: CompanyInfoListProps) {
       {records.map((record) => (
         <div
           key={record.title}
-          className={cn(
-            // TODO: デザイントークンを利用する
-            "flex border-b border-[#B6B6B6] pb-5 md:pb-10",
-            record.className,
-          )}
+          // TODO: デザイントークンを利用する
+          className="flex border-b border-[#B6B6B6] pb-5 md:pb-10"
         >
           <dt className="w-28 text-left align-top font-normal">
             {record.title}

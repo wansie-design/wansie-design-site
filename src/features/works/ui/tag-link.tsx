@@ -20,7 +20,7 @@ export function TagLink(props: TagLinkProps) {
   return (
     <Link
       className={cn(
-        "text-2xs inline-flex h-6 cursor-pointer items-center justify-center rounded-full border px-2.5 indent-[0.1em] font-bold tracking-[0.1em] text-[#000000] transition-colors",
+        "text-2xs inline-flex h-6 cursor-pointer items-center justify-center rounded-full px-2.5 indent-[0.1em] font-bold tracking-[0.1em] text-[#000000] transition-colors",
         variantClasses[variant],
         className,
       )}

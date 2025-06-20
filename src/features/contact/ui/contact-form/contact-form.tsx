@@ -1,13 +1,14 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type ComponentPropsWithRef } from "react";
+import { type ComponentPropsWithRef, useState } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 
 import { Button } from "@/shared/design-system/button";
 import { cn } from "@/shared/design-system/lib/cn";
 
 import { TextAnchor } from "../text-anchor";
+import { ErrorAlert } from "./error-alert";
 import {
   FieldDescription,
   FieldErrorText,
@@ -55,10 +56,19 @@ export function ContactForm({ className }: { className?: string }) {
     },
   });
 
+  const [submitFailure, setSubmitFailure] = useState(false);
+
   const onSubmit: SubmitHandler<ContactFormValues> = async () => {
     await new Promise((resolve) => setTimeout(resolve, 700));
+    const IS_SUCCESS = false;
+    if (!IS_SUCCESS) {
+      setSubmitFailure(true);
+      return;
+    }
 
-    // TODO: 送信後のフィードバック方法を検討
+    setSubmitFailure(false);
+
+    // TODO: 送信成功後のフィードバック方法を検討
     alert("お問い合わせを送信しました");
   };
 
@@ -244,6 +254,12 @@ export function ContactForm({ className }: { className?: string }) {
           </TextAnchor>
           に同意したものとみなされます。
         </p>
+
+        {submitFailure && (
+          <div className="mt-20 flex justify-center">
+            <ErrorAlert />
+          </div>
+        )}
 
         <div className="mt-20 flex justify-center">
           <Button

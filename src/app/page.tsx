@@ -2,6 +2,9 @@ import { ContactBanner } from "@/features/contact/ui/contact-banner";
 import { serviceItems } from "@/features/service/data";
 import { ServiceCardGrid } from "@/features/service/ui/service-card";
 import { HeadingLv1 } from "@/features/top-page/ui/heading";
+import { CategoryHeading } from "@/features/works/ui/category-heading";
+import { WorkCard, WorkCardGrid } from "@/features/works/ui/work-card";
+import { WorkSummary } from "@/features/works/ui/work-summary";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";
@@ -27,29 +30,128 @@ export default function Home() {
         ヒーローヘッダーが入ります
       </div>
       <Container className="pt-20 pb-24 md:pb-48">
-        <HeadingLv1 bordered>ABOUT US</HeadingLv1>
-        {mockContentLayout(5, cn("mt-12"))}
-        <HeadingLv1 className="mt-32" bordered>
-          WORKS
-        </HeadingLv1>
-        {mockContentLayout(5, cn("mt-12"))}
-        <HeadingLv1 className="mt-48" id="service-menu" bordered>
-          SERVICE MENU
-        </HeadingLv1>
-        <p className="mt-5 text-sm">
-          ブランドやプロダクトの立ち上げ・発信に必要なクリエイティブとシステム開発をワンストップで対応しています。
-          <br />
-          ロゴやWEBサイトの制作、EC構築、CMS開発、SNS運用設計など、幅広い領域をカバー。
-        </p>
-        <ServiceCardGrid className="mt-14" items={serviceItems} />
-        <HeadingLv1 className="mt-28 text-center indent-[0.04em]">
-          CLIENT
-        </HeadingLv1>
-        {mockContentLayout(5, cn("mt-5"))}
-        <div className="mt-36 flex justify-between">
+        <section>
+          <HeadingLv1 bordered>ABOUT US</HeadingLv1>
+          {mockContentLayout(5, cn("mt-12"))}
+        </section>
+
+        <section className="mt-32">
+          <HeadingLv1 bordered>WORKS</HeadingLv1>
+          <section className="mt-5 sm:mt-12">
+            <CategoryHeading no={1}>Branding Design</CategoryHeading>
+            <WorkSummary
+              className="mt-5"
+              description={
+                <>
+                  ブランドの“想い”を可視化し、世界観を一貫して伝えるためのデザインを提案しています。
+                  <br className="hidden lg:inline" />
+                  ロゴやサイト、グラフィックなど、ブランドの核となる表現を丁寧に設計・制作します。
+                </>
+              }
+            />
+            <WorkCardGrid className="mt-9">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <WorkCard
+                  key={i}
+                  href="/"
+                  thumbnailSrc="/images/example-website@2x.png"
+                  title="XiT様リクルートサイト構築"
+                  companyName="XiT Inc."
+                  keywords={[
+                    { href: "/works", label: "UNIFORM" },
+                    { href: "/works", label: "CORPORATE" },
+                    { href: "/works", label: "RECRUIT" },
+                  ]}
+                />
+              ))}
+            </WorkCardGrid>
+          </section>
+
+          <section className="mt-5 sm:mt-12">
+            <CategoryHeading no={2}>Online Commerce</CategoryHeading>
+            <WorkSummary
+              className="mt-5"
+              description={
+                <>
+                  商品やブランドの魅力を“売れる仕組み”としてオンライン上に構築。
+                  <br className="hidden lg:inline" />
+                  EC立ち上げからCMS開発、運用導線までを設計し、使いやすさと発信力を両立した販売環境を整えます。
+                </>
+              }
+            />
+            <WorkCardGrid className="mt-9">
+              {Array.from({ length: 2 }).map((_, i) => (
+                <WorkCard
+                  key={i}
+                  href="/"
+                  thumbnailSrc="/images/example-website@2x.png"
+                  title="大手化粧品メーカー様"
+                  companyName="GOODBOY Inc."
+                  keywords={[
+                    { href: "/", label: "UNIFORM" },
+                    { href: "/", label: "CORPORATE" },
+                    { href: "/", label: "RECRUIT" },
+                  ]}
+                />
+              ))}
+            </WorkCardGrid>
+          </section>
+
+          <section className="mt-5 sm:mt-12">
+            <CategoryHeading no={3}>Web Communication</CategoryHeading>
+            <WorkSummary
+              className="mt-5"
+              description={
+                <>
+                  SNSをはじめとしたオンラインでの発信を、ブランドの声として丁寧に設計・運用。
+                  <br className="hidden lg:inline" />
+                  “誰に、何を、どう届けるか”を整理し、継続的に伝わる仕組みを伴走型で支援しています。
+                </>
+              }
+            />
+            <WorkCardGrid className="mt-9">
+              {Array.from({ length: 1 }).map((_, i) => (
+                <WorkCard
+                  key={i}
+                  href="/"
+                  thumbnailSrc="/images/example-website@2x.png"
+                  title="XiT様リクルートサイト構築"
+                  companyName="XiT Inc."
+                  keywords={[
+                    { href: "/", label: "UNIFORM" },
+                    { href: "/", label: "CORPORATE" },
+                    { href: "/", label: "RECRUIT" },
+                  ]}
+                />
+              ))}
+            </WorkCardGrid>
+          </section>
+        </section>
+
+        <section className="mt-48">
+          <HeadingLv1 id="service-menu" bordered>
+            SERVICE MENU
+          </HeadingLv1>
+          <p className="mt-5 text-sm">
+            ブランドやプロダクトの立ち上げ・発信に必要なクリエイティブとシステム開発をワンストップで対応しています。
+            <br />
+            ロゴやWEBサイトの制作、EC構築、CMS開発、SNS運用設計など、幅広い領域をカバー。
+          </p>
+          <ServiceCardGrid className="mt-14" items={serviceItems} />
+        </section>
+
+        <section className="mt-28">
+          <HeadingLv1 className="text-center indent-[0.04em]">
+            CLIENT
+          </HeadingLv1>
+          {mockContentLayout(5, cn("mt-5"))}
+        </section>
+
+        <section className="mt-36 flex justify-between">
           <HeadingLv1 id="news">NEWS</HeadingLv1>
           {mockContentLayout(15, "w-[740px]")}
-        </div>
+        </section>
+
         <ContactBanner className="mx-auto mt-10 md:mt-20" />
       </Container>
     </>

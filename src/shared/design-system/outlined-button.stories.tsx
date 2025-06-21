@@ -18,14 +18,7 @@ export const ArrowRightAlignLeft: Story = {
     rightIcon: "arrow-right",
     children: "View More",
     alignType: "left",
-  },
-};
-
-export const ArrowDownAlignLeft: Story = {
-  args: {
-    rightIcon: "arrow-down",
-    children: "View More",
-    alignType: "left",
+    className: "w-[100px]",
   },
 };
 

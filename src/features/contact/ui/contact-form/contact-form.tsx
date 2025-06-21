@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { type ComponentPropsWithRef, useState } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 
@@ -44,6 +45,8 @@ function FieldRow({ className, ...rest }: ComponentPropsWithRef<"div">) {
 // ----------------------------------------
 
 export function ContactForm({ className }: { className?: string }) {
+  const router = useRouter();
+
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -60,16 +63,17 @@ export function ContactForm({ className }: { className?: string }) {
 
   const onSubmit: SubmitHandler<ContactFormValues> = async () => {
     await new Promise((resolve) => setTimeout(resolve, 700));
-    const IS_SUCCESS = false;
+
+    /**
+     * 送信APIの成功or失敗を切り替えるフラグ
+     */
+    const IS_SUCCESS = true;
     if (!IS_SUCCESS) {
       setSubmitFailure(true);
       return;
     }
 
-    setSubmitFailure(false);
-
-    // TODO: 送信成功後のフィードバック方法を検討
-    alert("お問い合わせを送信しました");
+    router.push("/contact/thank-you");
   };
 
   return (

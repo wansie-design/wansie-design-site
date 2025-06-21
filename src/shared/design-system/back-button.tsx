@@ -2,10 +2,9 @@
 
 import { useRouter } from "next/navigation";
 
-import { cn } from "./lib/cn";
 import { OutlinedButton } from "./outlined-button";
 
-export function BackButton({ className }: { className?: string }) {
+export function BackButton() {
   const router = useRouter();
 
   return (
@@ -13,9 +12,9 @@ export function BackButton({ className }: { className?: string }) {
       onClick={() => router.back()}
       alignType="center"
       rightIcon="arrow-right"
-      className={cn("w-[100px]", className)}
+      className="w-28"
     >
-      戻る
+      Back
     </OutlinedButton>
   );
 }

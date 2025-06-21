@@ -1,18 +1,9 @@
-import { type ComponentPropsWithRef, type ElementType } from "react";
+import { type ComponentPropsWithRef } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
 
-export interface ContainerProps extends ComponentPropsWithRef<"div"> {
-  /**
-   * @default "div"
-   */
-  as?: ElementType;
-}
+export function Container(props: ComponentPropsWithRef<"div">) {
+  const { className, ...rest } = props;
 
-export function Container(props: ContainerProps) {
-  const { as: Component = "div", className, ...rest } = props;
-
-  return (
-    <Component className={cn("container mx-auto px-5", className)} {...rest} />
-  );
+  return <div className={cn("container mx-auto px-5", className)} {...rest} />;
 }

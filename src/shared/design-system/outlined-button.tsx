@@ -19,7 +19,7 @@ const icons = {
 
 // TODO: デザイントークンを利用する
 
-export const OUTLINED_BUTTON_BASE_CLASS = cn(
+const BASE_CLASS = cn(
   "relative h-8 cursor-pointer text-xs font-semibold tracking-[0.1em] text-[#000000] transition-colors before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-[#000000] hover:before:h-[2px]",
 );
 
@@ -32,7 +32,7 @@ export function OutlinedButton(props: OutlinedButtonProps) {
       <button
         type="button"
         className={cn(
-          OUTLINED_BUTTON_BASE_CLASS,
+          BASE_CLASS,
           "inline-flex items-center justify-between",
           className,
         )}
@@ -49,7 +49,7 @@ export function OutlinedButton(props: OutlinedButtonProps) {
       <button
         type="button"
         className={cn(
-          OUTLINED_BUTTON_BASE_CLASS,
+          BASE_CLASS,
           "relative inline-flex items-center justify-center",
           className,
         )}
@@ -81,7 +81,7 @@ export function OutlinedButtonLink(props: OutlinedButtonLinkProps) {
     return (
       <Link
         className={cn(
-          OUTLINED_BUTTON_BASE_CLASS,
+          BASE_CLASS,
           "inline-flex items-center justify-between",
           className,
         )}
@@ -97,7 +97,7 @@ export function OutlinedButtonLink(props: OutlinedButtonLinkProps) {
     return (
       <Link
         className={cn(
-          OUTLINED_BUTTON_BASE_CLASS,
+          BASE_CLASS,
           "relative inline-flex items-center justify-center",
           className,
         )}

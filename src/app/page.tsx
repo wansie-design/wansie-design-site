@@ -37,10 +37,11 @@ export default function Home() {
 
         <section className="mt-32">
           <HeadingLv1 bordered>WORKS</HeadingLv1>
-          <section className="mt-5 sm:mt-12">
+          <section className="mt-8 sm:mt-12">
             <CategoryHeading no={1}>Branding Design</CategoryHeading>
             <WorkSummary
               className="mt-5"
+              viewMoreVisible
               description={
                 <>
                   ブランドの“想い”を可視化し、世界観を一貫して伝えるためのデザインを提案しています。
@@ -67,10 +68,11 @@ export default function Home() {
             </WorkCardGrid>
           </section>
 
-          <section className="mt-5 sm:mt-12">
+          <section className="mt-8 sm:mt-12">
             <CategoryHeading no={2}>Online Commerce</CategoryHeading>
             <WorkSummary
               className="mt-5"
+              viewMoreVisible={false}
               description={
                 <>
                   商品やブランドの魅力を“売れる仕組み”としてオンライン上に構築。
@@ -97,10 +99,11 @@ export default function Home() {
             </WorkCardGrid>
           </section>
 
-          <section className="mt-5 sm:mt-12">
+          <section className="mt-8 sm:mt-12">
             <CategoryHeading no={3}>Web Communication</CategoryHeading>
             <WorkSummary
               className="mt-5"
+              viewMoreVisible={false}
               description={
                 <>
                   SNSをはじめとしたオンラインでの発信を、ブランドの声として丁寧に設計・運用。

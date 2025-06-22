@@ -16,6 +16,7 @@ export function Button(props: ButtonProps) {
   const { className, ...rest } = props;
 
   return (
+    // eslint-disable-next-line react/button-has-type
     <button
       className={cn(
         BASE_CLASS,

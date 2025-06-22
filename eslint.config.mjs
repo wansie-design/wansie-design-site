@@ -58,6 +58,8 @@ const reactConfig = {
   rules: {
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/react-in-jsx-scope.md
     "react/react-in-jsx-scope": "off",
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/button-has-type.md
+    "react/button-has-type": "error",
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-no-useless-fragment.md
     "react/jsx-no-useless-fragment": ["error", { allowExpressions: true }],
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-curly-brace-presence.md

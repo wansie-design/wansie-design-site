@@ -7,6 +7,7 @@ import { WorkCard, WorkCardGrid } from "@/features/works/ui/work-card";
 import { WorkSummary } from "@/features/works/ui/work-summary";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
+import { OutlinedButtonLink } from "@/shared/design-system/outlined-button";
 import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";
 
 const mockContentLayout = (n: number, className?: string) => (
@@ -152,7 +153,15 @@ export default function Home() {
 
         <section className="mt-36 flex justify-between">
           <HeadingLv1 id="news">NEWS</HeadingLv1>
-          {mockContentLayout(15, "w-[740px]")}
+          <ul>
+            <li>
+              <time datetime="">2025.</time>
+              <div>サイトリニューアルしました</div>
+            </li>
+          </ul>
+          <OutlinedButtonLink href="/" alignType="left" rightIcon="arrow-right">
+            View More
+          </OutlinedButtonLink>
         </section>
 
         <ContactBanner className="mx-auto mt-10 md:mt-20" />

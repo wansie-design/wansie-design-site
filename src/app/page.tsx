@@ -1,4 +1,6 @@
 import { ContactBanner } from "@/features/contact/ui/contact-banner";
+import { mockNewsArticles } from "@/features/news/ui/mock-data";
+import { TopNewsList } from "@/features/news/ui/top-news-list";
 import { serviceItems } from "@/features/service/data";
 import { ServiceCardGrid } from "@/features/service/ui/service-card";
 import { HeadingLv1 } from "@/features/top-page/ui/heading";
@@ -7,7 +9,6 @@ import { WorkCard, WorkCardGrid } from "@/features/works/ui/work-card";
 import { WorkSummary } from "@/features/works/ui/work-summary";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
-import { OutlinedButtonLink } from "@/shared/design-system/outlined-button";
 import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";
 
 const mockContentLayout = (n: number, className?: string) => (
@@ -32,12 +33,12 @@ export default function Home() {
       </div>
       <Container className="pt-20 pb-24 md:pb-48">
         <section>
-          <HeadingLv1 bordered>ABOUT US</HeadingLv1>
+          <HeadingLv1 variant="bordered">ABOUT US</HeadingLv1>
           {mockContentLayout(5, cn("mt-12"))}
         </section>
 
         <section className="mt-32">
-          <HeadingLv1 bordered>WORKS</HeadingLv1>
+          <HeadingLv1 variant="bordered">WORKS</HeadingLv1>
           <section className="mt-8 sm:mt-12">
             <CategoryHeading no={1}>Branding Design</CategoryHeading>
             <WorkSummary
@@ -133,7 +134,7 @@ export default function Home() {
         </section>
 
         <section className="mt-48">
-          <HeadingLv1 id="service-menu" bordered>
+          <HeadingLv1 id="service-menu" variant="bordered">
             SERVICE MENU
           </HeadingLv1>
           <p className="mt-5 text-sm">
@@ -145,23 +146,24 @@ export default function Home() {
         </section>
 
         <section className="mt-28">
-          <HeadingLv1 className="text-center indent-[0.04em]">
+          <HeadingLv1 variant="normal" className="text-center indent-[0.04em]">
             CLIENT
           </HeadingLv1>
           {mockContentLayout(5, cn("mt-5"))}
         </section>
 
-        <section className="mt-36 flex justify-between">
-          <HeadingLv1 id="news">NEWS</HeadingLv1>
-          <ul>
-            <li>
-              <time datetime="">2025.</time>
-              <div>サイトリニューアルしました</div>
-            </li>
-          </ul>
-          <OutlinedButtonLink href="/" alignType="left" rightIcon="arrow-right">
-            View More
-          </OutlinedButtonLink>
+        <section className="mt-36 lg:flex lg:justify-between">
+          <HeadingLv1
+            id="news"
+            variant="bordered lg:normal"
+            className="lg:leading-9"
+          >
+            NEWS
+          </HeadingLv1>
+          <TopNewsList
+            className="mt-8 sm:mt-12 lg:mt-0 lg:max-w-[740px]"
+            newsArticles={mockNewsArticles}
+          />
         </section>
 
         <ContactBanner className="mx-auto mt-10 md:mt-20" />

@@ -1,0 +1,61 @@
+import { format, parseISO } from "date-fns";
+import Link from "next/link";
+
+import { cn } from "@/shared/design-system/lib/cn";
+import { OutlinedButtonLink } from "@/shared/design-system/outlined-button";
+
+type DateFormatTemplate = "yyyy.MM.dd" | "yyyy-MM-dd";
+
+function dateFormat(isoString: string, template: DateFormatTemplate) {
+  const date = parseISO(isoString);
+  return format(date, template);
+}
+
+export interface TopNewsListProps {
+  newsArticles: Array<{ id: string; title: string; publishedAt: string }>;
+  className?: string;
+}
+
+// TODO: デザイントークンを利用する
+
+export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
+  const viewMoreButtonHidden = newsArticles.length <= 3;
+
+  return (
+    <div className={className}>
+      <ul className="divide-y divide-black border-t border-b border-t-black border-b-black">
+        {newsArticles.map((newsArticle) => (
+          <li key={newsArticle.id}>
+            <Link
+              href="/"
+              className="flex items-center px-5 py-6 transition-colors hover:bg-gray-100"
+            >
+              <time
+                className="text-sm"
+                dateTime={dateFormat(newsArticle.publishedAt, "yyyy-MM-dd")}
+              >
+                {dateFormat(newsArticle.publishedAt, "yyyy.MM.dd")}
+              </time>
+              <div className="ml-10">{newsArticle.title}</div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div
+        className={cn(
+          "mt-6 flex justify-end",
+          viewMoreButtonHidden && "hidden",
+        )}
+      >
+        <OutlinedButtonLink
+          href="/"
+          alignType="left"
+          rightIcon="arrow-right"
+          className="w-[100px]"
+        >
+          View More
+        </OutlinedButtonLink>
+      </div>
+    </div>
+  );
+}

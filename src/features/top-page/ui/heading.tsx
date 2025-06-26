@@ -2,25 +2,24 @@ import { type ComponentPropsWithRef } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
 
+// TODO: デザイントークンを利用する
+
 export interface HeadingLv1Props extends ComponentPropsWithRef<"h2"> {
-  /**
-   * @default false
-   */
-  bordered?: boolean;
+  variant: "normal" | "bordered";
 }
 
-export function HeadingLv1(props: HeadingLv1Props) {
-  const { bordered = false, className, ...rest } = props;
+const classNames = {
+  normal: cn(
+    "text-3xl font-bold tracking-[0.04em] sm:text-4xl md:text-[3.25rem]",
+  ),
+  bordered: cn(
+    "text-3xl font-bold tracking-[0.04em] sm:text-4xl md:text-[3.25rem]",
+    "block border-t border-t-[#000000] pt-4",
+  ),
+} as const satisfies Record<HeadingLv1Props["variant"], string>;
 
-  return (
-    <h2
-      // TODO: デザイントークンを利用する
-      className={cn(
-        "text-3xl font-bold tracking-[0.04em] sm:text-4xl md:text-[3.25rem]",
-        bordered && "block border-t border-t-[#000000] pt-4",
-        className,
-      )}
-      {...rest}
-    />
-  );
+export function HeadingLv1(props: HeadingLv1Props) {
+  const { variant, className, ...rest } = props;
+
+  return <h2 className={cn(classNames[variant], className)} {...rest} />;
 }

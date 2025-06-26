@@ -41,7 +41,7 @@ export function WorkCard(props: WorkCardProps) {
       {/* TODO: デザイントークンを利用する */}
       <Link
         href={href}
-        className="group block overflow-hidden border-b border-b-[#000000] pb-5 hover:underline hover:underline-offset-4"
+        className="group border-b-foreground block overflow-hidden border-b pb-5 hover:underline hover:underline-offset-4"
       >
         <div className="relative aspect-[1.5] overflow-hidden">
           <Image

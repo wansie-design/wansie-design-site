@@ -25,11 +25,10 @@ export function PagePrimaryHeading(props: PagePrimaryHeadingProps) {
   return (
     <h1
       style={style}
-      // TODO: デザイントークンを利用する
       className={cn(
         backgroundImgUrl && "relative",
         "flex h-32 items-center justify-center indent-[0.04em] text-4xl font-bold tracking-[0.04em] text-white md:h-[250px] md:text-[3.25rem]",
-        backgroundImgUrl ? "[background-image:var(--bg-url)]" : "bg-[#3B3B3B]",
+        backgroundImgUrl ? "[background-image:var(--bg-url)]" : "bg-foreground",
         className,
       )}
       {...rest}

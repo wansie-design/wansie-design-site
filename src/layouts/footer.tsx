@@ -44,10 +44,7 @@ export type FooterProps = Omit<ComponentPropsWithRef<"footer">, "children">;
 export function Footer(props: FooterProps) {
   return (
     <footer {...props}>
-      <div
-        // TODO: デザイントークンを利用する
-        className="bg-[#3E3E3E] py-12 md:py-28"
-      >
+      <div className="bg-foreground py-12 md:py-28">
         <Container>
           <h2 className="text-center text-2xl font-bold text-white sm:text-3xl md:text-[2.5rem]">
             OUR OTHER SERVICE

@@ -155,8 +155,8 @@ export default function Home() {
         <section className="mt-36 lg:flex lg:justify-between">
           <HeadingLv1
             id="news"
-            variant="bordered lg:normal"
-            className="lg:leading-9"
+            variant="normal"
+            className="text-center lg:text-left lg:leading-9"
           >
             NEWS
           </HeadingLv1>

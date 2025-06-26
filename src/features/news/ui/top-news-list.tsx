@@ -28,7 +28,10 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
           <li key={newsArticle.id}>
             <Link
               href="/"
-              className="flex items-center px-5 py-6 transition-colors hover:bg-gray-100"
+              className={cn(
+                "flex flex-col gap-y-0.5 py-6",
+                "sm:flex-row sm:items-center sm:gap-x-5 sm:gap-y-0 sm:px-5 sm:transition-colors sm:hover:bg-gray-100",
+              )}
             >
               <time
                 className="text-sm"
@@ -36,7 +39,7 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
               >
                 {dateFormat(newsArticle.publishedAt, "yyyy.MM.dd")}
               </time>
-              <div className="ml-10">{newsArticle.title}</div>
+              <div>{newsArticle.title}</div>
             </Link>
           </li>
         ))}

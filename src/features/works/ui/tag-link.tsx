@@ -3,8 +3,6 @@ import { type ComponentPropsWithRef } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
 
-// TODO: デザイントークンを利用する
-
 export interface TagLinkProps extends ComponentPropsWithRef<typeof Link> {
   variant: "keyword" | "category";
 }
@@ -20,7 +18,7 @@ export function TagLink(props: TagLinkProps) {
   return (
     <Link
       className={cn(
-        "text-2xs inline-flex h-6 cursor-pointer items-center justify-center rounded-full px-2.5 indent-[0.1em] font-bold tracking-[0.1em] text-[#000000] transition-colors",
+        "text-2xs text-foreground inline-flex h-6 cursor-pointer items-center justify-center rounded-full px-2.5 indent-[0.1em] font-bold tracking-[0.1em] transition-colors",
         variantClasses[variant],
         className,
       )}

@@ -23,7 +23,7 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
 
   return (
     <div className={className}>
-      <ul className="divide-y divide-black border-t border-b border-t-black border-b-black">
+      <ul className="divide-foreground border-t-foreground border-b-foreground divide-y border-t border-b">
         {newsArticles.map((newsArticle) => (
           <li key={newsArticle.id}>
             <Link

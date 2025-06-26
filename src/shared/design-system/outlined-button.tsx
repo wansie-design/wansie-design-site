@@ -17,10 +17,8 @@ const icons = {
   "arrow-down": ArrowDown,
 } as const satisfies Record<OutlinedButtonProps["rightIcon"], FC>;
 
-// TODO: デザイントークンを利用する
-
 const BASE_CLASS = cn(
-  "relative h-8 cursor-pointer text-xs font-semibold tracking-[0.1em] text-[#000000] transition-colors before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-[#000000] hover:before:h-[2px]",
+  "relative h-8 cursor-pointer text-xs font-semibold tracking-[0.1em] text-foreground transition-colors before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-foreground hover:before:h-[2px]",
 );
 
 export function OutlinedButton(props: OutlinedButtonProps) {

@@ -25,14 +25,15 @@ export interface WorkCardProps
   thumbnailSrc: string;
   title: string;
   companyName: string;
-  keywords: Array<{ label: string; href: string }>;
+  keywordTagLinks: Array<{ label: string; href: string }>;
 }
 
 export function WorkCard(props: WorkCardProps) {
-  const { href, thumbnailSrc, title, companyName, keywords, ...rest } = props;
-  if (keywords.length > 3) {
+  const { href, thumbnailSrc, title, companyName, keywordTagLinks, ...rest } =
+    props;
+  if (keywordTagLinks.length > 3) {
     throw new Error(
-      `3個以上のキーワード(${keywords.length})は表示できません。`,
+      `3個以上のキーワード(${keywordTagLinks.length})は表示できません。`,
     );
   }
 
@@ -51,9 +52,9 @@ export function WorkCard(props: WorkCardProps) {
         <p className="mt-1 text-sm font-bold tracking-[0.1em]">{companyName}</p>
       </Link>
       <div className="border-t-foreground mt-5 space-y-2 border-t">
-        {keywords.length > 0 && (
+        {keywordTagLinks.length > 0 && (
           <div className="mt-4 flex gap-x-2.5">
-            {keywords.map(({ href, label }, index) => (
+            {keywordTagLinks.map(({ href, label }, index) => (
               <TagLink key={index} href={href} variant="keyword">
                 {label}
               </TagLink>

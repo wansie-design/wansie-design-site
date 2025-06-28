@@ -36,13 +36,17 @@ export function WorksSearchBar({
     setValues((prev) => ({ ...prev, [key]: value }));
     updateSearchParams(key, value);
 
-    window.scrollTo({
-      behavior: "smooth",
-      top:
-        window.scrollY +
-        document.getElementById(IDS.worksGrid)!.getBoundingClientRect().top -
-        rootRef.current!.getBoundingClientRect().height,
-    });
+    // このコンポーネントより下に位置していた場合、ここまでスクロールさせる
+    // TODO: window.scrollYの量を調べてベタ書きで記述しているので要改善
+    if (window.scrollY > 383) {
+      window.scrollTo({
+        behavior: "smooth",
+        top:
+          window.scrollY +
+          document.getElementById(IDS.worksGrid)!.getBoundingClientRect().top -
+          rootRef.current!.getBoundingClientRect().height,
+      });
+    }
   };
 
   return (

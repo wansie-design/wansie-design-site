@@ -34,7 +34,7 @@ export const contactFormSchema = z.object({
   email: z
     .string()
     .min(1, { error: "メールアドレスを入力してください。" })
-    .max(40, "メールアドレスは最大80文字で入力してください。")
+    .max(80, "メールアドレスは最大80文字で入力してください。")
     // z.string().email()はv4から非推奨。
     // しかし、必須チェック --> メールアドレス形式チェック、の順で判定したい。
     .refine((value) => EMAIL_REGEX.test(value), {

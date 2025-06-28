@@ -7,7 +7,10 @@ export function TextAnchor(props: ComponentPropsWithRef<"a">) {
 
   return (
     <a
-      className={cn("underline underline-offset-2 hover:opacity-80", className)}
+      className={cn(
+        "underline underline-offset-2 transition-opacity hover:opacity-70",
+        className,
+      )}
       {...rest}
     />
   );

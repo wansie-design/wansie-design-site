@@ -3,6 +3,6 @@
  *
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/page
  */
-export type PageSearchParamsType = Promise<
+export type SearchParamsPropType = Promise<
   Record<string, string | string[] | undefined>
 >;

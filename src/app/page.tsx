@@ -60,10 +60,10 @@ export default function Home() {
                   thumbnailSrc="/images/example-website@2x.png"
                   title="XiT様リクルートサイト構築"
                   companyName="XiT Inc."
-                  keywords={[
-                    { href: "/works", label: "UNIFORM" },
-                    { href: "/works", label: "CORPORATE" },
-                    { href: "/works", label: "RECRUIT" },
+                  keywordTagLinks={[
+                    { href: "/works?keyword=uniform", label: "UNIFORM" },
+                    { href: "/works?keyword=corporate", label: "CORPORATE" },
+                    { href: "/works?keyword=recruit", label: "RECRUIT" },
                   ]}
                 />
               ))}
@@ -91,10 +91,10 @@ export default function Home() {
                   thumbnailSrc="/images/example-website@2x.png"
                   title="大手化粧品メーカー様"
                   companyName="GOODBOY Inc."
-                  keywords={[
-                    { href: "/", label: "UNIFORM" },
-                    { href: "/", label: "CORPORATE" },
-                    { href: "/", label: "RECRUIT" },
+                  keywordTagLinks={[
+                    { href: "/works?keyword=uniform", label: "UNIFORM" },
+                    { href: "/works?keyword=corporate", label: "CORPORATE" },
+                    { href: "/works?keyword=recruit", label: "RECRUIT" },
                   ]}
                 />
               ))}
@@ -122,10 +122,10 @@ export default function Home() {
                   thumbnailSrc="/images/example-website@2x.png"
                   title="XiT様リクルートサイト構築"
                   companyName="XiT Inc."
-                  keywords={[
-                    { href: "/", label: "UNIFORM" },
-                    { href: "/", label: "CORPORATE" },
-                    { href: "/", label: "RECRUIT" },
+                  keywordTagLinks={[
+                    { href: "/works?keyword=uniform", label: "UNIFORM" },
+                    { href: "/works?keyword=corporate", label: "CORPORATE" },
+                    { href: "/works?keyword=recruit", label: "RECRUIT" },
                   ]}
                 />
               ))}

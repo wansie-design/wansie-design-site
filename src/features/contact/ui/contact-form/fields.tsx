@@ -119,7 +119,7 @@ export function SelectField(props: SelectFieldProps) {
         {...rest}
       >
         {placeholder && (
-          <option value="" disabled>
+          <option value="" disabled={changed}>
             {placeholder}
           </option>
         )}

@@ -54,7 +54,7 @@ export function ContactForm({ className }: { className?: string }) {
       fullName: "",
       email: "",
       tel: "",
-      subject: "",
+      subject: undefined,
       description: "",
     },
   });

@@ -38,25 +38,21 @@ export function WorkCard(props: WorkCardProps) {
 
   return (
     <div {...rest}>
-      {/* TODO: デザイントークンを利用する */}
-      <Link
-        href={href}
-        className="group border-b-foreground block overflow-hidden border-b pb-5 hover:underline hover:underline-offset-4"
-      >
+      <Link href={href} className="group block overflow-hidden">
         <div className="relative aspect-[1.5] overflow-hidden">
           <Image
             className="block object-cover transition-transform duration-500 ease-out group-hover:transform-[scale(1.08)]"
             src={thumbnailSrc}
-            alt={`${companyName}の${title}`}
+            alt={`${companyName}のサムネイル`}
             fill
           />
         </div>
         <p className="mt-5 text-lg font-bold tracking-[0.1em]">{title}</p>
         <p className="mt-1 text-sm font-bold tracking-[0.1em]">{companyName}</p>
       </Link>
-      <div className="mt-4 space-y-2">
+      <div className="border-t-foreground mt-5 space-y-2 border-t">
         {keywords.length > 0 && (
-          <div className="flex gap-x-2.5">
+          <div className="mt-4 flex gap-x-2.5">
             {keywords.map(({ href, label }, index) => (
               <TagLink key={index} href={href} variant="keyword">
                 {label}

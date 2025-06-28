@@ -98,7 +98,7 @@ export function Footer(props: FooterProps) {
               ))}
             </ul>
           </div>
-          <p className="text-2xs mt-11 text-center text-white">
+          <p className="text-2xs mt-11 text-center indent-[0.07em] tracking-[0.07em] text-white">
             &copy; mid inc. All rights reserved.
           </p>
         </Container>

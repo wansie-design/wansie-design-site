@@ -21,6 +21,14 @@ export function FieldLabel(props: ComponentPropsWithRef<"label">) {
 
 // ----------------------------------------
 
+// TODO: デザイントークンを利用する
+const FIELD_BASE_CLASSES = cn(
+  "border border-[#B6B6B6] text-sm tracking-[0.25em] transition-colors",
+  "[[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
+);
+
+// ----------------------------------------
+
 export function TextField({
   className,
   ...rest
@@ -29,9 +37,9 @@ export function TextField({
     <input
       type="text"
       className={cn(
+        FIELD_BASE_CLASSES,
         // TODO: デザイントークンを利用する
-        "h-[3.125rem] rounded-full border border-[#B6B6B6] px-6 text-sm tracking-[0.25em] transition-colors placeholder:text-[#848484]",
-        "[[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
+        "h-[3.125rem] rounded-full px-6 placeholder:text-[#848484]",
         className,
       )}
       {...rest}
@@ -48,9 +56,9 @@ export function TextareaField({
   return (
     <textarea
       className={cn(
+        FIELD_BASE_CLASSES,
         // TODO: デザイントークンを利用する
-        "block rounded-[1.25rem] border border-[#B6B6B6] px-6 py-4 text-sm tracking-[0.25em] transition-colors placeholder:text-[#848484]",
-        "[[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
+        "block rounded-[1.25rem] px-6 py-4 placeholder:text-[#848484]",
         className,
       )}
       {...rest}
@@ -73,15 +81,26 @@ export interface SelectFieldProps
   extends Omit<ComponentPropsWithRef<"select">, "children"> {
   options: readonly SelectOption[];
   placeholder?: string;
+  selectClassName?: string;
 }
 
 export function SelectField(props: SelectFieldProps) {
-  const { options, placeholder, value, onChange, className, ...rest } = props;
+  const {
+    options,
+    placeholder,
+    selectClassName,
+    value,
+    onChange,
+    className,
+    ...rest
+  } = props;
   const initialValue = useInitialValue(value);
   const [changed, setChanged] = useState(false);
 
+  const placeholderVisible = placeholder && !initialValue && !changed;
+
   return (
-    <div className="relative">
+    <div className={cn("relative", className)}>
       <select
         value={value}
         onChange={(event) => {
@@ -90,17 +109,17 @@ export function SelectField(props: SelectFieldProps) {
           }
           onChange?.(event);
         }}
+        data-placeholder-visible={placeholderVisible}
         className={cn(
           // TODO: デザイントークンを利用する
-          "h-[3.125rem] appearance-none rounded-full border border-[#B6B6B6] px-6 text-sm tracking-[0.25em] transition-colors [-webkit-appearance:none]",
-          placeholder && !initialValue && !changed && "text-[#848484]",
-          "[[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
-          className,
+          FIELD_BASE_CLASSES,
+          "h-[3.125rem] appearance-none rounded-full px-6 [-webkit-appearance:none] data-[placeholder-visible='true']:text-[#848484]",
+          selectClassName,
         )}
         {...rest}
       >
         {placeholder && (
-          <option value="" className="hidden">
+          <option value="" disabled>
             {placeholder}
           </option>
         )}

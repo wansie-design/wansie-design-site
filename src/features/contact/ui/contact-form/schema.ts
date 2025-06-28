@@ -52,10 +52,9 @@ export const contactFormSchema = z.object({
   /**
    * ご要件
    */
-  subject: z.enum(
-    subjectOptions.map(({ value }) => value),
-    { error: "ご要件を選択してください。" },
-  ),
+  subject: z.enum([...subjectOptions.map(({ value }) => value), ""], {
+    error: "ご要件を選択してください。",
+  }),
   /**
    * お問い合わせ内容
    */

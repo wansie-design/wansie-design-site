@@ -54,7 +54,7 @@ export function ContactForm({ className }: { className?: string }) {
       fullName: "",
       email: "",
       tel: "",
-      subject: undefined,
+      subject: "",
       description: "",
     },
   });
@@ -205,7 +205,8 @@ export function ContactForm({ className }: { className?: string }) {
                   </FormLabel>
                   <FormControl>
                     <SelectField
-                      className="mt-4 w-full md:mt-0 md:w-[464px]"
+                      className="mt-4 md:mt-0"
+                      selectClassName="w-full md:w-[464px]"
                       placeholder="選択ください"
                       options={subjectOptions}
                       {...field}

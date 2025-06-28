@@ -1,6 +1,6 @@
 import "../shared/design-system/styles/globals.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Serif_Text, Noto_Sans_JP } from "next/font/google";
 
 import { Footer } from "@/layouts/footer";
@@ -21,6 +21,10 @@ const dmSerifText = DM_Serif_Text({
 
 export const metadata: Metadata = {
   title: "WANSIE DESIGN",
+};
+
+export const viewport: Viewport = {
+  maximumScale: 1.0,
 };
 
 export default function RootLayout({

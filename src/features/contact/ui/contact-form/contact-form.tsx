@@ -95,7 +95,7 @@ export function ContactForm({ className }: { className?: string }) {
                   </FormLabel>
                   <FormControl>
                     <TextField
-                      className="mt-4 w-full md:mt-0 md:w-[464px]"
+                      className="mt-4 w-full md:mt-0 md:w-[520px]"
                       type="text"
                       placeholder="株式会社mid"
                       {...field}
@@ -121,7 +121,7 @@ export function ContactForm({ className }: { className?: string }) {
                   </FormLabel>
                   <FormControl>
                     <TextField
-                      className="mt-4 w-full md:mt-0 md:w-[464px]"
+                      className="mt-4 w-full md:mt-0 md:w-[520px]"
                       type="text"
                       placeholder="田中 太郎"
                       {...field}
@@ -147,7 +147,7 @@ export function ContactForm({ className }: { className?: string }) {
                   </FormLabel>
                   <FormControl>
                     <TextField
-                      className="mt-4 w-full md:mt-0 md:w-[464px]"
+                      className="mt-4 w-full md:mt-0 md:w-[520px]"
                       type="email"
                       placeholder="example@wansie.tokyo"
                       {...field}
@@ -174,7 +174,7 @@ export function ContactForm({ className }: { className?: string }) {
                   <FormControl hasDescription>
                     <TextField
                       type="tel"
-                      className="mt-4 w-full md:mt-0 md:w-[464px]"
+                      className="mt-4 w-full md:mt-0 md:w-[520px]"
                       placeholder="00-0000-0000"
                       {...field}
                     />
@@ -206,7 +206,7 @@ export function ContactForm({ className }: { className?: string }) {
                   <FormControl>
                     <SelectField
                       className="mt-4 md:mt-0"
-                      selectClassName="w-full md:w-[464px]"
+                      selectClassName="w-full md:w-[520px]"
                       placeholder="選択ください"
                       options={subjectOptions}
                       {...field}
@@ -232,16 +232,22 @@ export function ContactForm({ className }: { className?: string }) {
                   </FormLabel>
                   <FormControl>
                     <TextareaField
-                      className="mt-4 w-full md:mt-0 md:w-[464px]"
-                      placeholder="案件の場合は、概要やスケジュール、対象サービスのURLなどご記入ください。"
+                      className="mt-4 w-full md:mt-0 md:w-[520px]"
+                      placeholder=""
                       rows={7}
                       {...field}
                     />
                   </FormControl>
                 </FieldRow>
+                <FormDescription
+                  as={FieldDescription}
+                  className="mt-4 w-full md:pl-48"
+                >
+                  案件の場合は、概要やスケジュール、対象サービスのURLなどご記入ください。
+                </FormDescription>
                 <FormMessage
                   as={FieldErrorText}
-                  className="mt-4 w-full md:pl-48"
+                  className="mt-2 w-full md:pl-48"
                 />
               </FormItem>
             )}

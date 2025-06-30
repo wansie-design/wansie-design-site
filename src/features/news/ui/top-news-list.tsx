@@ -2,7 +2,7 @@ import { format, parseISO } from "date-fns";
 import Link from "next/link";
 
 import { cn } from "@/shared/design-system/lib/cn";
-import { OutlinedButtonLink } from "@/shared/design-system/outlined-button";
+import { OutlinedButton } from "@/shared/design-system/outlined-button";
 
 type DateFormatTemplate = "yyyy.MM.dd" | "yyyy-MM-dd";
 
@@ -50,14 +50,15 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
           viewMoreButtonHidden && "hidden",
         )}
       >
-        <OutlinedButtonLink
+        <OutlinedButton
+          as={Link}
           href="/"
           alignType="left"
           rightIcon="arrow-right"
           className="w-[100px]"
         >
           View More
-        </OutlinedButtonLink>
+        </OutlinedButton>
       </div>
     </div>
   );

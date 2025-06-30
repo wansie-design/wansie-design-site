@@ -1,8 +1,9 @@
 import { CircleAlert } from "lucide-react";
 import { type Metadata } from "next";
+import Link from "next/link";
 
 import { Container } from "@/shared/design-system/container";
-import { OutlinedButtonLink } from "@/shared/design-system/outlined-button";
+import { OutlinedButton } from "@/shared/design-system/outlined-button";
 
 export const metadata: Metadata = {
   title: "NOT FOUND | WANSIE DESIGN",
@@ -26,14 +27,15 @@ export default function NotFound() {
           <p>ページが移動・削除されたか、URLが間違っている可能性があります。</p>
         </div>
         <div className="mt-8 flex items-center">
-          <OutlinedButtonLink
+          <OutlinedButton
+            as={Link}
             href="/"
             alignType="center"
             className="w-40"
             rightIcon="arrow-right"
           >
             トップページへ
-          </OutlinedButtonLink>
+          </OutlinedButton>
         </div>
       </div>
     </Container>

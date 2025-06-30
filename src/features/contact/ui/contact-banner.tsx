@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { type ComponentPropsWithRef } from "react";
 
-import { ButtonLink } from "@/shared/design-system/button";
+import { Button } from "@/shared/design-system/button";
 import { cn } from "@/shared/design-system/lib/cn";
 
 import { BringPowerToYourBrandsLogo } from "./bring-power-to-your-brands-logo";
@@ -39,9 +40,9 @@ export function ContactBanner({
           費用：50万〜 / 1ヶ月〜6ヶ月
         </p>
 
-        <ButtonLink href="/contact" className="mt-10 w-[280px]">
+        <Button as={Link} href="/contact" className="mt-10 w-[280px]">
           ご相談・問い合わせ
-        </ButtonLink>
+        </Button>
       </div>
     </div>
   );

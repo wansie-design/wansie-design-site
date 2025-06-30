@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { type ReactNode } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
-import { OutlinedButtonLink } from "@/shared/design-system/outlined-button";
+import { OutlinedButton } from "@/shared/design-system/outlined-button";
 
 export interface WorkSummaryProps {
   className?: string;
@@ -21,26 +22,28 @@ export function WorkSummary({
           {description}
         </p>
         {viewMoreVisible && (
-          <OutlinedButtonLink
+          <OutlinedButton
+            as={Link}
             alignType="left"
             rightIcon="arrow-right"
             className="hidden w-[100px] sm:inline-flex"
             href="/works"
           >
             View More
-          </OutlinedButtonLink>
+          </OutlinedButton>
         )}
       </div>
       {viewMoreVisible && (
         <div className="mt-6 flex justify-end sm:hidden">
-          <OutlinedButtonLink
+          <OutlinedButton
+            as={Link}
             alignType="left"
             rightIcon="arrow-right"
             className="w-[100px]"
             href="/works"
           >
             View More
-          </OutlinedButtonLink>
+          </OutlinedButton>
         </div>
       )}
     </>

@@ -1,16 +1,15 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { type FC, type MouseEvent } from "react";
+import { type ElementType, type FC } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
 
-export interface OutlinedButtonProps {
-  className?: string;
-  children: string;
-  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
-  rightIcon: "arrow-right" | "arrow-down";
-  alignType: "left" | "center";
-}
+import { type ComponentPropsWithAs } from "./lib/as-prop";
+
+export type OutlinedButtonProps<T extends ElementType = ElementType> =
+  ComponentPropsWithAs<T, "button"> & {
+    rightIcon: "arrow-right" | "arrow-down";
+    alignType: "left" | "center";
+  };
 
 const icons = {
   "arrow-right": ArrowRight,
@@ -18,40 +17,47 @@ const icons = {
 } as const satisfies Record<OutlinedButtonProps["rightIcon"], FC>;
 
 const BASE_CLASS = cn(
-  "relative h-8 cursor-pointer text-xs font-semibold tracking-[0.1em] text-foreground transition-colors before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-foreground hover:before:h-[2px]",
+  "h-8 cursor-pointer text-xs font-semibold tracking-[0.1em] text-foreground transition-colors before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-foreground hover:before:h-[2px]",
 );
 
-export function OutlinedButton(props: OutlinedButtonProps) {
-  const { rightIcon, alignType, className, children, onClick } = props;
+export function OutlinedButton<T extends ElementType>(
+  props: OutlinedButtonProps<T>,
+) {
+  const {
+    as: Comp = "button",
+    rightIcon,
+    alignType,
+    className,
+    children,
+    ...rest
+  } = props;
   const Icon = icons[rightIcon];
 
   if (alignType === "left") {
     return (
-      <button
-        type="button"
+      <Comp
         className={cn(
           BASE_CLASS,
           "inline-flex items-center justify-between",
           className,
         )}
-        onClick={onClick}
+        {...rest}
       >
         <span>{children}</span>
         <Icon width={16} height={16} />
-      </button>
+      </Comp>
     );
   }
 
   if (alignType === "center") {
     return (
-      <button
-        type="button"
+      <Comp
         className={cn(
           BASE_CLASS,
           "relative inline-flex items-center justify-center",
           className,
         )}
-        onClick={onClick}
+        {...rest}
       >
         <span>{children}</span>
         <Icon
@@ -59,55 +65,7 @@ export function OutlinedButton(props: OutlinedButtonProps) {
           width={16}
           height={16}
         />
-      </button>
-    );
-  }
-
-  throw new Error(`Unexpected alignType: ${alignType}`);
-}
-
-export interface OutlinedButtonLinkProps
-  extends Omit<OutlinedButtonProps, "onClick"> {
-  href: string;
-}
-
-export function OutlinedButtonLink(props: OutlinedButtonLinkProps) {
-  const { rightIcon, alignType, className, children, href } = props;
-  const Icon = icons[rightIcon];
-
-  if (alignType === "left") {
-    return (
-      <Link
-        className={cn(
-          BASE_CLASS,
-          "inline-flex items-center justify-between",
-          className,
-        )}
-        href={href}
-      >
-        <span>{children}</span>
-        <Icon width={16} height={16} />
-      </Link>
-    );
-  }
-
-  if (alignType === "center") {
-    return (
-      <Link
-        className={cn(
-          BASE_CLASS,
-          "relative inline-flex items-center justify-center",
-          className,
-        )}
-        href={href}
-      >
-        <span>{children}</span>
-        <Icon
-          className="absolute top-[50%] right-0 translate-y-[-50%]"
-          width={16}
-          height={16}
-        />
-      </Link>
+      </Comp>
     );
   }
 

@@ -1,8 +1,9 @@
 import { MailCheck } from "lucide-react";
 import { type Metadata } from "next";
+import Link from "next/link";
 
 import { Container } from "@/shared/design-system/container";
-import { OutlinedButtonLink } from "@/shared/design-system/outlined-button";
+import { OutlinedButton } from "@/shared/design-system/outlined-button";
 
 export const metadata: Metadata = {
   title: "THANK YOU | WANSIE DESIGN",
@@ -25,14 +26,15 @@ export default function Page() {
           <p>内容を確認のうえ、担当より2〜3営業日以内にご連絡いたします。</p>
         </div>
         <div className="mt-8 flex items-center">
-          <OutlinedButtonLink
+          <OutlinedButton
+            as={Link}
             href="/"
             alignType="center"
             className="w-40"
             rightIcon="arrow-right"
           >
             トップページへ
-          </OutlinedButtonLink>
+          </OutlinedButton>
         </div>
       </div>
     </Container>

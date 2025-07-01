@@ -52,7 +52,7 @@ export default function Home() {
                 </>
               }
             />
-            <WorkCardGrid className="mt-9">
+            <WorkCardGrid column="lg:3" className="mt-9">
               {Array.from({ length: 3 }).map((_, i) => (
                 <WorkCard
                   key={i}
@@ -83,7 +83,7 @@ export default function Home() {
                 </>
               }
             />
-            <WorkCardGrid className="mt-9">
+            <WorkCardGrid column="lg:3" className="mt-9">
               {Array.from({ length: 2 }).map((_, i) => (
                 <WorkCard
                   key={i}
@@ -114,7 +114,7 @@ export default function Home() {
                 </>
               }
             />
-            <WorkCardGrid className="mt-9">
+            <WorkCardGrid column="lg:3" className="mt-9">
               {Array.from({ length: 1 }).map((_, i) => (
                 <WorkCard
                   key={i}

@@ -1,19 +1,29 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { type ComponentPropsWithRef } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
 
-import { TagLink } from "./tag-link";
+import { TagButton } from "./tag-button";
 
-export function WorkCardGrid(props: ComponentPropsWithRef<"div">) {
-  const { className, ...rest } = props;
+export interface WorkCardGridProps extends ComponentPropsWithRef<"div"> {
+  column: "md:2 lg:3" | "lg:3";
+}
+
+const columnClasses = {
+  "md:2 lg:3": cn(
+    "md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-10 lg:grid-cols-3 lg:gap-x-4 lg:gap-y-12",
+  ),
+  "lg:3": cn("lg:grid lg:grid-cols-3 lg:gap-x-4 lg:gap-y-12"),
+} as const satisfies Record<WorkCardGridProps["column"], string>;
+
+export function WorkCardGrid(props: WorkCardGridProps) {
+  const { column, className, ...rest } = props;
   return (
     <div
-      className={cn(
-        "flex flex-col gap-y-8 lg:grid lg:grid-cols-3 lg:gap-x-4 lg:gap-y-0",
-        className,
-      )}
+      className={cn("flex flex-col gap-y-8", columnClasses[column], className)}
       {...rest}
     />
   );
@@ -25,17 +35,22 @@ export interface WorkCardProps
   thumbnailSrc: string;
   title: string;
   companyName: string;
-  keywordTagLinks: Array<{ label: string; href: string }>;
+  categoryTagButton?: { label: string; onClick?: () => void };
+  keywordTagLinks?: Array<{ label: string; href: string }>;
+  keywordTagButtons?: Array<{ label: string; onClick?: () => void }>;
 }
 
 export function WorkCard(props: WorkCardProps) {
-  const { href, thumbnailSrc, title, companyName, keywordTagLinks, ...rest } =
-    props;
-  if (keywordTagLinks.length > 3) {
-    throw new Error(
-      `3個以上のキーワード(${keywordTagLinks.length})は表示できません。`,
-    );
-  }
+  const {
+    href,
+    thumbnailSrc,
+    title,
+    companyName,
+    categoryTagButton,
+    keywordTagLinks,
+    keywordTagButtons,
+    ...rest
+  } = props;
 
   return (
     <div {...rest}>
@@ -51,13 +66,40 @@ export function WorkCard(props: WorkCardProps) {
         <p className="mt-5 text-lg font-bold tracking-[0.1em]">{title}</p>
         <p className="mt-1 text-sm font-bold tracking-[0.1em]">{companyName}</p>
       </Link>
-      <div className="border-t-foreground mt-5 space-y-2 border-t">
-        {keywordTagLinks.length > 0 && (
-          <div className="mt-4 flex gap-x-2.5">
+      <div className="border-t-foreground mt-5 flex flex-col gap-y-2 border-t pt-4">
+        {categoryTagButton && (
+          <div className="text-[0px]">
+            <TagButton onClick={categoryTagButton.onClick} variant="category">
+              {categoryTagButton.label}
+            </TagButton>
+          </div>
+        )}
+        {keywordTagLinks && keywordTagLinks.length > 0 && (
+          <div className="flex flex-wrap gap-x-2.5 gap-y-1.5">
             {keywordTagLinks.map(({ href, label }, index) => (
-              <TagLink key={index} href={href} variant="keyword">
+              <TagButton
+                as={Link}
+                type="button"
+                key={index}
+                href={href}
+                variant="keyword"
+              >
                 {label}
-              </TagLink>
+              </TagButton>
+            ))}
+          </div>
+        )}
+        {keywordTagButtons && keywordTagButtons.length > 0 && (
+          <div className="flex flex-wrap gap-x-2.5 gap-y-1.5">
+            {keywordTagButtons.map(({ onClick, label }, index) => (
+              <TagButton
+                key={index}
+                type="button"
+                variant="keyword"
+                onClick={onClick}
+              >
+                {label}
+              </TagButton>
             ))}
           </div>
         )}

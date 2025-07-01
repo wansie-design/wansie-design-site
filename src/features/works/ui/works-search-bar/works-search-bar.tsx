@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 import {
   TagToggle,
@@ -10,12 +11,16 @@ import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 import { IDS } from "@/shared/id";
 
+import { scrollToWorksGridTop } from "../scroll-to-works-grid-top";
 import {
   categoryOptions,
   keywordOptions,
   type WorksSearchBarValues,
 } from "./schema";
-import { useUpdateSearchParams } from "./use-update-search-params";
+import {
+  type UpdateQueryArgs,
+  useUpdateSearchParams,
+} from "./use-update-search-params";
 
 export interface WorksSearchBarProps {
   className?: string;
@@ -26,31 +31,33 @@ export function WorksSearchBar({
   className,
   defaultValues,
 }: WorksSearchBarProps) {
-  const { updateSearchParams } = useUpdateSearchParams();
-
-  const rootRef = useRef<HTMLDivElement>(null);
+  const searchParams = useSearchParams();
+  const updateSearchParams = useUpdateSearchParams();
 
   const [values, setValues] = useState<WorksSearchBarValues>(defaultValues);
 
-  const handleTagClick = (key: keyof WorksSearchBarValues, value: string) => {
-    setValues((prev) => ({ ...prev, [key]: value }));
-    updateSearchParams(key, value);
+  useEffect(() => {
+    setValues(defaultValues);
+  }, [defaultValues]);
 
-    // このコンポーネントより下に位置していた場合、ここまでスクロールさせる
-    // TODO: window.scrollYの量を調べてベタ書きで記述しているので要改善
-    if (window.scrollY > 383) {
-      window.scrollTo({
-        behavior: "smooth",
-        top:
-          window.scrollY +
-          document.getElementById(IDS.worksGrid)!.getBoundingClientRect().top -
-          rootRef.current!.getBoundingClientRect().height,
-      });
+  const handleTagClick = (key: keyof WorksSearchBarValues, value: string) => {
+    const updateParamsArgs: UpdateQueryArgs[] = [{ name: key, value }];
+
+    if (searchParams.get("page")) {
+      // reset page
+      updateParamsArgs.push({ name: "page", value: "1" });
     }
+
+    updateSearchParams(updateParamsArgs);
+
+    scrollToWorksGridTop();
   };
 
   return (
-    <div className={cn("bg-white pt-3 sm:pt-6", className)} ref={rootRef}>
+    <div
+      className={cn("bg-white pt-3 sm:pt-6", className)}
+      id={IDS.worksSearchBar}
+    >
       <Container>
         <div
           className={cn(

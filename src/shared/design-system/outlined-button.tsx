@@ -17,7 +17,7 @@ const icons = {
 } as const satisfies Record<OutlinedButtonProps["rightIcon"], FC>;
 
 const BASE_CLASS = cn(
-  "h-8 cursor-pointer text-xs font-semibold tracking-[0.1em] text-foreground transition-colors before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-foreground hover:before:h-[2px]",
+  "relative h-8 cursor-pointer text-xs font-semibold tracking-[0.1em] text-foreground transition-colors before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-foreground hover:before:h-[2px]",
 );
 
 export function OutlinedButton<T extends ElementType>(
@@ -54,7 +54,7 @@ export function OutlinedButton<T extends ElementType>(
       <Comp
         className={cn(
           BASE_CLASS,
-          "relative inline-flex items-center justify-center",
+          "inline-flex items-center justify-center",
           className,
         )}
         {...rest}

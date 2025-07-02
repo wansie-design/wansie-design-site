@@ -1,7 +1,7 @@
 import { type ElementType } from "react";
 
 import { type ComponentPropsWithAs } from "@/shared/design-system/lib/as-prop";
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 
 type TagButtonVariant = "keyword" | "category";
 
@@ -13,8 +13,8 @@ export type TagButtonProps<T extends ElementType> = ComponentPropsWithAs<
 };
 
 const variantClasses = {
-  keyword: cn("bg-[#D9D9D9] hover:bg-[#cbcbcb]"),
-  category: cn("border border-current bg-white hover:bg-gray-100 "),
+  keyword: join("bg-[#D9D9D9] hover:bg-[#cbcbcb]"),
+  category: join("border border-current bg-white hover:bg-gray-100 "),
 } as const satisfies Record<TagButtonVariant, string>;
 
 export function TagButton<T extends ElementType>(props: TagButtonProps<T>) {

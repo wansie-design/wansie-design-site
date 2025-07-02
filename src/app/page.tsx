@@ -8,7 +8,7 @@ import { CategoryHeading } from "@/features/works/ui/category-heading";
 import { WorkCard, WorkCardGrid } from "@/features/works/ui/work-card";
 import { WorkSummary } from "@/features/works/ui/work-summary";
 import { Container } from "@/shared/design-system/container";
-import { cn } from "@/shared/design-system/lib/cn";
+import { join } from "@/shared/design-system/lib/cn";
 import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";
 
 const mockContentLayout = (n: number, className?: string) => (
@@ -53,7 +53,7 @@ export default async function Home() {
       <Container className="pt-20 pb-24 md:pb-48">
         <section>
           <HeadingLv1 variant="bordered">ABOUT US</HeadingLv1>
-          {mockContentLayout(5, cn("mt-12"))}
+          {mockContentLayout(5, join("mt-12"))}
         </section>
 
         <section className="mt-32">
@@ -171,7 +171,7 @@ export default async function Home() {
           <HeadingLv1 variant="normal" className="text-center indent-[0.04em]">
             CLIENT
           </HeadingLv1>
-          {mockContentLayout(5, cn("mt-5"))}
+          {mockContentLayout(5, join("mt-5"))}
         </section>
 
         <section className="mt-36 lg:flex lg:justify-between">

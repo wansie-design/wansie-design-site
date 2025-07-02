@@ -14,5 +14,5 @@
     // https://github.com/paolotiu/tailwind-intellisense-regex-list?tab=readme-ov-file#string-endings-most-useful
     ["\\b\\w*ClassName\\b\\s*=\\s*[\"'`]([^\"'`]*)[\"'`]"]
   ],
-  "tailwindCSS.classFunctions": ["cn", "tw\\.[a-z-]+"]
+  "tailwindCSS.classFunctions": ["cn", "join"]
 }

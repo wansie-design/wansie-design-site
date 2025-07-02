@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { type ElementType, type FC } from "react";
 
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 
 import { type ComponentPropsWithAs } from "./lib/as-prop";
 
@@ -16,7 +16,7 @@ const icons = {
   "arrow-down": ArrowDown,
 } as const satisfies Record<OutlinedButtonProps["rightIcon"], FC>;
 
-const BASE_CLASS = cn(
+const BASE_CLASS = join(
   "relative h-8 cursor-pointer text-xs font-semibold tracking-[0.1em] text-foreground transition-colors before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-foreground hover:before:h-[2px]",
 );
 

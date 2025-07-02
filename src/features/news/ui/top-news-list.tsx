@@ -1,7 +1,7 @@
 import { format, parseISO } from "date-fns";
 import Link from "next/link";
 
-import { cn } from "@/shared/design-system/lib/cn";
+import { join } from "@/shared/design-system/lib/cn";
 import { OutlinedButton } from "@/shared/design-system/outlined-button";
 
 type DateFormatTemplate = "yyyy.MM.dd" | "yyyy-MM-dd";
@@ -28,7 +28,7 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
           <li key={newsArticle.id}>
             <Link
               href="/"
-              className={cn(
+              className={join(
                 "flex flex-col gap-y-0.5 py-6",
                 "sm:flex-row sm:items-center sm:gap-x-5 sm:gap-y-0 sm:px-5 sm:transition-colors sm:hover:bg-gray-100",
               )}
@@ -45,7 +45,7 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
         ))}
       </ul>
       <div
-        className={cn(
+        className={join(
           "mt-6 flex justify-end",
           viewMoreButtonHidden && "hidden",
         )}

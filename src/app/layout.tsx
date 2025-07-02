@@ -5,7 +5,7 @@ import { DM_Serif_Text, Noto_Sans_JP } from "next/font/google";
 
 import { Footer } from "@/layouts/footer";
 import { Header } from "@/layouts/header";
-import { cn } from "@/shared/design-system/lib/cn";
+import { join } from "@/shared/design-system/lib/cn";
 
 const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -35,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={cn(
+        className={join(
           "flex min-h-dvh flex-col",
           `${notoSansJp.variable} ${dmSerifText.variable} font-sans`,
         )}

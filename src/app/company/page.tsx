@@ -3,7 +3,7 @@ import { type Metadata } from "next";
 import { ContactBanner } from "@/features/contact/ui/contact-banner";
 import { BackButton } from "@/shared/design-system/back-button";
 import { Container } from "@/shared/design-system/container";
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
 
 export const metadata: Metadata = {
@@ -67,7 +67,7 @@ export default function Page() {
       <Container className="pt-14 pb-24 md:pt-28 md:pb-48">
         <CompanyInfoList records={companyRecords} className="md:hidden" />
         <div
-          className={cn(
+          className={join(
             "hidden",
             "mx-auto w-full max-w-[760px] justify-between md:flex",
           )}

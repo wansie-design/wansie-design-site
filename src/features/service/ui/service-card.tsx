@@ -1,4 +1,4 @@
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 
 function leftFillNum(num: number, targetLength: number) {
   return num.toString().padStart(targetLength, "0");
@@ -14,13 +14,13 @@ export interface ServiceCardItem {
 }
 
 const titleTrackingClasses = {
-  loose: cn("tracking-[0.16em]"),
+  loose: join("tracking-[0.16em]"),
   normal: "",
 } as const satisfies Record<ServiceCardItem["titleTracking"], string>;
 
 const titleFontSizeClasses = {
-  large: cn("text-3xl xl:text-[2.625rem]"),
-  medium: cn("text-2xl lg:text-xl xl:text-[1.6875rem]"),
+  large: join("text-3xl xl:text-[2.625rem]"),
+  medium: join("text-2xl lg:text-xl xl:text-[1.6875rem]"),
 } as const satisfies Record<ServiceCardItem["titleFontSize"], string>;
 
 export interface ServiceCardGridProps {
@@ -52,7 +52,7 @@ export function ServiceCardGrid({ className, items }: ServiceCardGridProps) {
             <div className="relative flex h-8 items-center">
               <hr className="w-full" />
               <div
-                className={cn(
+                className={join(
                   "absolute top-[50%] left-[50%] flex h-8 w-[4.5rem] translate-x-[-50%] translate-y-[-50%]",
                   "font-dm-serif-text items-center justify-center bg-[#F1F0EA] text-xl whitespace-nowrap italic",
                 )}
@@ -61,7 +61,7 @@ export function ServiceCardGrid({ className, items }: ServiceCardGridProps) {
               </div>
             </div>
             <h3
-              className={cn(
+              className={join(
                 "font-dm-serif-text flex h-16 items-center justify-center text-center",
                 titleTrackingClasses[titleTracking],
                 titleFontSizeClasses[titleFontSize],

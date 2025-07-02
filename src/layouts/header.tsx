@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { useId, useState } from "react";
 
 import { Container } from "@/shared/design-system/container";
-import { cn } from "@/shared/design-system/lib/cn";
+import { join } from "@/shared/design-system/lib/cn";
 
 import { ActiveLink } from "./active-link";
 import { HeaderHomeLink } from "./header-home-link";
@@ -57,7 +57,7 @@ export function Header() {
         </nav>
       </Container>
       <div
-        className={cn("bg-gray-100", mobileMenuOpen ? "block" : "hidden")}
+        className={join("bg-gray-100", mobileMenuOpen ? "block" : "hidden")}
         id={mobileMenuId}
       >
         <nav aria-label="グローバルナビゲーション">

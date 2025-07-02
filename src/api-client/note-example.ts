@@ -28,7 +28,6 @@ export async function getNoteExampleRSS({ limit }: { limit: number }) {
       link: item.link,
       pubDate: item.pubDate,
     }))
-    .reverse()
     .slice(0, limit);
 
   // 各フィールドがundefinedの可能性がある型定義なので、

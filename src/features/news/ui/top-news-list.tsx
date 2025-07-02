@@ -1,18 +1,22 @@
-import { format, parseISO } from "date-fns";
-import Link from "next/link";
+import { format } from "date-fns";
 
 import { join } from "@/shared/design-system/lib/cn";
 import { OutlinedButton } from "@/shared/design-system/outlined-button";
 
 type DateFormatTemplate = "yyyy.MM.dd" | "yyyy-MM-dd";
 
-function dateFormat(isoString: string, template: DateFormatTemplate) {
-  const date = parseISO(isoString);
+function dateFormat(dateStr: string, template: DateFormatTemplate) {
+  const date = new Date(dateStr);
   return format(date, template);
 }
 
 export interface TopNewsListProps {
-  newsArticles: Array<{ id: string; title: string; publishedAt: string }>;
+  newsArticles: Array<{
+    id: string;
+    title: string;
+    publishedAt: string;
+    href: string;
+  }>;
   className?: string;
 }
 
@@ -26,8 +30,10 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
       <ul className="divide-foreground border-t-foreground border-b-foreground divide-y border-t border-b">
         {newsArticles.map((newsArticle) => (
           <li key={newsArticle.id}>
-            <Link
-              href="/"
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={newsArticle.href}
               className={join(
                 "flex flex-col gap-y-0.5 py-6",
                 "sm:flex-row sm:items-center sm:gap-x-5 sm:gap-y-0 sm:px-5 sm:transition-colors sm:hover:bg-gray-100",
@@ -40,7 +46,7 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
                 {dateFormat(newsArticle.publishedAt, "yyyy.MM.dd")}
               </time>
               <div>{newsArticle.title}</div>
-            </Link>
+            </a>
           </li>
         ))}
       </ul>
@@ -51,8 +57,10 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
         )}
       >
         <OutlinedButton
-          as={Link}
-          href="/"
+          as="a"
+          href="https://note.com/kind_seal2488/m/m0205f07dde2f"
+          target="_blank"
+          rel="noopener noreferrer"
           alignType="left"
           rightIcon="arrow-right"
           className="w-[100px]"

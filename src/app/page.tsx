@@ -1,4 +1,5 @@
-import { mockGetNewsArticles, mockGetWorks } from "@/api-client/_mock";
+import { mockGetWorks } from "@/api-client/_mock";
+import { getNoteExampleRSS } from "@/api-client/note-example";
 import { ContactBanner } from "@/features/contact/ui/contact-banner";
 import { TopNewsList } from "@/features/news/ui/top-news-list";
 import { serviceItems } from "@/features/service/data";
@@ -41,9 +42,10 @@ export default async function Home() {
     category: "...",
   });
 
-  const mockNewsArticlesResult = await mockGetNewsArticles({
-    limit: 4,
-  });
+  const newsArticles = await getNoteExampleRSS({ limit: 4 });
+  if (!newsArticles) {
+    return <div>News parse failure</div>;
+  }
 
   return (
     <>
@@ -184,7 +186,12 @@ export default async function Home() {
           </HeadingLv1>
           <TopNewsList
             className="mt-8 sm:mt-12 lg:mt-0 lg:max-w-[740px]"
-            newsArticles={mockNewsArticlesResult}
+            newsArticles={newsArticles.map((article) => ({
+              id: article.guid,
+              publishedAt: article.pubDate,
+              title: article.title,
+              href: article.link,
+            }))}
           />
         </section>
 

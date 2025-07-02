@@ -50,7 +50,7 @@ export default async function Home() {
       <div className="flex h-[400px] items-center justify-center bg-gray-300 text-gray-600 md:h-[560px]">
         ヒーローヘッダーが入ります
       </div>
-      <Container className="pt-20 pb-24 text-xs md:pb-48">
+      <Container className="pt-20 pb-24 md:pb-48">
         <section>
           <HeadingLv1 variant="bordered">ABOUT US</HeadingLv1>
           {mockContentLayout(5, cn("mt-12"))}
@@ -115,7 +115,7 @@ export default async function Home() {
                   companyName={work.companyName}
                   keywordTagLinks={work.keywords.map((keyword) => ({
                     href: `/works?keyword=${keyword.value}`,
-                    label: keyword.value,
+                    label: keyword.label,
                   }))}
                 />
               ))}
@@ -147,7 +147,7 @@ export default async function Home() {
                   companyName={work.companyName}
                   keywordTagLinks={work.keywords.map((keyword) => ({
                     href: `/works?keyword=${keyword.value}`,
-                    label: keyword.value,
+                    label: keyword.label,
                   }))}
                 />
               ))}

@@ -8,7 +8,7 @@ import {
   TagToggleGroup,
 } from "@/features/works/ui/works-search-bar/tag-toggle-group";
 import { Container } from "@/shared/design-system/container";
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 import { IDS } from "@/shared/id";
 
 import { scrollToWorksGridTop } from "../scroll-to-works-grid-top";
@@ -67,7 +67,7 @@ export function WorksSearchBar({
         >
           <TagToggleGroup
             label="CATEGORY"
-            toggleContainerClassName={cn(
+            toggleContainerClassName={join(
               "-mx-5 *:first:ml-5 *:last:mr-5",
               "sm:-mx-0 sm:*:first:ml-0 sm:*:last:mr-0",
             )}
@@ -84,7 +84,7 @@ export function WorksSearchBar({
           </TagToggleGroup>
           <TagToggleGroup
             label="KEYWORD"
-            toggleContainerClassName={cn(
+            toggleContainerClassName={join(
               "-mx-5 *:first:ml-5 *:last:mr-5",
               "sm:-mx-0 sm:*:first:ml-0 sm:*:last:mr-0",
             )}

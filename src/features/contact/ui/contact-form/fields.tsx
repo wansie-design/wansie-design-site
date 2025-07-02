@@ -3,7 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import { type ComponentPropsWithRef, useState } from "react";
 
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 
 export function FieldLabel(props: ComponentPropsWithRef<"label">) {
   const { className, ...rest } = props;
@@ -22,9 +22,8 @@ export function FieldLabel(props: ComponentPropsWithRef<"label">) {
 // ----------------------------------------
 
 // TODO: デザイントークンを利用する
-const FIELD_BASE_CLASSES = cn(
-  "border border-[#B6B6B6] text-sm tracking-[0.25em] transition-colors",
-  "[[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
+const FIELD_BASE_CLASSES = join(
+  "border border-[#B6B6B6] text-sm tracking-[0.25em] transition-colors [[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
 );
 
 // ----------------------------------------

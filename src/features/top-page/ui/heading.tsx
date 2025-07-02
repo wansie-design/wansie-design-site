@@ -1,16 +1,16 @@
 import { type ComponentPropsWithRef } from "react";
 
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 
 export interface HeadingLv1Props extends ComponentPropsWithRef<"h2"> {
   variant: "normal" | "bordered";
 }
 
 const classNames = {
-  normal: cn(
+  normal: join(
     "text-3xl font-bold tracking-[0.04em] sm:text-4xl md:text-[3.25rem]",
   ),
-  bordered: cn(
+  bordered: join(
     "text-3xl font-bold tracking-[0.04em] sm:text-4xl md:text-[3.25rem]",
     "block border-t border-t-foreground pt-4",
   ),

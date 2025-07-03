@@ -46,7 +46,7 @@ export function Footer(props: FooterProps) {
     <footer {...props}>
       <div className="bg-foreground py-12 md:py-28">
         <Container>
-          <h2 className="text-center text-2xl font-bold text-white sm:text-3xl md:text-[2.5rem]">
+          <h2 className="typography-headline-2 text-center text-white">
             OUR OTHER SERVICE
           </h2>
           <div className="mx-auto mt-6 flex max-w-[1080px] flex-col justify-between gap-y-5 md:mt-11 md:flex-row md:gap-y-0">
@@ -98,7 +98,7 @@ export function Footer(props: FooterProps) {
               ))}
             </ul>
           </div>
-          <p className="text-2xs mt-11 text-center indent-[0.07em] tracking-[0.07em] text-white">
+          <p className="mt-11 text-center indent-[0.1em] text-xs tracking-[0.07em] text-white">
             &copy; mid inc. All rights reserved.
           </p>
         </Container>

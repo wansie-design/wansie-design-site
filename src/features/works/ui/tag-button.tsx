@@ -23,7 +23,7 @@ export function TagButton<T extends ElementType>(props: TagButtonProps<T>) {
   return (
     <Comp
       className={cn(
-        "text-2xs text-foreground inline-flex h-6 min-w-24 cursor-pointer items-center justify-center rounded-full px-2.5 indent-[0.1em] font-bold tracking-[0.1em] transition-colors",
+        "text-foreground inline-flex h-6 min-w-24 cursor-pointer items-center justify-center rounded-full px-2.5 indent-[0.1em] text-[0.625rem] font-bold tracking-[0.1em] transition-colors",
         variantClasses[variant],
         className,
       )}

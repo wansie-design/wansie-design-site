@@ -10,10 +10,7 @@ export function FieldLabel(props: ComponentPropsWithRef<"label">) {
 
   return (
     <label
-      className={cn(
-        "inline-block text-sm font-medium tracking-[0.25em]",
-        className,
-      )}
+      className={cn("typography-body-md inline-block font-medium", className)}
       {...rest}
     />
   );
@@ -23,7 +20,7 @@ export function FieldLabel(props: ComponentPropsWithRef<"label">) {
 
 // TODO: デザイントークンを利用する
 const FIELD_BASE_CLASSES = join(
-  "border border-[#B6B6B6] text-sm tracking-[0.25em] transition-colors [[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
+  "border border-[#B6B6B6] typography-body-md transition-colors [[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
 );
 
 // ----------------------------------------
@@ -142,7 +139,7 @@ export function FieldDescription(props: ComponentPropsWithRef<"p">) {
   return (
     <p
       // TODO: デザイントークンを利用する
-      className={cn("text-xs tracking-[0.15em] text-[#808080]", className)}
+      className={cn("typography-body-sm text-[#808080]", className)}
       {...rest}
     />
   );
@@ -154,9 +151,6 @@ export function FieldErrorText(props: ComponentPropsWithRef<"p">) {
   const { className, ...rest } = props;
 
   return (
-    <p
-      className={cn("text-xs tracking-[0.15em] text-red-600", className)}
-      {...rest}
-    />
+    <p className={cn("typography-body-sm text-red-600", className)} {...rest} />
   );
 }

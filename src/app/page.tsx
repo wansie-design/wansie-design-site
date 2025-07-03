@@ -159,7 +159,7 @@ export default async function Home() {
           <HeadingLv1 id="service-menu" variant="bordered">
             SERVICE MENU
           </HeadingLv1>
-          <p className="mt-5 text-sm">
+          <p className="typography-body-md mt-5">
             ブランドやプロダクトの立ち上げ・発信に必要なクリエイティブとシステム開発をワンストップで対応しています。
             <br />
             ロゴやWEBサイトの制作、EC構築、CMS開発、SNS運用設計など、幅広い領域をカバー。

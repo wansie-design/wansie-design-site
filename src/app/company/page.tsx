@@ -34,12 +34,7 @@ interface CompanyInfoListProps {
 
 function CompanyInfoList({ records, className }: CompanyInfoListProps) {
   return (
-    <dl
-      className={cn(
-        "space-y-5 text-xs tracking-[0.25em] md:space-y-10",
-        className,
-      )}
-    >
+    <dl className={cn("typography-body-sm space-y-5 md:space-y-10", className)}>
       {records.map((record) => (
         <div
           key={record.title}

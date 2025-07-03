@@ -82,7 +82,7 @@ export function TagToggle({ checked, className, ...rest }: TagToggleProps) {
       role="radio"
       aria-checked={checked}
       className={cn(
-        "text-2xs inline-flex h-6 min-w-24 cursor-pointer items-center justify-center rounded-full px-2.5 indent-[0.1em] font-bold tracking-[0.1em] transition-colors",
+        "inline-flex h-6 min-w-24 cursor-pointer items-center justify-center rounded-full px-2.5 indent-[0.1em] text-[0.625rem] font-bold tracking-[0.1em] transition-colors",
         "border border-[#808080] bg-white text-[#808080] hover:bg-gray-100",
         "[[aria-checked='true']]:text-foreground [[aria-checked='true']]:bg-[#D9D9D9] [[aria-checked='true']]:hover:bg-[#D9D9D9]",
         className,

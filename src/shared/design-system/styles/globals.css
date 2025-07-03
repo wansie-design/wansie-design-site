@@ -17,8 +17,8 @@
   --color-gray-natural: #d9d9d9;
   --color-gray-light: #f4f4f4;
   --color-background: #ffffff;
-  --color-error-600: #e7000b; /* default red/600 */
-  --color-error-50: #fef2f2; /* default red/50 */
+  --color-error-foreground: #e7000b; /* default red/600 */
+  --color-error-background: #fef2f2; /* default red/50 */
 
   --font-sans:
     "Helvetica Neue", Arial, var(--font-noto-sans-jp),

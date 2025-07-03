@@ -18,9 +18,8 @@ export function FieldLabel(props: ComponentPropsWithRef<"label">) {
 
 // ----------------------------------------
 
-// TODO: デザイントークンを利用する
 const FIELD_BASE_CLASSES = join(
-  "border border-[#B6B6B6] typography-body-md transition-colors [[aria-invalid='true']]:border-red-600 [[aria-invalid='true']]:bg-red-50",
+  "border border-gray-dark typography-body-md transition-colors [[aria-invalid='true']]:border-error-600 [[aria-invalid='true']]:bg-error-50",
 );
 
 // ----------------------------------------
@@ -34,8 +33,7 @@ export function TextField({
       type="text"
       className={cn(
         FIELD_BASE_CLASSES,
-        // TODO: デザイントークンを利用する
-        "h-[3.125rem] rounded-full px-6 placeholder:text-[#848484]",
+        "placeholder:text-gray-darkest h-[3.125rem] rounded-full px-6",
         className,
       )}
       {...rest}
@@ -53,8 +51,7 @@ export function TextareaField({
     <textarea
       className={cn(
         FIELD_BASE_CLASSES,
-        // TODO: デザイントークンを利用する
-        "block rounded-[1.25rem] px-6 py-4 placeholder:text-[#848484]",
+        "placeholder:text-gray-darkest block rounded-[1.25rem] px-6 py-4",
         className,
       )}
       {...rest}
@@ -107,9 +104,8 @@ export function SelectField(props: SelectFieldProps) {
         }}
         data-placeholder-visible={placeholderVisible}
         className={cn(
-          // TODO: デザイントークンを利用する
           FIELD_BASE_CLASSES,
-          "h-[3.125rem] appearance-none rounded-full px-6 [-webkit-appearance:none] data-[placeholder-visible='true']:text-[#848484]",
+          "data-[placeholder-visible='true']:text-gray-darkest h-[3.125rem] appearance-none rounded-full px-6 [-webkit-appearance:none]",
           selectClassName,
         )}
         {...rest}
@@ -125,8 +121,7 @@ export function SelectField(props: SelectFieldProps) {
           </option>
         ))}
       </select>
-      {/* TODO: デザイントークンを利用する */}
-      <ChevronDown className="absolute top-[50%] right-4 translate-y-[-50%] text-[#808080]" />
+      <ChevronDown className="text-gray-darkest absolute top-[50%] right-4 translate-y-[-50%]" />
     </div>
   );
 }
@@ -138,8 +133,7 @@ export function FieldDescription(props: ComponentPropsWithRef<"p">) {
 
   return (
     <p
-      // TODO: デザイントークンを利用する
-      className={cn("typography-body-sm text-[#808080]", className)}
+      className={cn("typography-body-sm text-gray-darkest", className)}
       {...rest}
     />
   );
@@ -151,6 +145,9 @@ export function FieldErrorText(props: ComponentPropsWithRef<"p">) {
   const { className, ...rest } = props;
 
   return (
-    <p className={cn("typography-body-sm text-red-600", className)} {...rest} />
+    <p
+      className={cn("typography-body-sm text-error-600", className)}
+      {...rest}
+    />
   );
 }

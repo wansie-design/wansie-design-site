@@ -13,8 +13,12 @@ export type TagButtonProps<T extends ElementType> = ComponentPropsWithAs<
 };
 
 const variantClasses = {
-  keyword: join("bg-[#D9D9D9] hover:bg-[#cbcbcb]"),
-  category: join("border border-current bg-white hover:bg-gray-100 "),
+  keyword: join(
+    "[transition:filter_200ms] bg-gray-natural hover:brightness-95",
+  ),
+  category: join(
+    "transition-colors border border-current bg-white hover:bg-gray-light",
+  ),
 } as const satisfies Record<TagButtonVariant, string>;
 
 export function TagButton<T extends ElementType>(props: TagButtonProps<T>) {

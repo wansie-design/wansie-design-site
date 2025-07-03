@@ -17,7 +17,7 @@ const mockContentLayout = (n: number, className?: string) => (
       const num = i + 1;
 
       return (
-        <Placeholder key={i} className="h-12 bg-gray-300 text-gray-600">
+        <Placeholder key={i} className="h-12">
           Dummy content ({num} / {n})
         </Placeholder>
       );
@@ -47,9 +47,9 @@ export default async function Home() {
 
   return (
     <>
-      <div className="flex h-[400px] items-center justify-center bg-gray-300 text-gray-600 md:h-[560px]">
+      <Placeholder className="h-[400px] md:h-[560px]">
         ヒーローヘッダーが入ります
-      </div>
+      </Placeholder>
       <Container className="pt-20 pb-24 md:pb-48">
         <section>
           <HeadingLv1 variant="bordered">ABOUT US</HeadingLv1>

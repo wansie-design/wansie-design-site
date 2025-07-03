@@ -38,8 +38,7 @@ function CompanyInfoList({ records, className }: CompanyInfoListProps) {
       {records.map((record) => (
         <div
           key={record.title}
-          // TODO: デザイントークンを利用する
-          className="flex border-b border-[#B6B6B6] pb-5 md:pb-10"
+          className="border-gray-dark flex border-b pb-5 md:pb-10"
         >
           <dt className="w-28 text-left align-top font-normal">
             {record.title}

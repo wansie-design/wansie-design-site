@@ -30,8 +30,7 @@ function PrimaryNavLink({ href, label }: { href: string; label: string }) {
 function SecondaryNavLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
-      // TODO: デザイントークンを利用する
-      className="inline-flex h-6 items-center text-xs font-medium text-[#D9D9D9] underline-offset-4 outline-current hover:underline"
+      className="text-gray-natural inline-flex h-6 items-center text-xs font-medium underline-offset-4 outline-current hover:underline"
       href={href}
     >
       {label}
@@ -59,10 +58,7 @@ export function Footer(props: FooterProps) {
           </div>
         </Container>
       </div>
-      <div
-        // TODO: デザイントークンを利用する
-        className="bg-[#676565] pt-8 pb-7 md:pt-[4.5rem]"
-      >
+      <div className="bg-[#676565] pt-8 pb-7 md:pt-[4.5rem]">
         <Container>
           <div className="sm:flex sm:justify-between lg:items-center">
             <div className="text-white">

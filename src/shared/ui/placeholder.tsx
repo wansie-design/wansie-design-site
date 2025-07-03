@@ -12,7 +12,7 @@ export function Placeholder({
   return (
     <div
       className={cn(
-        "flex items-center justify-center bg-gray-300 text-gray-600",
+        "bg-gray-natural text-foreground flex items-center justify-center",
         className,
       )}
       {...rest}

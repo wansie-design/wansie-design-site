@@ -17,7 +17,7 @@ export default function Page() {
           aria-hidden="true"
           className="size-40"
           strokeWidth={1.5}
-          color="var(--color-gray-300)"
+          color="var(--color-gray-natural)"
         />
         <h1 className="mt-10 text-xl font-bold sm:text-4xl">
           お問い合わせありがとうございます

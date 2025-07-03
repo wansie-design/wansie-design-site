@@ -21,7 +21,7 @@ export function ContactBanner({
     >
       <div className="relative mx-auto aspect-[1.15] w-full lg:mx-0 lg:max-w-[524px]">
         <Image
-          className="block w-full bg-gray-200 object-cover"
+          className="block w-full object-cover"
           // TODO: 画像を差し替え
           src="/images/desk-and-papers@2x.png"
           alt=""

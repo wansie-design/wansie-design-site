@@ -16,8 +16,6 @@ export interface TopNewsListProps {
   className?: string;
 }
 
-// TODO: デザイントークンを利用する
-
 export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
   const viewMoreButtonHidden = newsArticles.length <= 3;
 
@@ -30,7 +28,7 @@ export function TopNewsList({ newsArticles, className }: TopNewsListProps) {
               href="/"
               className={join(
                 "flex flex-col gap-y-0.5 py-6",
-                "sm:flex-row sm:items-center sm:gap-x-5 sm:gap-y-0 sm:px-5 sm:transition-colors sm:hover:bg-gray-100",
+                "sm:hover:bg-gray-light sm:flex-row sm:items-center sm:gap-x-5 sm:gap-y-0 sm:px-5 sm:transition-colors",
               )}
             >
               <time

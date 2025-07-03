@@ -1,13 +1,15 @@
 "use client";
 
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { useId, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { type MouseEvent, useId, useState } from "react";
 
 import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
+import { rem } from "@/shared/design-system/lib/unit";
 
 import { ActiveLink } from "./active-link";
 import { HeaderHomeLink } from "./header-home-link";
+import { usePathnameChange } from "./use-pathname-change";
 
 const navItems = [
   { href: "/works", label: "WORKS" },
@@ -22,6 +24,16 @@ export function Header() {
   const mobileMenuId = useId();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const handleMobileMenuItemClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.currentTarget.getAttribute("aria-current") === "page") {
+      setMobileMenuOpen(false);
+    }
+  };
+
+  usePathnameChange(() => {
+    setMobileMenuOpen(false);
+  });
+
   return (
     <header>
       <Container className="flex h-20 items-center justify-between">
@@ -34,12 +46,12 @@ export function Header() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-label={mobileMenuOpen ? "メニューを開く" : "メニューを閉じる"}
+          aria-label={mobileMenuOpen ? "メニューを閉じる" : "メニューを開く"}
           aria-expanded={mobileMenuOpen}
           aria-controls={mobileMenuId}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center bg-gray-800 text-xl text-white md:hidden"
+          className="inline-flex size-10 cursor-pointer items-center justify-center text-xl transition-colors md:hidden"
         >
-          {mobileMenuOpen ? <ChevronUp /> : <ChevronDown />}
+          {mobileMenuOpen ? <X size={rem(28)} /> : <Menu size={rem(28)} />}
         </button>
         <nav aria-label="グローバルナビゲーション" className="hidden md:block">
           <ul className="flex gap-x-4">
@@ -57,7 +69,7 @@ export function Header() {
         </nav>
       </Container>
       <div
-        className={join("bg-gray-100", mobileMenuOpen ? "block" : "hidden")}
+        className={join("bg-white", !mobileMenuOpen && "hidden")}
         id={mobileMenuId}
       >
         <nav aria-label="グローバルナビゲーション">
@@ -66,8 +78,8 @@ export function Header() {
               <li key={href}>
                 <ActiveLink
                   href={href}
-                  className="block px-5 py-4 text-sm font-bold tracking-[0.05em] active:bg-gray-200"
-                  onClick={() => setMobileMenuOpen(false)}
+                  className="active:bg-gray-darkest block px-5 py-4 text-sm font-bold tracking-[0.05em] transition-colors active:text-white"
+                  onClick={handleMobileMenuItemClick}
                 >
                   {label}
                 </ActiveLink>

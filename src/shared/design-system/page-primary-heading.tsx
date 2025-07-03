@@ -35,7 +35,7 @@ export function PagePrimaryHeading(props: PagePrimaryHeadingProps) {
     >
       {backgroundImgUrl ? (
         <>
-          <div className="absolute top-0 left-0 h-full w-full bg-[#848484] mix-blend-multiply" />
+          <div className="bg-gray-darkest absolute top-0 left-0 h-full w-full mix-blend-multiply" />
           <span className="absolute top-0 left-0 flex h-full w-full items-center justify-center">
             {children}
           </span>

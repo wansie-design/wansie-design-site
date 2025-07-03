@@ -255,12 +255,7 @@ export function ContactForm({ className }: { className?: string }) {
         </div>
 
         <p className="typography-body-lg mt-12 text-center indent-[0.1em]">
-          <TextAnchor
-            href="/privacy-policy"
-            target="_blank"
-            // TODO: デザイントークンを利用する
-            className="text-[#7CA2F4]"
-          >
+          <TextAnchor href="/privacy-policy" target="_blank">
             プライバシーポリシー
           </TextAnchor>
           に同意したものとみなされます。

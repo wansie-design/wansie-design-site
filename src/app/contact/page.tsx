@@ -21,11 +21,15 @@ export default function Page() {
             Designへのお問い合わせは、必要事項を入力の上、下記フォームよりお願いいたします。
           </p>
           <p className="typography-body-lg md:indent-[0.1em]">
-            <TextAnchor target="_blank" href="https://wansie.tokyo/uniform/">
+            <TextAnchor
+              external
+              target="_blank"
+              href="https://wansie.tokyo/uniform/"
+            >
               Wansie Uniform
             </TextAnchor>
             や、
-            <TextAnchor target="_blank" href="https://mid-group.co/">
+            <TextAnchor external target="_blank" href="https://mid-group.co/">
               株式会社mid
             </TextAnchor>
             へのお問い合わせは、お手数ですが各サイトよりお願いいたします。

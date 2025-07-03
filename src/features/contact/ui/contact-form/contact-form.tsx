@@ -230,7 +230,7 @@ export function ContactForm({ className }: { className?: string }) {
                   <FormLabel as={FieldLabel} className="md:mt-3 md:w-48">
                     お問い合わせ内容
                   </FormLabel>
-                  <FormControl>
+                  <FormControl hasDescription>
                     <TextareaField
                       className="mt-4 w-full md:mt-0 md:w-[520px]"
                       placeholder=""

@@ -19,7 +19,7 @@ export function FieldLabel(props: ComponentPropsWithRef<"label">) {
 // ----------------------------------------
 
 const FIELD_BASE_CLASSES = join(
-  "border border-gray-dark typography-body-md transition-colors [[aria-invalid='true']]:border-error-600 [[aria-invalid='true']]:bg-error-50",
+  "border border-gray-dark typography-body-md transition-colors [[aria-invalid='true']]:border-error-foreground [[aria-invalid='true']]:bg-error-background",
 );
 
 // ----------------------------------------
@@ -146,7 +146,7 @@ export function FieldErrorText(props: ComponentPropsWithRef<"p">) {
 
   return (
     <p
-      className={cn("typography-body-sm text-error-600", className)}
+      className={cn("typography-body-sm text-error-foreground", className)}
       {...rest}
     />
   );

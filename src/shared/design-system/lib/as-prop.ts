@@ -5,7 +5,7 @@ import { type ComponentPropsWithRef, type ElementType, type JSX } from "react";
 // 注: `forwardRef`は React 19 なので不要。
 
 // 注意:
-// 異なるHTMLタグの要素を切り替える可能性があるときに使うこと!
+// 大きく異なるHTMLタグまたはコンポーネントで、要素を切り替える可能性があるときに使うこと!
 // (それ以外のユースケースは過剰)
 
 type DistributiveOmit<

@@ -18,7 +18,7 @@ export function WorkSummary({
   return (
     <>
       <div className={cn("flex items-center justify-between", className)}>
-        <p className="text-sm tracking-[0.1em] sm:max-w-[70%] lg:max-w-full">
+        <p className="typography-body-md sm:max-w-[70%] lg:max-w-full">
           {description}
         </p>
         {viewMoreVisible && (

@@ -19,9 +19,7 @@ export function CategoryHeading(props: CategoryHeadingProps) {
         </span>
         <hr className="ml-4 w-full" />
       </div>
-      <div className="text-2xl font-bold sm:text-3xl md:text-[2.75rem]">
-        {children}
-      </div>
+      <div className="typography-headline-2">{children}</div>
     </h3>
   );
 }

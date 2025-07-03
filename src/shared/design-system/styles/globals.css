@@ -21,10 +21,7 @@
     "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "sans-serif";
   --font-dm-serif-text: var(--font-dm-serif-text);
 
-  /* 2xsだけフォントサイズを追加 */
   /* line-heightはすべて1.6に上書き */
-  --text-2xs: 0.625rem;
-  --text-2xs--line-height: var(--line-height);
   --text-xs: 0.75rem;
   --text-xs--line-height: var(--line-height);
   --text-sm: 0.875rem;
@@ -68,6 +65,48 @@ body {
     outline: 2px solid var(--foreground);
     outline-offset: 2px;
   }
+}
+
+@utility typography-headline-1 {
+  font-size: 1.875rem /* 30px */;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+
+  @media (width >= theme(--breakpoint-sm)) {
+    font-size: 2.25rem /* 36px */;
+  }
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 3.25rem /* 52px */;
+  }
+}
+
+@utility typography-headline-2 {
+  font-size: 1.5rem; /* 24px */
+  font-weight: bold;
+
+  @media (width >= theme(--breakpoint-sm)) {
+    font-size: 1.875rem; /* 30px */
+  }
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 2.5rem; /* 40px */
+  }
+}
+
+@utility typography-body-lg {
+  font-size: 1rem; /* 16px */
+  letter-spacing: 0.1em;
+}
+
+@utility typography-body-md {
+  font-size: 0.875rem; /* 14px */
+  letter-spacing: 0.1em;
+}
+
+@utility typography-body-sm {
+  font-size: 0.75rem; /* 12px */
+  letter-spacing: 0.1em;
 }
 
 @utility scroll-hidden {

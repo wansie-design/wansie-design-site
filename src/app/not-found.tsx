@@ -23,8 +23,12 @@ export default function NotFound() {
           ページが見つかりません
         </h1>
         <div className="mt-8 space-y-2.5 sm:text-center">
-          <p>申し訳ありませんが、お探しのページは見つかりませんでした。</p>
-          <p>ページが移動・削除されたか、URLが間違っている可能性があります。</p>
+          <p className="typography-body-lg sm:indent-[0.1em]">
+            申し訳ありませんが、お探しのページは見つかりませんでした。
+          </p>
+          <p className="typography-body-lg sm:indent-[0.1em]">
+            ページが移動・削除されたか、URLが間違っている可能性があります。
+          </p>
         </div>
         <div className="mt-8 flex items-center">
           <OutlinedButton

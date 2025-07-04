@@ -6,13 +6,21 @@ import { type ComponentPropsWithRef, useState } from "react";
 import { cn, join } from "@/shared/design-system/lib/cn";
 
 export function FieldLabel(props: ComponentPropsWithRef<"label">) {
-  const { className, ...rest } = props;
+  const { className, children, ...rest } = props;
 
   return (
     <label
       className={cn("typography-body-md inline-block font-medium", className)}
       {...rest}
-    />
+    >
+      {children}
+      <span
+        className="ml-1.5 inline-block text-red-600"
+        aria-label="必須の項目"
+      >
+        *
+      </span>
+    </label>
   );
 }
 

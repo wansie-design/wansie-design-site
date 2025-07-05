@@ -8,22 +8,29 @@ import { CategoryHeading } from "@/features/works/ui/category-heading";
 import { WorkCard, WorkCardGrid } from "@/features/works/ui/work-card";
 import { WorkSummary } from "@/features/works/ui/work-summary";
 import { Container } from "@/shared/design-system/container";
-import { join } from "@/shared/design-system/lib/cn";
 import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";
 
-const mockContentLayout = (n: number, className?: string) => (
-  <PlaceholderList className={className}>
-    {Array.from({ length: n }).map((_, i) => {
-      const num = i + 1;
+function MockContentLayout({
+  n,
+  className,
+}: {
+  n: number;
+  className?: string;
+}) {
+  return (
+    <PlaceholderList className={className}>
+      {Array.from({ length: n }).map((_, i) => {
+        const num = i + 1;
 
-      return (
-        <Placeholder key={i} className="h-12">
-          Dummy content ({num} / {n})
-        </Placeholder>
-      );
-    })}
-  </PlaceholderList>
-);
+        return (
+          <Placeholder key={i} className="h-12">
+            Dummy content ({num} / {n})
+          </Placeholder>
+        );
+      })}
+    </PlaceholderList>
+  );
+}
 
 export default async function Home() {
   const mockBrandingDesignWorksResult = await mockGetWorks({
@@ -53,7 +60,7 @@ export default async function Home() {
       <Container className="pt-20 pb-24 md:pb-48">
         <section>
           <HeadingLv1 variant="bordered">ABOUT US</HeadingLv1>
-          {mockContentLayout(5, join("mt-12"))}
+          <MockContentLayout n={5} className="mt-12" />
         </section>
 
         <section className="mt-32">
@@ -171,7 +178,7 @@ export default async function Home() {
           <HeadingLv1 variant="normal" className="text-center indent-[0.04em]">
             CLIENT
           </HeadingLv1>
-          {mockContentLayout(5, join("mt-5"))}
+          <MockContentLayout n={5} className="mt-5" />
         </section>
 
         <section className="mt-36 lg:flex lg:justify-between">

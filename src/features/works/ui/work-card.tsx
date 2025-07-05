@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type ComponentPropsWithRef } from "react";
 
-import { cn, join } from "@/shared/design-system/lib/cn";
+import { cn } from "@/shared/design-system/lib/cn";
 
 import { TagButton } from "./tag-button";
 
@@ -12,18 +12,21 @@ export interface WorkCardGridProps extends ComponentPropsWithRef<"div"> {
   column: "md:2 lg:3" | "lg:3";
 }
 
-const columnClasses = {
-  "md:2 lg:3": join(
+const columnClassNames = {
+  "md:2 lg:3":
     "md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-10 lg:grid-cols-3 lg:gap-x-4 lg:gap-y-12",
-  ),
-  "lg:3": join("lg:grid lg:grid-cols-3 lg:gap-x-4 lg:gap-y-12"),
+  "lg:3": "lg:grid lg:grid-cols-3 lg:gap-x-4 lg:gap-y-12",
 } as const satisfies Record<WorkCardGridProps["column"], string>;
 
 export function WorkCardGrid(props: WorkCardGridProps) {
   const { column, className, ...rest } = props;
   return (
     <div
-      className={cn("flex flex-col gap-y-8", columnClasses[column], className)}
+      className={cn(
+        "flex flex-col gap-y-8",
+        columnClassNames[column],
+        className,
+      )}
       {...rest}
     />
   );

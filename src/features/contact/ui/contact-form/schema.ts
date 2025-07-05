@@ -1,5 +1,7 @@
 import z from "zod/v4";
 
+import { type MockSendContactRequest } from "@/api-client/_mock";
+
 import { type RadioOption } from "./fields";
 
 export const subjectOptions = [
@@ -7,7 +9,7 @@ export const subjectOptions = [
   { value: "renewal", label: "リニューアルのご相談" },
   { value: "partner", label: "パートナー・業務提携のご相談" },
   { value: "other", label: "その他のお問い合わせ" },
-] as const satisfies RadioOption[];
+] as const satisfies Array<RadioOption<MockSendContactRequest["subject"]>>;
 
 export const contactFormSchema = z.object({
   /**

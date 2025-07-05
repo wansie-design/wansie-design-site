@@ -65,9 +65,9 @@ export function TextareaField({
 
 // ----------------------------------------
 
-export interface RadioOption {
+export interface RadioOption<T extends string = string> {
   label: string;
-  value: string;
+  value: T;
 }
 
 export interface RadioGroupProps

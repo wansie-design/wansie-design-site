@@ -204,7 +204,7 @@ export function ContactForm({ className }: { className?: string }) {
                   </FormLabel>
                   <FormControl>
                     <RadioGroup
-                      className="mt-4 w-full sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-1 md:mt-0 md:w-[520px]"
+                      className="mt-4 flex flex-col gap-y-3 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-1 md:mt-0 md:w-[520px]"
                       options={subjectOptions}
                       {...field}
                     />

@@ -14,7 +14,7 @@ import {
   FieldDescription,
   FieldErrorText,
   FieldLabel,
-  SelectField,
+  RadioGroup,
   TextareaField,
   TextField,
 } from "./fields";
@@ -199,15 +199,13 @@ export function ContactForm({ className }: { className?: string }) {
             name="subject"
             render={({ field }) => (
               <FormItem className="w-full md:w-auto">
-                <FieldRow>
-                  <FormLabel as={FieldLabel} className="md:w-48">
+                <FieldRow className="md:items-start" role="radiogroup">
+                  <FormLabel as={FieldLabel} className="md:mt-3 md:w-48">
                     ご要件
                   </FormLabel>
                   <FormControl>
-                    <SelectField
-                      className="mt-4 md:mt-0"
-                      selectClassName="w-full md:w-[520px]"
-                      placeholder="選択ください"
+                    <RadioGroup
+                      className="mt-4 w-full sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-1 md:mt-0 md:w-[520px]"
                       options={subjectOptions}
                       {...field}
                     />
@@ -254,7 +252,7 @@ export function ContactForm({ className }: { className?: string }) {
           />
         </div>
 
-        <p className="typography-body-lg mt-12 text-center indent-[0.1em]">
+        <p className="typography-body-lg mt-8 md:mt-12 md:text-center md:indent-[0.1em]">
           <TextAnchor href="/privacy-policy" target="_blank">
             プライバシーポリシー
           </TextAnchor>
@@ -267,10 +265,10 @@ export function ContactForm({ className }: { className?: string }) {
           </div>
         )}
 
-        <div className="mt-20 flex justify-center">
+        <div className="mt-12 flex justify-center md:mt-20">
           <Button
             type="submit"
-            className="w-[360px] indent-[1em] tracking-[1em]"
+            className="w-full tracking-[1em] md:w-[360px] md:indent-[1em]"
             disabled={form.formState.isSubmitting}
           >
             送信

@@ -1,6 +1,6 @@
 import z from "zod/v4";
 
-import { type SelectOption } from "./fields";
+import { type RadioOption } from "./fields";
 
 const EMAIL_REGEX =
   /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i;
@@ -8,10 +8,11 @@ const EMAIL_REGEX =
 const TEL_REGEX = /^(?:0\d{1,4})-(?:\d{1,4})-(?:\d{4})$/;
 
 export const subjectOptions = [
-  { value: "1", label: "ご要件 (1)" },
-  { value: "2", label: "ご要件 (2)" },
-  { value: "3", label: "ご要件 (3)" },
-] as const satisfies SelectOption[];
+  { value: "website", label: "WEBサイト制作のご相談" },
+  { value: "renewal", label: "リニューアルのご相談" },
+  { value: "partner", label: "パートナー・業務提携のご相談" },
+  { value: "other", label: "その他のお問い合わせ" },
+] as const satisfies RadioOption[];
 
 export const contactFormSchema = z.object({
   /**

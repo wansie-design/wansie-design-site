@@ -14,7 +14,7 @@ import {
   FieldDescription,
   FieldErrorText,
   FieldLabel,
-  SelectField,
+  RadioGroup,
   TextareaField,
   TextField,
 } from "./fields";
@@ -199,15 +199,13 @@ export function ContactForm({ className }: { className?: string }) {
             name="subject"
             render={({ field }) => (
               <FormItem className="w-full md:w-auto">
-                <FieldRow>
-                  <FormLabel as={FieldLabel} className="md:w-48">
+                <FieldRow className="md:items-start" role="radiogroup">
+                  <FormLabel as={FieldLabel} className="md:mt-3 md:w-48">
                     ご要件
                   </FormLabel>
                   <FormControl>
-                    <SelectField
-                      className="mt-4 md:mt-0"
-                      selectClassName="w-full md:w-[520px]"
-                      placeholder="選択ください"
+                    <RadioGroup
+                      className="mt-4 w-full sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-1 md:mt-0 md:w-[520px]"
                       options={subjectOptions}
                       {...field}
                     />

@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
-import { type ComponentPropsWithRef, useState } from "react";
+import { CircleIcon } from "lucide-react";
+import { type ComponentProps, type ComponentPropsWithRef } from "react";
 
 import { cn, join } from "@/shared/design-system/lib/cn";
 
@@ -69,67 +69,70 @@ export function TextareaField({
 
 // ----------------------------------------
 
-function useInitialValue<T>(value: T) {
-  return useState(value)[0];
-}
-
-export interface SelectOption {
-  value: string;
+export interface RadioOption {
   label: string;
+  value: string;
 }
 
-export interface SelectFieldProps
-  extends Omit<ComponentPropsWithRef<"select">, "children"> {
-  options: readonly SelectOption[];
-  placeholder?: string;
-  selectClassName?: string;
+export interface RadioGroupProps
+  extends Omit<ComponentPropsWithRef<"div">, "onChange" | "onBlur"> {
+  name?: string;
+  options: RadioOption[];
+  value?: string;
+  onChange?: (value: string) => void;
+  onBlur?: ComponentProps<"input">["onBlur"];
 }
 
-export function SelectField(props: SelectFieldProps) {
+export function RadioGroup(props: RadioGroupProps) {
   const {
+    name,
     options,
-    placeholder,
-    selectClassName,
     value,
     onChange,
-    className,
+    onBlur,
+    "aria-invalid": ariaInvalid,
     ...rest
   } = props;
-  const initialValue = useInitialValue(value);
-  const [changed, setChanged] = useState(false);
-
-  const placeholderVisible = placeholder && !initialValue && !changed;
 
   return (
-    <div className={cn("relative", className)}>
-      <select
-        value={value}
-        onChange={(event) => {
-          if (!changed) {
-            setChanged(true);
-          }
-          onChange?.(event);
-        }}
-        data-placeholder-visible={placeholderVisible}
-        className={cn(
-          FIELD_BASE_CLASSES,
-          "data-[placeholder-visible='true']:text-gray-darkest h-[3.125rem] appearance-none rounded-full px-6 [-webkit-appearance:none]",
-          selectClassName,
-        )}
-        {...rest}
-      >
-        {placeholder && (
-          <option value="" disabled={changed}>
-            {placeholder}
-          </option>
-        )}
-        {options.map(({ value, label }) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown className="text-gray-darkest absolute top-[50%] right-4 translate-y-[-50%]" />
+    <div {...rest}>
+      {options.map((option) => {
+        const checked = value === option.value;
+
+        return (
+          <label
+            key={option.value}
+            className="flex h-8 cursor-pointer items-center gap-x-2"
+          >
+            <input
+              type="radio"
+              name={name}
+              value={option.value}
+              checked={checked}
+              onChange={() => onChange?.(option.value)}
+              onBlur={onBlur}
+              className="peer sr-only"
+            />
+            <span
+              data-checked={checked || undefined}
+              data-invalid={ariaInvalid || undefined}
+              className={join(
+                "border-gray-dark flex size-4 items-center justify-center rounded-full border",
+                "data-checked:border-foreground data-invalid:border-error-foreground data-invalid:bg-error-background",
+                "peer-focus-visible:outline-out peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2",
+              )}
+            >
+              <CircleIcon
+                className={join(
+                  "fill-foreground text-primary size-2.5",
+                  !checked && "hidden",
+                )}
+              />
+            </span>
+            <span className="typography-body-md block">{option.label}</span>
+          </label>
+        );
+      })}
     </div>
   );
 }

@@ -13,14 +13,14 @@ export interface ServiceCardItem {
   titleFontSize: "large" | "medium";
 }
 
-const titleTrackingClasses = {
-  loose: join("tracking-[0.16em]"),
+const titleTrackingClassNames = {
+  loose: "tracking-[0.16em]",
   normal: "",
 } as const satisfies Record<ServiceCardItem["titleTracking"], string>;
 
-const titleFontSizeClasses = {
-  large: join("text-3xl xl:text-[2.625rem]"),
-  medium: join("text-2xl lg:text-xl xl:text-[1.6875rem]"),
+const titleFontSizeClassNames = {
+  large: "text-3xl xl:text-[2.625rem]",
+  medium: "text-2xl lg:text-xl xl:text-[1.6875rem]",
 } as const satisfies Record<ServiceCardItem["titleFontSize"], string>;
 
 export interface ServiceCardGridProps {
@@ -63,8 +63,8 @@ export function ServiceCardGrid({ className, items }: ServiceCardGridProps) {
             <h3
               className={join(
                 "font-dm-serif-text flex h-16 items-center justify-center text-center",
-                titleTrackingClasses[titleTracking],
-                titleFontSizeClasses[titleFontSize],
+                titleTrackingClassNames[titleTracking],
+                titleFontSizeClassNames[titleFontSize],
               )}
             >
               {title}

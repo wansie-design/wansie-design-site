@@ -26,9 +26,8 @@ export function FieldLabel(props: ComponentPropsWithRef<"label">) {
 
 // ----------------------------------------
 
-const FIELD_BASE_CLASSES = join(
-  "border-gray-dark typography-body-md aria-invalid:border-error-foreground aria-invalid:bg-error-background placeholder:text-gray-darkest border px-6 transition-colors",
-);
+const fieldBaseClassName =
+  "border-gray-dark typography-body-md aria-invalid:border-error-foreground aria-invalid:bg-error-background placeholder:text-gray-darkest border px-6 transition-colors";
 
 // ----------------------------------------
 
@@ -39,7 +38,7 @@ export function TextField({
   return (
     <input
       type="text"
-      className={cn(FIELD_BASE_CLASSES, "h-[3.125rem] rounded-full", className)}
+      className={cn(fieldBaseClassName, "h-[3.125rem] rounded-full", className)}
       {...rest}
     />
   );
@@ -54,7 +53,7 @@ export function TextareaField({
   return (
     <textarea
       className={cn(
-        FIELD_BASE_CLASSES,
+        fieldBaseClassName,
         "block rounded-[1.25rem] py-4",
         className,
       )}

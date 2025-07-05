@@ -1,6 +1,8 @@
 import { twMerge } from "tailwind-merge";
 
-export type ClassInput = string | false | undefined;
+type ClassInput = string | false | undefined;
+
+type AtLeastTwo<T> = [T, T, ...T[]];
 
 /**
  * クラスを結合する。([twMerge](https://github.com/dcastil/tailwind-merge)あり)
@@ -19,12 +21,9 @@ export type ClassInput = string | false | undefined;
  * // "foo"
  * ```
  */
-export function cn(...inputs: ClassInput[]): string {
+export function cn(...inputs: AtLeastTwo<ClassInput>): string {
   return twMerge(inputs.filter(Boolean).join(" "));
 }
-
-export function join<T extends string>(input: T): T;
-export function join(...inputs: ClassInput[]): string;
 
 /**
  * クラスを結合する。([twMerge](https://github.com/dcastil/tailwind-merge)なし)
@@ -39,11 +38,6 @@ export function join(...inputs: ClassInput[]): string;
  * // "foo"
  * ```
  */
-export function join(...inputs: ClassInput[]): string {
-  // 文字列が1つだけ渡されたときは、そのまま返す
-  if (inputs.length === 1 && typeof inputs[0] === "string") {
-    return inputs[0];
-  }
-
+export function join(...inputs: AtLeastTwo<ClassInput>): string {
   return inputs.filter(Boolean).join(" ");
 }

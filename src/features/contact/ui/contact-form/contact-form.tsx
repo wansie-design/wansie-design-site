@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { type ComponentPropsWithRef, useState } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 
+import { mockSendContact } from "@/api-client/_mock";
 import { Button } from "@/shared/design-system/button";
 import { cn } from "@/shared/design-system/lib/cn";
 
@@ -61,14 +62,10 @@ export function ContactForm({ className }: { className?: string }) {
 
   const [submitFailure, setSubmitFailure] = useState(false);
 
-  const onSubmit: SubmitHandler<ContactFormValues> = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 700));
+  const onSubmit: SubmitHandler<ContactFormValues> = async (values) => {
+    const result = await mockSendContact(values);
 
-    /**
-     * 送信APIの成功or失敗を切り替えるフラグ
-     */
-    const IS_SUCCESS = true;
-    if (!IS_SUCCESS) {
+    if (!result.success) {
       setSubmitFailure(true);
       return;
     }
@@ -80,6 +77,8 @@ export function ContactForm({ className }: { className?: string }) {
     <Form {...form}>
       <form
         className={className}
+        // TODO: Server Actionsによる送信に変更する
+        // RHFのbeta版 or 自前によるFormDataの紐付け
         onSubmit={form.handleSubmit(onSubmit)}
         noValidate
       >
@@ -205,7 +204,7 @@ export function ContactForm({ className }: { className?: string }) {
                   </FormLabel>
                   <FormControl>
                     <RadioGroup
-                      className="mt-4 w-full sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-1 md:mt-0 md:w-[520px]"
+                      className="mt-4 flex flex-col gap-y-3 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-1 md:mt-0 md:w-[520px]"
                       options={subjectOptions}
                       {...field}
                     />
@@ -268,7 +267,7 @@ export function ContactForm({ className }: { className?: string }) {
         <div className="mt-12 flex justify-center md:mt-20">
           <Button
             type="submit"
-            className="w-full tracking-[1em] md:w-[360px] md:indent-[1em]"
+            className="w-full indent-[1em] tracking-[1em] md:w-[360px]"
             disabled={form.formState.isSubmitting}
           >
             送信

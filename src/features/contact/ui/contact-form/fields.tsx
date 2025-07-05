@@ -27,7 +27,7 @@ export function FieldLabel(props: ComponentPropsWithRef<"label">) {
 // ----------------------------------------
 
 const FIELD_BASE_CLASSES = join(
-  "border border-gray-dark typography-body-md transition-colors [[aria-invalid='true']]:border-error-foreground [[aria-invalid='true']]:bg-error-background",
+  "border-gray-dark typography-body-md aria-invalid:border-error-foreground aria-invalid:bg-error-background placeholder:text-gray-darkest border px-6 transition-colors",
 );
 
 // ----------------------------------------
@@ -39,11 +39,7 @@ export function TextField({
   return (
     <input
       type="text"
-      className={cn(
-        FIELD_BASE_CLASSES,
-        "placeholder:text-gray-darkest h-[3.125rem] rounded-full px-6",
-        className,
-      )}
+      className={cn(FIELD_BASE_CLASSES, "h-[3.125rem] rounded-full", className)}
       {...rest}
     />
   );
@@ -59,7 +55,7 @@ export function TextareaField({
     <textarea
       className={cn(
         FIELD_BASE_CLASSES,
-        "placeholder:text-gray-darkest block rounded-[1.25rem] px-6 py-4",
+        "block rounded-[1.25rem] py-4",
         className,
       )}
       {...rest}
@@ -69,13 +65,16 @@ export function TextareaField({
 
 // ----------------------------------------
 
-export interface RadioOption {
+export interface RadioOption<T extends string = string> {
   label: string;
-  value: string;
+  value: T;
 }
 
 export interface RadioGroupProps
-  extends Omit<ComponentPropsWithRef<"div">, "onChange" | "onBlur"> {
+  extends Omit<
+    ComponentPropsWithRef<"div">,
+    "onChange" | "onBlur" | "children"
+  > {
   name?: string;
   options: RadioOption[];
   value?: string;
@@ -96,43 +95,34 @@ export function RadioGroup(props: RadioGroupProps) {
 
   return (
     <div {...rest}>
-      {options.map((option) => {
-        const checked = value === option.value;
-
-        return (
-          <label
-            key={option.value}
-            className="flex h-8 cursor-pointer items-center gap-x-2"
+      {options.map((option) => (
+        <label
+          key={option.value}
+          className="flex h-8 cursor-pointer items-center gap-x-2"
+        >
+          <input
+            type="radio"
+            name={name}
+            value={option.value}
+            checked={value === option.value}
+            onChange={() => onChange?.(option.value)}
+            onBlur={onBlur}
+            className="peer sr-only"
+          />
+          <span
+            data-invalid={ariaInvalid || undefined}
+            className={join(
+              "border-gray-dark flex size-4 items-center justify-center rounded-full border",
+              "peer-checked:border-foreground peer-checked:[&>svg]:visible",
+              "data-invalid:border-error-foreground data-invalid:bg-error-background",
+              "peer-focus-visible:outline-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2",
+            )}
           >
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={checked}
-              onChange={() => onChange?.(option.value)}
-              onBlur={onBlur}
-              className="peer sr-only"
-            />
-            <span
-              data-checked={checked || undefined}
-              data-invalid={ariaInvalid || undefined}
-              className={join(
-                "border-gray-dark flex size-4 items-center justify-center rounded-full border",
-                "data-checked:border-foreground data-invalid:border-error-foreground data-invalid:bg-error-background",
-                "peer-focus-visible:outline-out peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2",
-              )}
-            >
-              <CircleIcon
-                className={join(
-                  "fill-foreground text-primary size-2.5",
-                  !checked && "hidden",
-                )}
-              />
-            </span>
-            <span className="typography-body-md block">{option.label}</span>
-          </label>
-        );
-      })}
+            <CircleIcon className="fill-foreground text-primary invisible size-2.5" />
+          </span>
+          <span className="typography-body-md block">{option.label}</span>
+        </label>
+      ))}
     </div>
   );
 }

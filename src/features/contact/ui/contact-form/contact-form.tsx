@@ -252,7 +252,7 @@ export function ContactForm({ className }: { className?: string }) {
           />
         </div>
 
-        <p className="typography-body-lg mt-12 text-center indent-[0.1em]">
+        <p className="typography-body-lg mt-8 md:mt-12 md:text-center md:indent-[0.1em]">
           <TextAnchor href="/privacy-policy" target="_blank">
             プライバシーポリシー
           </TextAnchor>
@@ -265,10 +265,10 @@ export function ContactForm({ className }: { className?: string }) {
           </div>
         )}
 
-        <div className="mt-20 flex justify-center">
+        <div className="mt-12 flex justify-center md:mt-20">
           <Button
             type="submit"
-            className="w-[360px] indent-[1em] tracking-[1em]"
+            className="w-full tracking-[1em] md:w-[360px] md:indent-[1em]"
             disabled={form.formState.isSubmitting}
           >
             送信

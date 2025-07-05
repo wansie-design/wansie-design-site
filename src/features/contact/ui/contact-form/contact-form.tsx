@@ -252,7 +252,7 @@ export function ContactForm({ className }: { className?: string }) {
           />
         </div>
 
-        <p className="typography-body-lg mt-8 md:mt-12 md:text-center md:indent-[0.1em]">
+        <p className="typography-body-md mt-8 md:mt-12 md:text-center md:indent-[0.1em]">
           <TextAnchor href="/privacy-policy" target="_blank">
             プライバシーポリシー
           </TextAnchor>

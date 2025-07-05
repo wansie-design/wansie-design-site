@@ -16,11 +16,11 @@ export default function Page() {
       <PagePrimaryHeading>CONTACT</PagePrimaryHeading>
       <Container className="pt-12 pb-24 md:pt-24 md:pb-48">
         <div className="space-y-2 md:space-y-0 md:text-center">
-          <p className="typography-body-lg md:indent-[0.1em]">
+          <p className="typography-body-md md:indent-[0.1em]">
             Wansie
             Designへのお問い合わせは、必要事項を入力の上、下記フォームよりお願いいたします。
           </p>
-          <p className="typography-body-lg md:indent-[0.1em]">
+          <p className="typography-body-md md:indent-[0.1em]">
             <TextAnchor
               external
               target="_blank"

@@ -267,7 +267,7 @@ export function ContactForm({ className }: { className?: string }) {
         <div className="mt-12 flex justify-center md:mt-20">
           <Button
             type="submit"
-            className="w-full tracking-[1em] md:w-[360px] md:indent-[1em]"
+            className="w-full indent-[1em] tracking-[1em] md:w-[360px]"
             disabled={form.formState.isSubmitting}
           >
             送信

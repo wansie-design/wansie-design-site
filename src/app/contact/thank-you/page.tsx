@@ -23,7 +23,7 @@ export default function Page() {
           お問い合わせありがとうございます
         </h1>
         <div className="mt-8 space-y-2.5 sm:text-center">
-          <p className="typography-body-lg sm:indent-[0.1em]">
+          <p className="typography-body-md sm:indent-[0.1em]">
             内容を確認のうえ、担当より2〜3営業日以内にご連絡いたします。
           </p>
         </div>

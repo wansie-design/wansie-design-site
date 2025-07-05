@@ -71,7 +71,10 @@ export interface RadioOption {
 }
 
 export interface RadioGroupProps
-  extends Omit<ComponentPropsWithRef<"div">, "onChange" | "onBlur"> {
+  extends Omit<
+    ComponentPropsWithRef<"div">,
+    "onChange" | "onBlur" | "children"
+  > {
   name?: string;
   options: RadioOption[];
   value?: string;
@@ -92,43 +95,34 @@ export function RadioGroup(props: RadioGroupProps) {
 
   return (
     <div {...rest}>
-      {options.map((option) => {
-        const checked = value === option.value;
-
-        return (
-          <label
-            key={option.value}
-            className="flex h-8 cursor-pointer items-center gap-x-2"
+      {options.map((option) => (
+        <label
+          key={option.value}
+          className="flex h-8 cursor-pointer items-center gap-x-2"
+        >
+          <input
+            type="radio"
+            name={name}
+            value={option.value}
+            checked={value === option.value}
+            onChange={() => onChange?.(option.value)}
+            onBlur={onBlur}
+            className="peer sr-only"
+          />
+          <span
+            data-invalid={ariaInvalid || undefined}
+            className={join(
+              "border-gray-dark flex size-4 items-center justify-center rounded-full border",
+              "peer-checked:border-foreground peer-checked:[&>svg]:visible",
+              "data-invalid:border-error-foreground data-invalid:bg-error-background",
+              "peer-focus-visible:outline-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2",
+            )}
           >
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={checked}
-              onChange={() => onChange?.(option.value)}
-              onBlur={onBlur}
-              className="peer sr-only"
-            />
-            <span
-              data-checked={checked || undefined}
-              data-invalid={ariaInvalid || undefined}
-              className={join(
-                "border-gray-dark flex size-4 items-center justify-center rounded-full border",
-                "data-checked:border-foreground data-invalid:border-error-foreground data-invalid:bg-error-background",
-                "peer-focus-visible:outline-out peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2",
-              )}
-            >
-              <CircleIcon
-                className={join(
-                  "fill-foreground text-primary size-2.5",
-                  !checked && "hidden",
-                )}
-              />
-            </span>
-            <span className="typography-body-md block">{option.label}</span>
-          </label>
-        );
-      })}
+            <CircleIcon className="fill-foreground text-primary invisible size-2.5" />
+          </span>
+          <span className="typography-body-md block">{option.label}</span>
+        </label>
+      ))}
     </div>
   );
 }

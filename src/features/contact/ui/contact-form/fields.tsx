@@ -27,7 +27,7 @@ export function FieldLabel(props: ComponentPropsWithRef<"label">) {
 // ----------------------------------------
 
 const FIELD_BASE_CLASSES = join(
-  "border border-gray-dark typography-body-md transition-colors [[aria-invalid='true']]:border-error-foreground [[aria-invalid='true']]:bg-error-background",
+  "border border-gray-dark typography-body-md transition-colors aria-invalid:border-error-foreground aria-invalid:bg-error-background",
 );
 
 // ----------------------------------------

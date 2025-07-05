@@ -83,7 +83,7 @@ export function TagToggle({ checked, className, ...rest }: TagToggleProps) {
       className={cn(
         "inline-flex h-6 min-w-24 cursor-pointer items-center justify-center rounded-full px-2.5 indent-[0.1em] text-[0.625rem] font-bold tracking-[0.1em] transition-colors",
         "border-gray-darkest text-gray-darkest hover:bg-gray-light border bg-white",
-        "[[aria-checked='true']]:text-foreground [[aria-checked='true']]:bg-gray-natural [[aria-checked='true']]:[transition:filter_200ms] [[aria-checked='true']]:hover:brightness-95",
+        "aria-checked:text-foreground aria-checked:bg-gray-natural aria-checked:[transition:filter_200ms] aria-checked:hover:brightness-95",
         className,
       )}
       {...rest}

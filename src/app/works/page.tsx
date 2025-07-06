@@ -46,7 +46,6 @@ export default async function Page({
               category: query.category ?? defaultQuery.category,
               keyword: query.keyword ?? defaultQuery.keyword,
             }}
-            className="sticky top-0 z-10"
           />
         </Suspense>
         <WorksSearchResult

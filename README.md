@@ -6,13 +6,49 @@ WANSIE DESIGN Webサイトのフロントエンドを担当するリポジトリ
 
 リポジトリをクローンしたら、ディレクトリに移動して`npm install`を実行してください。
 
-## 開発環境
+## Visual Studio Codeのセットアップ
 
-エディタはVisual Studio Code（以後VSCodeと略記）を推奨します。  
+エディタはVisual Studio Codeを推奨します。  
 https://code.visualstudio.com/ からダウンロードしてください。
 
 インストールが完了したら推奨する拡張機能がポップアップされるので、インストールをお願いします。  
 特に重要度が高いのはESLint・Prettier・Tailwind CSSです。
+
+## 環境変数
+
+- 1. `cp .env.example .env.development.local`を実行する
+- 2. 作成された`.env.development.local`の値を埋める
+  - 具体的な値は担当者に確認してください
+
+### 新規追加時にやること
+
+カスタムの環境変数は型ヒントが出ないため、本プロジェクトではグローバルの型定義(`globals.d.ts`)に追加する策を取っています。  
+変数を新しく追加したときは、`globals.d.ts`にも型定義を同様に追加してください。
+
+**.env.example**
+
+```diff
+FOO=
++BAR=
+```
+
+**.env.development.local**
+
+```diff
+FOO=foo
++BAR=bar
+```
+
+**globals.d.ts**
+
+```diff
+namespace NodeJS {
+  interface ProcessEnv {
+    FOO: string | undefined;
++    BAR: string | undefined;
+  }
+}
+```
 
 ## 開発をはじめる
 

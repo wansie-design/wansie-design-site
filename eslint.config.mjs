@@ -52,6 +52,8 @@ const typescriptConfig = {
     ],
     // https://typescript-eslint.io/rules/no-inferrable-types
     "@typescript-eslint/no-inferrable-types": "error",
+    // https://typescript-eslint.io/rules/no-non-null-assertion/
+    "@typescript-eslint/no-non-null-assertion": "error",
     // https://github.com/sweepline/eslint-plugin-unused-imports
     "@typescript-eslint/no-unused-vars": "off",
     "unused-imports/no-unused-imports": "error",

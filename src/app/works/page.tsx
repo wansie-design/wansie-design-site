@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { mockGetWorks } from "@/api-client/_mock";
 import { ContactBanner } from "@/features/contact-banner";
-import { type SearchParamsPropType } from "@/lib/next-js";
+import { type SearchParamsProp } from "@/lib/next-js";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
 
@@ -20,7 +20,7 @@ const LIMIT = 12;
 export default async function Page({
   searchParams,
 }: {
-  searchParams: SearchParamsPropType;
+  searchParams: SearchParamsProp;
 }) {
   const query = await parseQuery(searchParams);
   const page = Number(query.page || defaultQuery.page);

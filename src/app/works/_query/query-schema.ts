@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 
-import { type SearchParamsPropType } from "@/lib/next-js";
+import { type SearchParamsProp } from "@/lib/next-js";
 
 import { worksSearchBarSchema } from "../_ui/works-search-bar/schema";
 
@@ -23,7 +23,7 @@ export const defaultQuery = {
 } as const satisfies QueryType;
 
 export async function parseQuery(
-  searchParams: SearchParamsPropType,
+  searchParams: SearchParamsProp,
 ): Promise<QueryType> {
   const parsedResult = querySchema.safeParse(await searchParams);
   if (!parsedResult.success) return defaultQuery;

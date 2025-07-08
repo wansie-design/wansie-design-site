@@ -11,7 +11,7 @@ export interface MockGetWorksResponse {
     thumbnailSrc: string;
     title: string;
     companyName: string;
-    category: { value: string; label: string };
+    categories: Array<{ value: string; label: string }>;
     keywords: Array<{ value: string; label: string }>;
   }>;
 }
@@ -29,10 +29,12 @@ export async function mockGetWorks(
       thumbnailSrc: "/images/example-website@2x.png",
       title: `XiT様リクルートサイト構築`,
       companyName: `XiT Inc. (${i + 1}/${length})`,
-      category: {
-        value: "branding",
-        label: "BRANDING",
-      },
+      categories: [
+        {
+          value: "branding",
+          label: "BRANDING",
+        },
+      ],
       keywords: [
         { value: "uniform", label: "UNIFORM" },
         { value: "corporate", label: "CORPORATE" },
@@ -52,8 +54,17 @@ export interface MockGetWorkResponse {
   thumbnailSrc: string;
   title: string;
   companyName: string;
-  category: { value: string; label: string };
+  overview: string;
+  description: string;
+  categories: Array<{ value: string; label: string }>;
   keywords: Array<{ value: string; label: string }>;
+  credit: {
+    client: string;
+    producer: string;
+    artDirector: string;
+    designer: string;
+    engineer: string;
+  };
 }
 
 export async function mockGetWork(
@@ -69,15 +80,24 @@ export async function mockGetWork(
     thumbnailSrc: "/images/example-website@2x.png",
     title: `XiT様リクルートサイト構築`,
     companyName: `XiT Inc.`,
-    category: {
-      value: "branding",
-      label: "BRANDING",
-    },
+    overview: "説明やこだわりの見出し",
+    description: `これはChatGPTに書かせた架空の説明文です。採用活動に課題を抱えていたクライアントのために、企業の理念や働く魅力がしっかりと伝わるリクルートサイトを構築しました。\n\nデザイン面では、若年層をターゲットに、親しみやすく洗練されたビジュアル設計を追求。インタビューや写真撮影にも立ち会い、リアルな社員の声を反映しました。\n\nエンジニアリング面では、CMS導入により情報更新を効率化し、表示速度やスマートフォン対応にも細心の注意を払いました。\n\nチームが一体となって改善を重ねたことで、高いユーザー満足度と運用性を両立したサイトに仕上がりました。`,
+    categories: [
+      { value: "branding", label: "BRANDING" },
+      { value: "online-commerce", label: "ONLINE COMMERCE" },
+      { value: "web-communication", label: "WEB COMMUNICATION" },
+    ],
     keywords: [
       { value: "uniform", label: "UNIFORM" },
-      { value: "corporate", label: "CORPORATE" },
       { value: "recruit", label: "RECRUIT" },
     ],
+    credit: {
+      client: "Yamada Taro",
+      producer: "Tanaka Hanako",
+      artDirector: "Shohey Ohtani",
+      designer: "Tanaka Jiro",
+      engineer: "Tanaka Saburo",
+    },
   };
 }
 

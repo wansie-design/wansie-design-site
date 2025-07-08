@@ -44,10 +44,10 @@ export function WorksSearchResult({
                 thumbnailSrc={work.thumbnailSrc}
                 title={work.title}
                 companyName={work.companyName}
-                categoryTagButton={{
-                  label: work.category.label,
-                  onClick: () => onTagClick("category", work.category.value),
-                }}
+                categoryTagButtons={work.categories.map((category) => ({
+                  label: category.label,
+                  onClick: () => onTagClick("category", category.value),
+                }))}
                 keywordTagButtons={work.keywords.map((keyword) => ({
                   label: keyword.label,
                   onClick: () => onTagClick("keyword", keyword.value),

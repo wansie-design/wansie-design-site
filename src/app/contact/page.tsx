@@ -1,10 +1,11 @@
 import { type Metadata } from "next";
 
-import { ContactForm } from "@/features/contact/ui/contact-form";
-import { TextAnchor } from "@/features/contact/ui/text-anchor";
 import { BackButton } from "@/shared/design-system/back-button";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
+
+import { ContactForm } from "./_contact-form";
+import { TextAnchor } from "./_ui/text-anchor";
 
 export const metadata: Metadata = {
   title: "CONTACT | WANSIE DESIGN",

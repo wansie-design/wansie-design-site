@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 
-import { ContactBanner } from "@/features/contact/ui/contact-banner";
+import { ContactBanner } from "@/features/contact-banner";
 import { BackButton } from "@/shared/design-system/back-button";
 import { Container } from "@/shared/design-system/container";
 import { cn, join } from "@/shared/design-system/lib/cn";

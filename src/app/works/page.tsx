@@ -2,14 +2,14 @@ import { type Metadata } from "next";
 import { Suspense } from "react";
 
 import { mockGetWorks } from "@/api-client/_mock";
-import { ContactBanner } from "@/features/contact/ui/contact-banner";
-import { WorksSearchBar } from "@/features/works/ui/works-search-bar";
+import { ContactBanner } from "@/features/contact-banner";
 import { type SearchParamsPropType } from "@/lib/next-js";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
 
-import { WorksSearchResult } from "../../features/works/ui/works-search-result";
-import { defaultQuery, parseQuery } from "./query-schema";
+import { defaultQuery, parseQuery } from "./_query/query-schema";
+import { WorksSearchBar } from "./_ui/works-search-bar";
+import { WorksSearchResult } from "./_ui/works-search-result";
 
 export const metadata: Metadata = {
   title: "WORKS | WANSIE DESIGN",

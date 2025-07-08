@@ -3,12 +3,13 @@
 import { useSearchParams } from "next/navigation";
 
 import { type MockGetWorksResponse } from "@/api-client/_mock";
-import { WorkCard, WorkCardGrid } from "@/features/works/ui/work-card";
+import { WorkCard } from "@/features/works/work-card";
+import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
 import { OutlinedButton } from "@/shared/design-system/outlined-button";
 import { IDS } from "@/shared/id";
 
-import { scrollToWorksGridTop } from "./scroll-to-works-grid-top";
+import { scrollToWorksGridTop } from "./lib/scroll-to-works-grid-top";
 import { useUpdateSearchParams } from "./works-search-bar/use-update-search-params";
 
 export function WorksSearchResult({

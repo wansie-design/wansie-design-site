@@ -1,4 +1,4 @@
-import { type ServiceCardItem } from "./ui/service-card";
+import { type ServiceCardItem } from "./service-card";
 
 export const serviceItems = [
   {

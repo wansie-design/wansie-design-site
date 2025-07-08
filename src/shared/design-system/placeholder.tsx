@@ -1,6 +1,6 @@
 import { type ComponentPropsWithRef } from "react";
 
-import { cn } from "../design-system/lib/cn";
+import { cn } from "./lib/cn";
 
 /**
  * UIを実装するまで適当にレイアウトを埋めるためのコンポーネント

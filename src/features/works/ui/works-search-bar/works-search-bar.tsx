@@ -3,10 +3,6 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import {
-  TagToggle,
-  TagToggleGroup,
-} from "@/features/works/ui/works-search-bar/tag-toggle-group";
 import { Container } from "@/shared/design-system/container";
 import { cn, join } from "@/shared/design-system/lib/cn";
 import { IDS } from "@/shared/id";
@@ -17,6 +13,8 @@ import {
   keywordOptions,
   type WorksSearchBarValues,
 } from "./schema";
+import { TagToggle } from "./tag-toggle";
+import { TagToggleGroup } from "./tag-toggle-group";
 import {
   type UpdateQueryArgs,
   useUpdateSearchParams,

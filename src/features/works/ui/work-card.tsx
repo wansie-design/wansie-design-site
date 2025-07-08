@@ -38,7 +38,7 @@ export interface WorkCardProps
   thumbnailSrc: string;
   title: string;
   companyName: string;
-  categoryTagButton?: { label: string; onClick?: () => void };
+  categoryTagButtons?: Array<{ label: string; onClick?: () => void }>;
   keywordTagLinks?: Array<{ label: string; href: string }>;
   keywordTagButtons?: Array<{ label: string; onClick?: () => void }>;
 }
@@ -49,7 +49,7 @@ export function WorkCard(props: WorkCardProps) {
     thumbnailSrc,
     title,
     companyName,
-    categoryTagButton,
+    categoryTagButtons,
     keywordTagLinks,
     keywordTagButtons,
     ...rest
@@ -70,11 +70,18 @@ export function WorkCard(props: WorkCardProps) {
         <p className="mt-1 text-sm font-bold tracking-[0.1em]">{companyName}</p>
       </Link>
       <div className="border-t-foreground mt-5 flex flex-col gap-y-2 border-t pt-4">
-        {categoryTagButton && (
-          <div className="text-[0px]">
-            <TagButton onClick={categoryTagButton.onClick} variant="category">
-              {categoryTagButton.label}
-            </TagButton>
+        {categoryTagButtons && categoryTagButtons.length > 0 && (
+          <div className="flex flex-wrap gap-x-2.5 gap-y-1.5">
+            {categoryTagButtons.map(({ onClick, label }, index) => (
+              <TagButton
+                key={index}
+                type="button"
+                onClick={onClick}
+                variant="category"
+              >
+                {label}
+              </TagButton>
+            ))}
           </div>
         )}
         {keywordTagLinks && keywordTagLinks.length > 0 && (

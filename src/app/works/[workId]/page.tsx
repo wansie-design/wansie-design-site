@@ -3,13 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { mockGetWork, mockGetWorks } from "@/api-client/_mock";
-import { ContactBanner } from "@/features/contact/ui/contact-banner";
-import { TagButton } from "@/features/works/ui/tag-button";
-import { TagLinkGrid } from "@/features/works/ui/tag-link-grid";
+import { ContactBanner } from "@/features/contact-banner";
+import { TagButton } from "@/features/works/tag-button";
 import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
-import { Placeholder } from "@/shared/ui/placeholder";
+import { Placeholder } from "@/shared/design-system/placeholder";
+
+import { TagButtonGrid } from "./_ui/tag-button-grid";
 
 interface Props {
   params: Promise<{ workId: string }>;
@@ -64,7 +65,7 @@ export default async function Page({ params }: Props) {
         <Placeholder className="mt-10 h-[1000px] w-full sm:mt-20" />
         <hr className="mt-10 sm:mt-20" />
         <div className="mt-10 space-y-4 sm:mt-10 sm:space-y-2.5">
-          <TagLinkGrid
+          <TagButtonGrid
             label="CATEGORY"
             toggleContainerClassName={join(
               "-mx-5 *:first:ml-5 *:last:mr-5",
@@ -81,8 +82,8 @@ export default async function Page({ params }: Props) {
                 {category.label}
               </TagButton>
             ))}
-          </TagLinkGrid>
-          <TagLinkGrid
+          </TagButtonGrid>
+          <TagButtonGrid
             label="KEYWORD"
             toggleContainerClassName={join(
               "-mx-5 *:first:ml-5 *:last:mr-5",
@@ -99,7 +100,7 @@ export default async function Page({ params }: Props) {
                 {keyword.label}
               </TagButton>
             ))}
-          </TagLinkGrid>
+          </TagButtonGrid>
         </div>
         <div className="mt-9 w-fit text-sm font-medium">
           <p>CREDIT</p>

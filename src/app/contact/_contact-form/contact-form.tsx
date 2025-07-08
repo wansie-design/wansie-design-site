@@ -9,7 +9,7 @@ import { mockSendContact } from "@/api-client/_mock";
 import { Button } from "@/shared/design-system/button";
 import { cn } from "@/shared/design-system/lib/cn";
 
-import { TextAnchor } from "../text-anchor";
+import { TextAnchor } from "../_ui/text-anchor";
 import { ErrorAlert } from "./error-alert";
 import {
   FieldDescription,

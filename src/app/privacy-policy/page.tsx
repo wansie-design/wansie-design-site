@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 import { type ComponentPropsWithRef, type ElementType } from "react";
 
-import { ContactBanner } from "@/features/contact/ui/contact-banner";
+import { ContactBanner } from "@/features/contact-banner";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";

@@ -1,36 +1,17 @@
 import { mockGetNewsArticles, mockGetWorks } from "@/api-client/_mock";
-import { ContactBanner } from "@/features/contact/ui/contact-banner";
-import { TopNewsList } from "@/features/news/ui/top-news-list";
-import { serviceItems } from "@/features/service/data";
-import { ServiceCardGrid } from "@/features/service/ui/service-card";
-import { HeadingLv1 } from "@/features/top-page/ui/heading";
-import { CategoryHeading } from "@/features/works/ui/category-heading";
-import { WorkCard, WorkCardGrid } from "@/features/works/ui/work-card";
-import { WorkSummary } from "@/features/works/ui/work-summary";
+import { ContactBanner } from "@/features/contact-banner";
+import { WorkCard } from "@/features/works/work-card";
+import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
-import { Placeholder, PlaceholderList } from "@/shared/ui/placeholder";
+import { Placeholder } from "@/shared/design-system/placeholder";
 
-function MockContentLayout({
-  n,
-  className,
-}: {
-  n: number;
-  className?: string;
-}) {
-  return (
-    <PlaceholderList className={className}>
-      {Array.from({ length: n }).map((_, i) => {
-        const num = i + 1;
-
-        return (
-          <Placeholder key={i} className="h-12">
-            Dummy content ({num} / {n})
-          </Placeholder>
-        );
-      })}
-    </PlaceholderList>
-  );
-}
+import { TopNewsList } from "./_news/top-news-list";
+import { serviceItems } from "./_service/data";
+import { ServiceCardGrid } from "./_service/service-card";
+import { HeadingLv1 } from "./_ui/heading";
+import { MockContentLayout } from "./_ui/mock-content-layout";
+import { CategoryHeading } from "./_works/category-heading";
+import { WorkSummary } from "./_works/work-summary";
 
 export default async function Home() {
   const mockBrandingDesignWorksResult = await mockGetWorks({

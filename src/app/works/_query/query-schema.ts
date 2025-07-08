@@ -1,7 +1,8 @@
 import { z } from "zod/v4";
 
-import { worksSearchBarSchema } from "@/features/works/ui/works-search-bar/schema";
 import { type SearchParamsPropType } from "@/lib/next-js";
+
+import { worksSearchBarSchema } from "../_ui/works-search-bar/schema";
 
 const querySchema = z.object({
   ...worksSearchBarSchema.shape,

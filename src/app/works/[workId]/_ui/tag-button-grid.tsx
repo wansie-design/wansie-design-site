@@ -5,19 +5,19 @@ import { type ReactNode } from "react";
 import { cn } from "@/shared/design-system/lib/cn";
 import { useNotTouchable } from "@/shared/utility/touchable";
 
-export interface TagLinkGridProps {
+export interface TagButtonGridProps {
   label: string;
   children: ReactNode;
   className?: string;
   toggleContainerClassName?: string;
 }
 
-export function TagLinkGrid({
+export function TagButtonGrid({
   label,
   children,
   className,
   toggleContainerClassName,
-}: TagLinkGridProps) {
+}: TagButtonGridProps) {
   const notTouchable = useNotTouchable();
 
   return (

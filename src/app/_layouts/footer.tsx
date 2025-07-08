@@ -2,7 +2,7 @@ import Link from "next/link";
 import { type ComponentPropsWithRef } from "react";
 
 import { Container } from "@/shared/design-system/container";
-import { Placeholder } from "@/shared/ui/placeholder";
+import { Placeholder } from "@/shared/design-system/placeholder";
 
 const primaryNavItems = [
   { href: "/works", label: "WORKS" },

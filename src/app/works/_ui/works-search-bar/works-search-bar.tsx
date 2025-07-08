@@ -7,7 +7,7 @@ import { Container } from "@/shared/design-system/container";
 import { cn, join } from "@/shared/design-system/lib/cn";
 import { IDS } from "@/shared/id";
 
-import { scrollToWorksGridTop } from "../scroll-to-works-grid-top";
+import { scrollToWorksGridTop } from "../lib/scroll-to-works-grid-top";
 import {
   categoryOptions,
   keywordOptions,

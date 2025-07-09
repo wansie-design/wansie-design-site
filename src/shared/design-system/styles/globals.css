@@ -52,6 +52,12 @@
   --text-8xl--line-height: var(--line-height);
   --text-9xl: 8rem;
   --text-9xl--line-height: var(--line-height);
+
+  --height-header: calc(var(--spacing) * 20);
+}
+
+html {
+  scroll-padding-top: calc(var(--height-header) + var(--spacing) * 5);
 }
 
 body {

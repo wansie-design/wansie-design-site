@@ -35,9 +35,9 @@ export function Header() {
   });
 
   return (
-    <header>
-      <Container className="flex h-20 items-center justify-between">
-        <div className="flex items-center gap-x-3">
+    <header className="sticky top-0 z-10 bg-white">
+      <Container className="flex h-(--height-header) items-center justify-between">
+        <div className="h-hea flex items-center gap-x-3">
           <HeaderHomeLink />
           <p className="hidden translate-y-1.5 pb-0.5 text-sm font-semibold lg:inline">
             online for all brands.

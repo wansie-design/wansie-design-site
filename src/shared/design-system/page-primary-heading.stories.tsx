@@ -5,9 +5,6 @@ import { PagePrimaryHeading } from "./page-primary-heading";
 const meta = {
   title: "design-system/PagePrimaryHeading",
   component: PagePrimaryHeading,
-  argTypes: {
-    style: { control: "object" },
-  },
   tags: ["autodocs"],
 } satisfies Meta<typeof PagePrimaryHeading>;
 

@@ -1,37 +1,31 @@
-import { type ComponentPropsWithRef, type CSSProperties } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 
 import { cn } from "./lib/cn";
 
-export interface PagePrimaryHeadingProps extends ComponentPropsWithRef<"h1"> {
+export interface PagePrimaryHeadingProps {
   backgroundImgUrl?: string;
+  className?: string;
+  children: ReactNode;
 }
 
 export function PagePrimaryHeading(props: PagePrimaryHeadingProps) {
-  const {
-    backgroundImgUrl,
-    style: styleProp,
-    className,
-    children,
-    ...rest
-  } = props;
-
-  const style = backgroundImgUrl
-    ? ({
-        "--bg-url": `url(${backgroundImgUrl})`,
-        ...styleProp,
-      } as CSSProperties)
-    : styleProp;
+  const { backgroundImgUrl, className, children } = props;
 
   return (
     <h1
-      style={style}
+      style={
+        backgroundImgUrl
+          ? ({ "--bg-url": `url(${backgroundImgUrl})` } as CSSProperties)
+          : undefined
+      }
       className={cn(
         backgroundImgUrl && "relative",
         "flex h-32 items-center justify-center indent-[0.04em] text-4xl font-bold tracking-[0.04em] text-white md:h-[250px] md:text-[3.25rem]",
-        backgroundImgUrl ? "[background-image:var(--bg-url)]" : "bg-foreground",
+        backgroundImgUrl
+          ? "[background-image:var(--bg-url)] bg-cover bg-center bg-no-repeat"
+          : "bg-foreground",
         className,
       )}
-      {...rest}
     >
       {backgroundImgUrl ? (
         <>

@@ -5,6 +5,7 @@ import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
 import { Placeholder } from "@/shared/design-system/placeholder";
 
+import { ClientLogoGrid } from "./_clients/client-logo-grid";
 import { TopNewsList } from "./_news/top-news-list";
 import { serviceItems } from "./_service/data";
 import { ServiceCardGrid } from "./_service/service-card";
@@ -143,7 +144,7 @@ export default async function Home() {
           </section>
         </section>
 
-        <section className="mt-48">
+        <section className="mt-24 md:mt-48">
           <HeadingLv1 id="service-menu" variant="bordered">
             SERVICE MENU
           </HeadingLv1>
@@ -155,14 +156,14 @@ export default async function Home() {
           <ServiceCardGrid className="mt-14" items={serviceItems} />
         </section>
 
-        <section className="mt-28">
+        <section className="mt-14 md:mt-28">
           <HeadingLv1 variant="normal" className="text-center indent-[0.04em]">
             CLIENT
           </HeadingLv1>
-          <MockContentLayout n={5} className="mt-5" />
+          <ClientLogoGrid className="mt-5" />
         </section>
 
-        <section className="mt-36 lg:flex lg:justify-between">
+        <section className="mt-12 md:mt-36 lg:flex lg:justify-between">
           <HeadingLv1
             id="news"
             variant="normal"

@@ -5,12 +5,12 @@ import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
 import { Placeholder } from "@/shared/design-system/placeholder";
 
+import { BrandLogo } from "./_about-us/brand-logo";
 import { ClientLogoGrid } from "./_clients/client-logo-grid";
 import { TopNewsList } from "./_news/top-news-list";
 import { serviceItems } from "./_service/data";
 import { ServiceCardGrid } from "./_service/service-card";
 import { HeadingLv1 } from "./_ui/heading";
-import { MockContentLayout } from "./_ui/mock-content-layout";
 import { CategoryHeading } from "./_works/category-heading";
 import { WorkSummary } from "./_works/work-summary";
 
@@ -39,13 +39,30 @@ export default async function Home() {
       <Placeholder className="h-[400px] md:h-[560px]">
         ヒーローヘッダーが入ります
       </Placeholder>
-      <Container className="pt-20 pb-24 md:pb-48">
+      <Container className="pt-10 pb-24 md:pt-20 md:pb-48">
         <section>
           <HeadingLv1 variant="bordered">ABOUT US</HeadingLv1>
-          <MockContentLayout n={5} className="mt-12" />
+          <div className="mt-10 flex flex-col items-center lg:mt-2.5 lg:flex-row lg:justify-between lg:gap-x-0">
+            <BrandLogo
+              aria-hidden="true"
+              className="max-w-[460px] lg:order-2 lg:shrink-0"
+            />
+            <div className="lg:order-1">
+              <p className="mt-7 text-center text-xl tracking-[0.1em] sm:text-2xl lg:mt-0 lg:text-left lg:text-3xl">
+                ブランドの“らしさ”を届ける、
+                <br />
+                ワンストップ支援。
+              </p>
+              <p className="typography-body-lg mt-7 lg:mt-10 lg:max-w-[640px] lg:pr-8">
+                あなたのブランドの“らしさ”を引き出し、共感されるかたちで発信するお手伝いをいたします。
+                <span className="block h-4 sm:hidden" />
+                ロゴやWEBサイト、SNS運用までを一貫してサポート。想いを軸に、必要なツールと導線をワンストップで設計・制作することで、ブランドの世界観を叶えます。
+              </p>
+            </div>
+          </div>
         </section>
 
-        <section className="mt-32">
+        <section className="mt-16 sm:mt-20">
           <HeadingLv1 variant="bordered">WORKS</HeadingLv1>
           <section className="mt-8 sm:mt-12">
             <CategoryHeading no={1}>Branding Design</CategoryHeading>

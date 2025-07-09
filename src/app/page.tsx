@@ -3,10 +3,10 @@ import { ContactBanner } from "@/features/contact-banner";
 import { WorkCard } from "@/features/works/work-card";
 import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
-import { Placeholder } from "@/shared/design-system/placeholder";
 
 import { BrandLogo } from "./_about-us/brand-logo";
 import { ClientLogoGrid } from "./_clients/client-logo-grid";
+import { BringPowerToYourBrandsLogo } from "./_hero/bring-power-to-your-brands-logo";
 import { TopNewsList } from "./_news/top-news-list";
 import { serviceItems } from "./_service/data";
 import { ServiceCardGrid } from "./_service/service-card";
@@ -36,9 +36,18 @@ export default async function Home() {
 
   return (
     <>
-      <Placeholder className="h-[400px] md:h-[560px]">
-        ヒーローヘッダーが入ります
-      </Placeholder>
+      <div className="relative flex h-[400px] items-center [background-image:url(/images/main-visual@2x.png)] bg-cover bg-center bg-no-repeat sm:h-[560px]">
+        <Container>
+          <div className="mr-auto ml-auto space-y-6 sm:w-fit lg:mr-0">
+            <BringPowerToYourBrandsLogo />
+            <p className="text-center text-lg tracking-[0.1em] text-white sm:pl-14 sm:text-left sm:text-xl">
+              ブランドの“らしさ”を届ける、
+              <br className="sm:hidden" />
+              ワンストップ支援。
+            </p>
+          </div>
+        </Container>
+      </div>
       <Container className="pt-10 pb-24 md:pt-20 md:pb-48">
         <section>
           <HeadingLv1 variant="bordered">ABOUT US</HeadingLv1>

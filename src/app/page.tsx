@@ -87,6 +87,7 @@ export default async function Home() {
                   ロゴやサイト、グラフィックなど、ブランドの核となる表現を丁寧に設計・制作します。
                 </>
               }
+              viewMoreHref="/works?category=branding"
             />
             <WorkCardGrid column="lg:3" className="mt-9">
               {mockBrandingDesignWorksResult.contents.map((work) => (
@@ -97,7 +98,7 @@ export default async function Home() {
                   title={work.title}
                   companyName={work.companyName}
                   keywordTagLinks={work.keywords.map((keyword) => ({
-                    href: `/works?keyword=${keyword.value}`,
+                    href: `/works?category=branding&keyword=${keyword.value}`,
                     label: keyword.label,
                   }))}
                 />
@@ -119,6 +120,7 @@ export default async function Home() {
                   EC立ち上げからCMS開発、運用導線までを設計し、使いやすさと発信力を両立した販売環境を整えます。
                 </>
               }
+              viewMoreHref="/works?category=online-commerce"
             />
             <WorkCardGrid column="lg:3" className="mt-9">
               {mockWebCommunicationWorksResult.contents.map((work) => (
@@ -129,7 +131,7 @@ export default async function Home() {
                   title={work.title}
                   companyName={work.companyName}
                   keywordTagLinks={work.keywords.map((keyword) => ({
-                    href: `/works?keyword=${keyword.value}`,
+                    href: `/works?category=online-commerce&keyword=${keyword.value}`,
                     label: keyword.label,
                   }))}
                 />
@@ -151,6 +153,7 @@ export default async function Home() {
                   “誰に、何を、どう届けるか”を整理し、継続的に伝わる仕組みを伴走型で支援しています。
                 </>
               }
+              viewMoreHref="/works?category=web-communication"
             />
             <WorkCardGrid column="lg:3" className="mt-9">
               {mockOnlineCommerceWorksResult.contents.map((work) => (
@@ -161,7 +164,7 @@ export default async function Home() {
                   title={work.title}
                   companyName={work.companyName}
                   keywordTagLinks={work.keywords.map((keyword) => ({
-                    href: `/works?keyword=${keyword.value}`,
+                    href: `/works?category=web-communication&keyword=${keyword.value}`,
                     label: keyword.label,
                   }))}
                 />

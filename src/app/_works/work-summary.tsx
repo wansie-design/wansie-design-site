@@ -8,12 +8,14 @@ export interface WorkSummaryProps {
   className?: string;
   viewMoreVisible: boolean;
   description: ReactNode;
+  viewMoreHref: string;
 }
 
 export function WorkSummary({
   className,
   viewMoreVisible,
   description,
+  viewMoreHref,
 }: WorkSummaryProps) {
   return (
     <>
@@ -27,7 +29,7 @@ export function WorkSummary({
             alignType="left"
             rightIcon="arrow-right"
             className="hidden w-[100px] sm:inline-flex"
-            href="/works"
+            href={viewMoreHref}
           >
             View More
           </OutlinedButton>
@@ -40,7 +42,7 @@ export function WorkSummary({
             alignType="left"
             rightIcon="arrow-right"
             className="w-[100px]"
-            href="/works"
+            href={viewMoreHref}
           >
             View More
           </OutlinedButton>

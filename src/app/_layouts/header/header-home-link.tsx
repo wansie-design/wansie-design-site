@@ -16,7 +16,7 @@ export function HeaderHomeLink() {
 
   return (
     <Component>
-      <Link href="/" className="group flex items-center gap-x-2">
+      <Link href="/" className="flex items-center gap-x-2">
         <WansieLogo aria-hidden="true" className="[&>g>path]:fill-foreground" />
         <span className="text-2xl font-bold sm:text-3xl">WANSIE DESIGN</span>
       </Link>

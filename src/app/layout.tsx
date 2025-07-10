@@ -1,12 +1,13 @@
 import "../shared/design-system/styles/globals.css";
 
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { DM_Serif_Text, Noto_Sans_JP } from "next/font/google";
 
 import { join } from "@/shared/design-system/lib/cn";
 
 import { Footer } from "./_layouts/footer";
 import { Header } from "./_layouts/header";
+import { MetaViewportSetter } from "./_layouts/meta-viewport-setter";
 
 const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -24,10 +25,6 @@ export const metadata: Metadata = {
   title: "WANSIE DESIGN",
 };
 
-export const viewport: Viewport = {
-  maximumScale: 1.0,
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,6 +38,7 @@ export default function RootLayout({
           `${notoSansJp.variable} ${dmSerifText.variable} font-sans`,
         )}
       >
+        <MetaViewportSetter />
         <Header />
         <main>{children}</main>
         <Footer className="mt-auto" />

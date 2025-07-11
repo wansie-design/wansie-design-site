@@ -1,13 +1,13 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
 import { type MouseEvent, useId, useState } from "react";
 
 import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
-import { rem } from "@/shared/design-system/lib/unit";
 
 import { ActiveLink } from "./active-link";
+import { CloseIcon } from "./close-icon";
+import { HamburgerIcon } from "./hamburger-icon";
 import { HeaderHomeLink } from "./header-home-link";
 import { usePathnameChange } from "./use-pathname-change";
 
@@ -51,7 +51,11 @@ export function Header() {
           aria-controls={mobileMenuId}
           className="inline-flex size-10 cursor-pointer items-center justify-center text-xl transition-colors md:hidden"
         >
-          {mobileMenuOpen ? <X size={rem(28)} /> : <Menu size={rem(28)} />}
+          {mobileMenuOpen ? (
+            <CloseIcon className="[&>path]:fill-current" />
+          ) : (
+            <HamburgerIcon className="[&>rect]:fill-current" />
+          )}
         </button>
         <nav aria-label="グローバルナビゲーション" className="hidden md:block">
           <ul className="flex gap-x-4">

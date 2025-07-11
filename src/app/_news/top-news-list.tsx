@@ -20,7 +20,6 @@ type NewsRSSItem = Awaited<ReturnType<typeof getNewsRSSItems>>[number];
 export interface TopNewsListProps {
   newsRSSItems: NewsRSSItem[];
   viewMoreHref: string;
-  viewMoreButtonVisible: boolean;
   limit: number;
   className?: string;
 }
@@ -28,10 +27,11 @@ export interface TopNewsListProps {
 export function TopNewsList({
   newsRSSItems,
   viewMoreHref,
-  viewMoreButtonVisible,
   limit,
   className,
 }: TopNewsListProps) {
+  const viewMoreButtonVisible = newsRSSItems.length > limit;
+
   const validNewsRSSItems = newsRSSItems.filter(
     (item) => !!item.guid && !!item.link && !!item.isoDate,
   ) as Array<SomeRequired<NewsRSSItem, "guid" | "link" | "isoDate">>;

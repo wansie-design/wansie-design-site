@@ -211,7 +211,6 @@ export default async function Home() {
           <TopNewsList
             className="mt-8 sm:mt-12 lg:mt-0 lg:max-w-[740px]"
             newsRSSItems={newsRSSItems}
-            viewMoreButtonVisible={newsRSSItems.length >= 4}
             limit={4}
             viewMoreHref={z
               .url()

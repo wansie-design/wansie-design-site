@@ -3,6 +3,7 @@ import { ContactBanner } from "@/features/contact-banner";
 import { WorkCard } from "@/features/works/work-card";
 import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
+import { join } from "@/shared/design-system/lib/cn";
 
 import { BrandLogo } from "./_about-us/brand-logo";
 import { ClientLogoGrid } from "./_clients/client-logo-grid";
@@ -36,11 +37,17 @@ export default async function Home() {
 
   return (
     <>
-      <div className="relative flex h-[400px] items-center [background-image:url(/images/main-visual@2x.png)] bg-cover bg-center bg-no-repeat sm:h-[560px]">
+      <div
+        className={join(
+          "relative flex h-[calc(100dvh_-_var(--height-header))] items-center sm:h-[560px]",
+          "bg-cover bg-center bg-no-repeat",
+          "bg-[url(/images/main-visual-sp@2x.png)] sm:bg-[url(/images/main-visual@2x.png)]",
+        )}
+      >
         <Container>
-          <div className="mr-auto ml-auto space-y-6 sm:w-fit lg:mr-0">
+          <div className="mr-auto ml-auto space-y-4 sm:w-fit sm:space-y-6 lg:mr-0">
             <BringPowerToYourBrandsLogo />
-            <p className="text-center text-lg tracking-[0.1em] text-white sm:pl-14 sm:text-left sm:text-xl">
+            <p className="text-center text-xl tracking-[0.1em] text-white sm:pl-14 sm:text-left">
               ブランドの“らしさ”を届ける、
               <br className="sm:hidden" />
               ワンストップ支援。

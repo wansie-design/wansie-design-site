@@ -52,8 +52,17 @@
   --text-8xl--line-height: var(--line-height);
   --text-9xl: 8rem;
   --text-9xl--line-height: var(--line-height);
+}
 
-  --height-header: calc(var(--spacing) * 20);
+/* レスポンシブでCSS変数を定義するとき、@theme構文では認識されないので */
+/* 通常のCSSの:root構文で記述する。 */
+:root {
+  --height-header: calc(var(--spacing) * 15);
+}
+@media (width >= theme(--breakpoint-sm)) {
+  :root {
+    --height-header: calc(var(--spacing) * 20);
+  }
 }
 
 html {

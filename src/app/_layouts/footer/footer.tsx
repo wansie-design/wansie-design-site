@@ -176,7 +176,7 @@ function BottomFooter() {
             ))}
           </ul>
         </div>
-        <p className="mt-11 text-center indent-[0.1em] text-xs tracking-[0.07em] text-white">
+        <p className="mt-11 text-center text-xs text-white">
           &copy; mid inc. All rights reserved.
         </p>
       </Container>

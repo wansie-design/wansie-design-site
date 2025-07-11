@@ -101,41 +101,6 @@ export async function mockGetWork(
   };
 }
 
-export interface MockGetNewsArticlesRequest {
-  limit?: number;
-}
-
-export async function mockGetNewsArticles(request: MockGetNewsArticlesRequest) {
-  return [
-    {
-      id: "1",
-      title: "サイトリニューアルしました",
-      publishedAt: "2025-06-20T18:00:00Z",
-    },
-    {
-      id: "2",
-      title:
-        "これはニュース記事の長いタイトルのサンプルです。2行で表示されるとどのようになるのかを確認できます。Lorem ipsum.",
-      publishedAt: "2025-01-01T12:34:56Z",
-    },
-    {
-      id: "3",
-      title: "あのイーハトーヴォのすきとおった風",
-      publishedAt: "2024-12-20T06:30:00Z",
-    },
-    {
-      id: "4",
-      title: "Lorem ipsum dolor sit amet.",
-      publishedAt: "2024-05-20T06:30:00Z",
-    },
-    {
-      id: "5",
-      title: "FOO BAR BUZ",
-      publishedAt: "2024-05-20T06:30:00Z",
-    },
-  ].slice(0, request.limit);
-}
-
 export interface MockSendContactRequest {
   organizationName: string;
   fullName: string;

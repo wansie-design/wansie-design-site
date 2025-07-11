@@ -1,4 +1,7 @@
-import { mockGetNewsArticles, mockGetWorks } from "@/api-client/_mock";
+import z from "zod/v4";
+
+import { mockGetWorks } from "@/api-client/_mock";
+import { getNewsRSSItems } from "@/api-client/news";
 import { ContactBanner } from "@/features/contact-banner";
 import { WorkCard } from "@/features/works/work-card";
 import { WorkCardGrid } from "@/features/works/work-card-grid";
@@ -31,9 +34,7 @@ export default async function Home() {
     category: "...",
   });
 
-  const mockNewsArticlesResult = await mockGetNewsArticles({
-    limit: 4,
-  });
+  const newsRSSItems = await getNewsRSSItems();
 
   return (
     <>
@@ -209,7 +210,12 @@ export default async function Home() {
           </HeadingLv1>
           <TopNewsList
             className="mt-8 sm:mt-12 lg:mt-0 lg:max-w-[740px]"
-            newsArticles={mockNewsArticlesResult}
+            newsRSSItems={newsRSSItems}
+            viewMoreButtonVisible={newsRSSItems.length >= 4}
+            limit={4}
+            viewMoreHref={z
+              .url()
+              .parse(process.env.NEXT_PUBLIC_NOTE_MAGAZINE_URL)}
           />
         </section>
 

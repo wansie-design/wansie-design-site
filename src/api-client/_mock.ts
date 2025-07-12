@@ -65,6 +65,14 @@ export interface MockGetWorkResponse {
     designer: string;
     engineer: string;
   };
+  relatedWorks: Array<{
+    id: string;
+    thumbnailSrc: string;
+    title: string;
+    companyName: string;
+    categories: Array<{ value: string; label: string }>;
+    keywords: Array<{ value: string; label: string }>;
+  }>;
 }
 
 export async function mockGetWork(
@@ -98,6 +106,44 @@ export async function mockGetWork(
       designer: "Tanaka Jiro",
       engineer: "Tanaka Saburo",
     },
+    relatedWorks: [
+      {
+        id: `${workId}1`,
+        thumbnailSrc: "/images/example-website@2x.png",
+        title: `XiT様リクルートサイト構築`,
+        companyName: `XiT Inc.`,
+        categories: [{ value: "branding", label: "BRANDING" }],
+        keywords: [
+          { value: "uniform", label: "UNIFORM" },
+          { value: "corporate", label: "CORPORATE" },
+          { value: "recruit", label: "RECRUIT" },
+        ],
+      },
+      {
+        id: `${workId}2`,
+        thumbnailSrc: "/images/example-website@2x.png",
+        title: `XiT様リクルートサイト構築`,
+        companyName: `XiT Inc.`,
+        categories: [{ value: "branding", label: "BRANDING" }],
+        keywords: [
+          { value: "uniform", label: "UNIFORM" },
+          { value: "corporate", label: "CORPORATE" },
+          { value: "recruit", label: "RECRUIT" },
+        ],
+      },
+      {
+        id: `${workId}3`,
+        thumbnailSrc: "/images/example-website@2x.png",
+        title: `XiT様リクルートサイト構築`,
+        companyName: `XiT Inc.`,
+        categories: [{ value: "branding", label: "BRANDING" }],
+        keywords: [
+          { value: "uniform", label: "UNIFORM" },
+          { value: "corporate", label: "CORPORATE" },
+          { value: "recruit", label: "RECRUIT" },
+        ],
+      },
+    ],
   };
 }
 

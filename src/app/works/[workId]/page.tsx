@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { mockGetWork, mockGetWorks } from "@/api-client/_mock";
 import { ContactBanner } from "@/features/contact-banner";
 import { TagButton } from "@/features/works/tag-button";
+import { WorkCard } from "@/features/works/work-card";
+import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
@@ -47,7 +49,7 @@ export default async function Page({ params }: Props) {
       <PagePrimaryHeading backgroundImgUrl="/images/heading-bg-human-and-clothes.png">
         WORKS
       </PagePrimaryHeading>
-      <Container className="pt-10 pb-24 sm:pt-20 md:pb-48">
+      <Container className="mt-10 sm:mt-20">
         <Placeholder className="h-[707px] w-full" />
         <h2 className="mt-10 text-2xl tracking-[0.1em] sm:mt-20 sm:text-3xl">
           {work.title}
@@ -128,8 +130,35 @@ export default async function Page({ params }: Props) {
             </div>
           </dl>
         </div>
+      </Container>
 
-        <ContactBanner className="mx-auto mt-20 md:mt-40" />
+      <div className="border-t-foreground border-b-foreground mt-20 border-t border-b pt-12 pb-14 md:mt-36">
+        <Container>
+          <h2 className="typography-headline-2 text-center">RELATED WORKS</h2>
+          <WorkCardGrid column="md:2 lg:3" className="mt-8">
+            {work.relatedWorks.map((work) => (
+              <WorkCard
+                key={work.id}
+                href={`/works/${work.id}`}
+                thumbnailSrc={work.thumbnailSrc}
+                title={work.title}
+                companyName={work.companyName}
+                categoryTagLinks={work.categories.map((category) => ({
+                  href: `/works?category=${category.value}`,
+                  label: category.label,
+                }))}
+                keywordTagLinks={work.keywords.map((keyword) => ({
+                  href: `/works?keyword=${keyword.value}`,
+                  label: keyword.label,
+                }))}
+              />
+            ))}
+          </WorkCardGrid>
+        </Container>
+      </div>
+
+      <Container className="mt-20 pb-24 md:mt-40 md:pb-48">
+        <ContactBanner className="mx-auto" />
       </Container>
     </>
   );

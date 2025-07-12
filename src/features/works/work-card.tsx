@@ -1,8 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { type ComponentPropsWithRef } from "react";
+import { type ComponentPropsWithRef, type ReactNode } from "react";
 
 import { TagButton } from "./tag-button";
+
+function isNonEmptyArray<T>(array: T[] | undefined): array is [T, ...T[]] {
+  return !!array && array.length > 0;
+}
+
+function TagContainer({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap gap-x-2.5 gap-y-1.5">{children}</div>;
+}
 
 export interface WorkCardProps
   extends Omit<ComponentPropsWithRef<"div">, "children"> {
@@ -10,6 +18,7 @@ export interface WorkCardProps
   thumbnailSrc: string;
   title: string;
   companyName: string;
+  categoryTagLinks?: Array<{ label: string; href: string }>;
   categoryTagButtons?: Array<{ label: string; onClick?: () => void }>;
   keywordTagLinks?: Array<{ label: string; href: string }>;
   keywordTagButtons?: Array<{ label: string; onClick?: () => void }>;
@@ -21,6 +30,7 @@ export function WorkCard(props: WorkCardProps) {
     thumbnailSrc,
     title,
     companyName,
+    categoryTagLinks,
     categoryTagButtons,
     keywordTagLinks,
     keywordTagButtons,
@@ -38,12 +48,21 @@ export function WorkCard(props: WorkCardProps) {
             fill
           />
         </div>
-        <p className="mt-5 text-lg font-bold tracking-[0.1em]">{title}</p>
+        <p className="mt-5 font-bold tracking-[0.1em] lg:text-lg">{title}</p>
         <p className="mt-1 text-sm font-bold tracking-[0.1em]">{companyName}</p>
       </Link>
       <div className="border-t-foreground mt-5 flex flex-col gap-y-2 border-t pt-4">
-        {categoryTagButtons && categoryTagButtons.length > 0 && (
-          <div className="flex flex-wrap gap-x-2.5 gap-y-1.5">
+        {isNonEmptyArray(categoryTagLinks) && (
+          <TagContainer>
+            {categoryTagLinks.map(({ href, label }, index) => (
+              <TagButton key={index} as={Link} href={href} variant="category">
+                {label}
+              </TagButton>
+            ))}
+          </TagContainer>
+        )}
+        {isNonEmptyArray(categoryTagButtons) && (
+          <TagContainer>
             {categoryTagButtons.map(({ onClick, label }, index) => (
               <TagButton
                 key={index}
@@ -54,25 +73,19 @@ export function WorkCard(props: WorkCardProps) {
                 {label}
               </TagButton>
             ))}
-          </div>
+          </TagContainer>
         )}
-        {keywordTagLinks && keywordTagLinks.length > 0 && (
-          <div className="flex flex-wrap gap-x-2.5 gap-y-1.5">
+        {isNonEmptyArray(keywordTagLinks) && (
+          <TagContainer>
             {keywordTagLinks.map(({ href, label }, index) => (
-              <TagButton
-                as={Link}
-                type="button"
-                key={index}
-                href={href}
-                variant="keyword"
-              >
+              <TagButton key={index} as={Link} href={href} variant="keyword">
                 {label}
               </TagButton>
             ))}
-          </div>
+          </TagContainer>
         )}
-        {keywordTagButtons && keywordTagButtons.length > 0 && (
-          <div className="flex flex-wrap gap-x-2.5 gap-y-1.5">
+        {isNonEmptyArray(keywordTagButtons) && (
+          <TagContainer>
             {keywordTagButtons.map(({ onClick, label }, index) => (
               <TagButton
                 key={index}
@@ -83,7 +96,7 @@ export function WorkCard(props: WorkCardProps) {
                 {label}
               </TagButton>
             ))}
-          </div>
+          </TagContainer>
         )}
       </div>
     </div>

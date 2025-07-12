@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import z from "zod/v4";
 
 import { mockGetWorks } from "@/api-client/_mock";
@@ -35,6 +36,7 @@ export default async function Home() {
   });
 
   const newsRSSItems = await getNewsRSSItems();
+  if (!newsRSSItems) notFound();
 
   return (
     <>

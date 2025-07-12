@@ -15,7 +15,10 @@ function dateFormat(isoString: string, template: DateFormatTemplate) {
   return format(date, template);
 }
 
-type NewsRSSItem = Awaited<ReturnType<typeof getNewsRSSItems>>[number];
+type NewsRSSItem = Exclude<
+  Awaited<ReturnType<typeof getNewsRSSItems>>,
+  undefined
+>[number];
 
 export interface TopNewsListProps {
   newsRSSItems: NewsRSSItem[];

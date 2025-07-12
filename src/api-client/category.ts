@@ -3,6 +3,8 @@ import { z } from "zod/v4";
 
 import { automaticGrantFieldsSchema, client } from "@/lib/microcms";
 
+import { handleError } from "./_common";
+
 export const getCategoriesResponseSchema = z.object({
   contents: z.array(automaticGrantFieldsSchema.extend({ name: z.string() })),
   totalCount: z.number(),
@@ -16,13 +18,15 @@ export async function getCategories(
   queries?: MicroCMSQueries,
 ): Promise<GetCategoriesResponse | undefined> {
   try {
-    const data = await client.get({
+    const data = await client.getList({
       endpoint: "categories",
       queries,
     });
 
     return getCategoriesResponseSchema.parse(data);
-  } catch {
+  } catch (error) {
+    handleError(error);
+
     return undefined;
   }
 }

@@ -21,3 +21,14 @@ export const automaticGrantFieldsSchema = z.object({
   publishedAt: z.iso.datetime(),
   revisedAt: z.iso.datetime(),
 });
+
+/**
+ * 画像レスポンス
+ *
+ * @see https://document.microcms.io/image-api/introduction
+ */
+export const imageSchema = z.object({
+  url: z.url(),
+  height: z.number(),
+  width: z.number(),
+});

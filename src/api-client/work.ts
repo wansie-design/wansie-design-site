@@ -1,51 +1,39 @@
 import { type MicroCMSQueries } from "microcms-js-sdk";
 import { z } from "zod/v4";
 
-import { automaticGrantFieldsSchema, client } from "@/lib/microcms";
+import {
+  automaticGrantFieldsSchema,
+  client,
+  imageSchema,
+} from "@/lib/microcms";
+
+import { handleError } from "./_common";
 
 export const getWorksResponseSchema = z.object({
   contents: z.array(
     automaticGrantFieldsSchema.extend({
-      thumbnail: z
-        .object({
-          url: z.url(),
-          height: z.number(),
-          width: z.number(),
-        })
-        .optional(),
+      thumbnail: imageSchema.optional(),
       siteName: z.string(),
       companyName: z.string(),
       companySiteUrl: z.url().optional(),
       heading: z.string().optional(),
       description: z.string().optional(),
-      detailImages: z
-        .array(
-          z.object({
-            url: z.url(),
-            height: z.number(),
-            width: z.number(),
-          }),
-        )
-        .optional(),
+      detailImages: z.array(imageSchema).optional(),
       categories: z
-        .array(
-          automaticGrantFieldsSchema.extend({
-            name: z.string(),
-          }),
-        )
+        .array(automaticGrantFieldsSchema.extend({ name: z.string() }))
         .optional(),
       keywords: z
-        .array(
-          automaticGrantFieldsSchema.extend({
-            name: z.string(),
-          }),
-        )
+        .array(automaticGrantFieldsSchema.extend({ name: z.string() }))
         .optional(),
-      creditClient: z.string(),
-      creditProducer: z.string().optional(),
-      creditArtDirector: z.string().optional(),
-      creditDesigner: z.string().optional(),
-      creditEngineer: z.string().optional(),
+      credits: z
+        .object({
+          fieldId: z.string(),
+          producer: z.string(),
+          artDirector: z.string(),
+          designer: z.string(),
+          engineer: z.string(),
+        })
+        .optional(),
     }),
   ),
   totalCount: z.number(),
@@ -59,18 +47,58 @@ export async function getWorks(
   queries?: MicroCMSQueries,
 ): Promise<GetKeywordsResponse | undefined> {
   try {
-    const data = await client.get({
+    const data = await client.getList({
       endpoint: "works",
       queries,
     });
 
     return getWorksResponseSchema.parse(data);
   } catch (error) {
-    if (error instanceof Error) {
-      if (process.env.NODE_ENV !== "production") {
-        console.log(error.message);
-      }
-    }
+    handleError(error);
+
+    return undefined;
+  }
+}
+
+export const getWorkResponseSchema = automaticGrantFieldsSchema.extend({
+  thumbnail: imageSchema.optional(),
+  siteName: z.string(),
+  companyName: z.string(),
+  companySiteUrl: z.url().optional(),
+  heading: z.string().optional(),
+  description: z.string().optional(),
+  detailImages: z.array(imageSchema).optional(),
+  categories: z
+    .array(automaticGrantFieldsSchema.extend({ name: z.string() }))
+    .optional(),
+  keywords: z
+    .array(automaticGrantFieldsSchema.extend({ name: z.string() }))
+    .optional(),
+  credits: z
+    .object({
+      fieldId: z.string(),
+      producer: z.string(),
+      artDirector: z.string(),
+      designer: z.string(),
+      engineer: z.string(),
+    })
+    .optional(),
+});
+
+export type GetWorkResponse = z.infer<typeof getWorkResponseSchema>;
+
+export async function getWork(
+  workId: string,
+): Promise<GetKeywordsResponse | undefined> {
+  try {
+    const data = await client.getListDetail({
+      endpoint: "works",
+      contentId: workId,
+    });
+
+    return getWorksResponseSchema.parse(data);
+  } catch (error) {
+    handleError(error);
 
     return undefined;
   }

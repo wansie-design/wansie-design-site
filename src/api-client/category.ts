@@ -1,20 +1,10 @@
 import { type MicroCMSQueries } from "microcms-js-sdk";
 import { z } from "zod/v4";
 
-import { client } from "@/lib/microcms";
+import { automaticGrantFieldsSchema, client } from "@/lib/microcms";
 
 export const getCategoriesResponseSchema = z.object({
-  contents: z.array(
-    z.object({
-      id: z.string(),
-      createdAt: z.string(),
-      updatedAt: z.string(),
-      publishedAt: z.string(),
-      revisedAt: z.string(),
-      code: z.string(),
-      name: z.string(),
-    }),
-  ),
+  contents: z.array(automaticGrantFieldsSchema.extend({ name: z.string() })),
   totalCount: z.number(),
   offset: z.number(),
   limit: z.number(),

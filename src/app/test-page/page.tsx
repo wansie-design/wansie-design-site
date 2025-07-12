@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { getCategories } from "@/api-client/category";
 import { getKeywords } from "@/api-client/keyword";
+import { getWorks } from "@/api-client/work";
 import { Container } from "@/shared/design-system/container";
 
 export default async function Page() {
@@ -11,21 +12,37 @@ export default async function Page() {
   const keywordsResponse = await getKeywords();
   if (!keywordsResponse) notFound();
 
+  const worksResponse = await getWorks();
+  if (!worksResponse) notFound();
+
   return (
     <Container className="space-y-5 py-10">
-      <section>
-        <h1 className="mb-8 text-3xl">getCategories</h1>
-        <pre className="bg-gray-light p-8 text-xs">
+      <details>
+        <summary className="cursor-pointer font-bold hover:bg-blue-100">
+          categories
+        </summary>
+        <pre className="bg-gray-light max-h-[400px] overflow-auto p-8 text-xs">
           {JSON.stringify(categoriesResponse, null, 2)}
         </pre>
-      </section>
+      </details>
 
-      <section>
-        <h1 className="mb-8 text-3xl">getKeywords</h1>
-        <pre className="bg-gray-light p-8 text-xs">
+      <details>
+        <summary className="cursor-pointer font-bold hover:bg-blue-100">
+          keywords
+        </summary>
+        <pre className="bg-gray-light max-h-[400px] overflow-auto p-8 text-xs">
           {JSON.stringify(keywordsResponse, null, 2)}
         </pre>
-      </section>
+      </details>
+
+      <details>
+        <summary className="cursor-pointer font-bold hover:bg-blue-100">
+          works
+        </summary>
+        <pre className="bg-gray-light max-h-[400px] overflow-auto p-8 text-xs">
+          {JSON.stringify(worksResponse, null, 2)}
+        </pre>
+      </details>
     </Container>
   );
 }

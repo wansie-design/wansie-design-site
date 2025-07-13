@@ -1,7 +1,6 @@
 import { mockGetWorks } from "@/api-client/_mock";
 import { ContactBanner } from "@/features/contact-banner";
 import { WorkCard } from "@/features/works/work-card";
-import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
 
@@ -13,6 +12,7 @@ import { serviceItems } from "./_service/data";
 import { ServiceCardGrid } from "./_service/service-card";
 import { HeadingLv1 } from "./_ui/heading";
 import { CategoryHeading } from "./_works/category-heading";
+import { WorkCardContainer } from "./_works/work-card-container";
 import { WorkSummary } from "./_works/work-summary";
 
 export default async function Home() {
@@ -76,7 +76,8 @@ export default async function Home() {
 
         <section className="mt-16 sm:mt-20">
           <HeadingLv1 variant="bordered">WORKS</HeadingLv1>
-          <section className="mt-8 sm:mt-12">
+
+          <section className="mt-4 sm:mt-6">
             <CategoryHeading no={1}>Branding Design</CategoryHeading>
             <WorkSummary
               className="mt-5"
@@ -92,7 +93,7 @@ export default async function Home() {
               }
               viewMoreHref="/works?category=branding"
             />
-            <WorkCardGrid column="lg:3" className="mt-9">
+            <WorkCardContainer className="mt-9">
               {mockBrandingDesignWorksResult.contents.map((work) => (
                 <WorkCard
                   key={work.id}
@@ -106,10 +107,10 @@ export default async function Home() {
                   }))}
                 />
               ))}
-            </WorkCardGrid>
+            </WorkCardContainer>
           </section>
 
-          <section className="mt-8 sm:mt-12">
+          <section className="mt-4 sm:mt-6">
             <CategoryHeading no={2}>Online Commerce</CategoryHeading>
             <WorkSummary
               className="mt-5"
@@ -125,7 +126,7 @@ export default async function Home() {
               }
               viewMoreHref="/works?category=online-commerce"
             />
-            <WorkCardGrid column="lg:3" className="mt-9">
+            <WorkCardContainer className="mt-9">
               {mockWebCommunicationWorksResult.contents.map((work) => (
                 <WorkCard
                   key={work.id}
@@ -139,10 +140,10 @@ export default async function Home() {
                   }))}
                 />
               ))}
-            </WorkCardGrid>
+            </WorkCardContainer>
           </section>
 
-          <section className="mt-8 sm:mt-12">
+          <section className="mt-4 sm:mt-6">
             <CategoryHeading no={3}>Web Communication</CategoryHeading>
             <WorkSummary
               className="mt-5"
@@ -158,7 +159,7 @@ export default async function Home() {
               }
               viewMoreHref="/works?category=web-communication"
             />
-            <WorkCardGrid column="lg:3" className="mt-9">
+            <WorkCardContainer className="mt-9">
               {mockOnlineCommerceWorksResult.contents.map((work) => (
                 <WorkCard
                   key={work.id}
@@ -172,11 +173,11 @@ export default async function Home() {
                   }))}
                 />
               ))}
-            </WorkCardGrid>
+            </WorkCardContainer>
           </section>
         </section>
 
-        <section className="mt-24 md:mt-48">
+        <section className="mt-10 md:mt-20">
           <HeadingLv1 id="service-menu" variant="bordered">
             SERVICE MENU
           </HeadingLv1>
@@ -203,7 +204,7 @@ export default async function Home() {
           >
             NEWS
           </HeadingLv1>
-          <TopNewsList className="mt-8 sm:mt-12 lg:mt-0 lg:max-w-[740px]" />
+          <TopNewsList className="mt-4 sm:mt-6 lg:mt-0 lg:max-w-[740px]" />
         </section>
 
         <ContactBanner className="mx-auto mt-10 md:mt-20" />

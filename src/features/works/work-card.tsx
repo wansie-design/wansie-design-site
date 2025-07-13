@@ -51,7 +51,7 @@ export function WorkCard(props: WorkCardProps) {
         <p className="mt-5 font-bold tracking-[0.1em] lg:text-lg">{title}</p>
         <p className="mt-1 text-sm font-bold tracking-[0.1em]">{companyName}</p>
       </Link>
-      <div className="border-t-foreground mt-5 flex flex-col gap-y-2 border-t pt-4">
+      <div className="border-t-foreground mt-5 flex flex-col gap-y-2 border-t pt-3 sm:pt-4">
         {isNonEmptyArray(categoryTagLinks) && (
           <TagContainer>
             {categoryTagLinks.map(({ href, label }, index) => (

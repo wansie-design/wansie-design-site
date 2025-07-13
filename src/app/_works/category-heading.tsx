@@ -22,10 +22,10 @@ export function CategoryHeading(props: CategoryHeadingProps) {
     <>
       <h3 {...rest}>
         <div className="flex items-center">
-          <span className="font-dm-serif-text tracking-[0.1em] italic sm:text-3xl md:text-[2.125rem]">
+          <span className="font-dm-serif-text text-lg tracking-[0.1em] italic sm:text-3xl md:text-[2.125rem]">
             #{leftFillNum(no, 2)}
           </span>
-          <hr className="ml-4 w-full" />
+          <hr className="ml-2 w-full sm:ml-4" />
         </div>
         <div className="flex items-center justify-between">
           <div className="text-xl font-bold sm:text-[1.875rem] md:text-[2.5rem]">

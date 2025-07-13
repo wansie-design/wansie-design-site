@@ -7,7 +7,7 @@ import { Container } from "@/shared/design-system/container";
 import { cn, join } from "@/shared/design-system/lib/cn";
 import { IDS } from "@/shared/id";
 
-import { scrollToWorksGridTop } from "../lib/scroll-to-works-grid-top";
+import { useReplaceWithQuery } from "../use-replace-with-query";
 import {
   categoryOptions,
   keywordOptions,
@@ -15,10 +15,6 @@ import {
 } from "./schema";
 import { TagToggle } from "./tag-toggle";
 import { TagToggleGroup } from "./tag-toggle-group";
-import {
-  type UpdateQueryArgs,
-  useUpdateSearchParams,
-} from "./use-update-search-params";
 
 export interface WorksSearchBarProps {
   className?: string;
@@ -30,7 +26,7 @@ export function WorksSearchBar({
   defaultValues,
 }: WorksSearchBarProps) {
   const searchParams = useSearchParams();
-  const updateSearchParams = useUpdateSearchParams();
+  const replaceWithQuery = useReplaceWithQuery();
 
   const [values, setValues] = useState<WorksSearchBarValues>(defaultValues);
 
@@ -38,17 +34,18 @@ export function WorksSearchBar({
     setValues(defaultValues);
   }, [defaultValues]);
 
-  const handleTagClick = (key: keyof WorksSearchBarValues, value: string) => {
-    const updateParamsArgs: UpdateQueryArgs[] = [{ name: key, value }];
+  const handleCategoryTagClick = (value: string) => {
+    replaceWithQuery({
+      category: value,
+      keyword: searchParams.get("keyword"),
+    });
+  };
 
-    if (searchParams.get("page")) {
-      // reset page
-      updateParamsArgs.push({ name: "page", value: "1" });
-    }
-
-    updateSearchParams(updateParamsArgs);
-
-    scrollToWorksGridTop();
+  const handleKeywordTagClick = (value: string) => {
+    replaceWithQuery({
+      category: searchParams.get("category"),
+      keyword: value,
+    });
   };
 
   return (
@@ -73,7 +70,7 @@ export function WorksSearchBar({
             {categoryOptions.map((option) => (
               <TagToggle
                 key={option.value}
-                onClick={() => handleTagClick("category", option.value)}
+                onClick={() => handleCategoryTagClick(option.value)}
                 checked={option.value === values.category}
               >
                 {option.label}
@@ -90,7 +87,7 @@ export function WorksSearchBar({
             {keywordOptions.map((option) => (
               <TagToggle
                 key={option.value}
-                onClick={() => handleTagClick("keyword", option.value)}
+                onClick={() => handleKeywordTagClick(option.value)}
                 checked={option.value === values.keyword}
               >
                 {option.label}

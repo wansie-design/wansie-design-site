@@ -1,10 +1,9 @@
 import { type Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { mockGetWork, mockGetWorks } from "@/api-client/_mock";
 import { ContactBanner } from "@/features/contact-banner";
-import { TagButton } from "@/features/works/tag-button";
+import { TagLink } from "@/features/works/tag-link";
 import { WorkCard } from "@/features/works/work-card";
 import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
@@ -12,7 +11,7 @@ import { join } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
 import { Placeholder } from "@/shared/design-system/placeholder";
 
-import { TagButtonGrid } from "./_ui/tag-button-grid";
+import { TagLinkGrid } from "./_ui/tag-button-grid";
 
 interface Props {
   params: Promise<{ workId: string }>;
@@ -67,7 +66,7 @@ export default async function Page({ params }: Props) {
         <Placeholder className="mt-10 h-[1000px] w-full sm:mt-20" />
         <hr className="mt-10 sm:mt-20" />
         <div className="mt-10 space-y-4 sm:mt-10 sm:space-y-2.5">
-          <TagButtonGrid
+          <TagLinkGrid
             label="CATEGORY"
             toggleContainerClassName={join(
               "-mx-5 *:first:ml-5 *:last:mr-5",
@@ -75,17 +74,16 @@ export default async function Page({ params }: Props) {
             )}
           >
             {work.categories.map((category) => (
-              <TagButton
-                as={Link}
+              <TagLink
                 href={`/works?category=${category.value}`}
                 key={category.value}
                 variant="category"
               >
                 {category.label}
-              </TagButton>
+              </TagLink>
             ))}
-          </TagButtonGrid>
-          <TagButtonGrid
+          </TagLinkGrid>
+          <TagLinkGrid
             label="KEYWORD"
             toggleContainerClassName={join(
               "-mx-5 *:first:ml-5 *:last:mr-5",
@@ -93,16 +91,15 @@ export default async function Page({ params }: Props) {
             )}
           >
             {work.keywords.map((keyword) => (
-              <TagButton
-                as={Link}
+              <TagLink
                 href={`/works?keyword=${keyword.value}`}
                 key={keyword.value}
                 variant="keyword"
               >
                 {keyword.label}
-              </TagButton>
+              </TagLink>
             ))}
-          </TagButtonGrid>
+          </TagLinkGrid>
         </div>
         <div className="mt-9 w-fit text-sm font-medium">
           <p>CREDIT</p>

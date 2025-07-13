@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type ComponentPropsWithRef, type ReactNode } from "react";
 
-import { TagButton } from "./tag-button";
+import { TagLink } from "./tag-link";
 
 function isNonEmptyArray<T>(array: T[] | undefined): array is [T, ...T[]] {
   return !!array && array.length > 0;
@@ -19,9 +19,7 @@ export interface WorkCardProps
   title: string;
   companyName: string;
   categoryTagLinks?: Array<{ label: string; href: string }>;
-  categoryTagButtons?: Array<{ label: string; onClick?: () => void }>;
-  keywordTagLinks?: Array<{ label: string; href: string }>;
-  keywordTagButtons?: Array<{ label: string; onClick?: () => void }>;
+  keywordTagLinks: Array<{ label: string; href: string }>;
 }
 
 export function WorkCard(props: WorkCardProps) {
@@ -31,9 +29,7 @@ export function WorkCard(props: WorkCardProps) {
     title,
     companyName,
     categoryTagLinks,
-    categoryTagButtons,
     keywordTagLinks,
-    keywordTagButtons,
     ...rest
   } = props;
 
@@ -55,46 +51,18 @@ export function WorkCard(props: WorkCardProps) {
         {isNonEmptyArray(categoryTagLinks) && (
           <TagContainer>
             {categoryTagLinks.map(({ href, label }, index) => (
-              <TagButton key={index} as={Link} href={href} variant="category">
+              <TagLink key={index} href={href} variant="category">
                 {label}
-              </TagButton>
-            ))}
-          </TagContainer>
-        )}
-        {isNonEmptyArray(categoryTagButtons) && (
-          <TagContainer>
-            {categoryTagButtons.map(({ onClick, label }, index) => (
-              <TagButton
-                key={index}
-                type="button"
-                onClick={onClick}
-                variant="category"
-              >
-                {label}
-              </TagButton>
+              </TagLink>
             ))}
           </TagContainer>
         )}
         {isNonEmptyArray(keywordTagLinks) && (
           <TagContainer>
             {keywordTagLinks.map(({ href, label }, index) => (
-              <TagButton key={index} as={Link} href={href} variant="keyword">
+              <TagLink key={index} href={href} variant="keyword">
                 {label}
-              </TagButton>
-            ))}
-          </TagContainer>
-        )}
-        {isNonEmptyArray(keywordTagButtons) && (
-          <TagContainer>
-            {keywordTagButtons.map(({ onClick, label }, index) => (
-              <TagButton
-                key={index}
-                type="button"
-                variant="keyword"
-                onClick={onClick}
-              >
-                {label}
-              </TagButton>
+              </TagLink>
             ))}
           </TagContainer>
         )}

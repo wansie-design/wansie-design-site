@@ -35,7 +35,7 @@ export default async function Home() {
     <>
       <div
         className={join(
-          "relative flex h-[calc(100dvh_-_var(--height-header))] items-center sm:h-[560px]",
+          "relative flex h-[calc(100svh_-_var(--height-header))] items-center sm:h-[560px]",
           "bg-cover bg-center bg-no-repeat",
           "bg-[url(/images/main-visual-sp@2x.png)] sm:bg-[url(/images/main-visual@2x.png)]",
         )}

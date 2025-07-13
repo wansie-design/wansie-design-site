@@ -1,9 +1,7 @@
-"use client";
-
 import { type ReactNode, useId } from "react";
 
+import { HideScrollbarOnTouchable } from "@/shared/design-system/hide-scrollbar-on-touchable";
 import { cn } from "@/shared/design-system/lib/cn";
-import { useNotTouchable } from "@/shared/utility/touchable";
 
 export interface TagToggleGroupProps {
   label: string;
@@ -19,7 +17,6 @@ export function TagToggleGroup({
   toggleContainerClassName,
 }: TagToggleGroupProps) {
   const id = useId();
-  const notTouchable = useNotTouchable();
 
   return (
     <div
@@ -34,16 +31,15 @@ export function TagToggleGroup({
       >
         {label}
       </label>
-      <div
+      <HideScrollbarOnTouchable
         className={cn(
           "space-x-1.5 overflow-x-auto whitespace-nowrap lg:space-x-2.5",
           "sm:flex sm:flex-wrap sm:gap-y-1.5 sm:overflow-x-visible sm:whitespace-normal",
-          !notTouchable && "scroll-hidden",
           toggleContainerClassName,
         )}
       >
         {children}
-      </div>
+      </HideScrollbarOnTouchable>
     </div>
   );
 }

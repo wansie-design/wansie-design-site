@@ -52,6 +52,49 @@
   --text-8xl--line-height: var(--line-height);
   --text-9xl: 8rem;
   --text-9xl--line-height: var(--line-height);
+
+  --z-header: 10;
+  --z-mobile-drawer: 50;
+
+  --animate-slide-in-from-right: slide-in-from-right 280ms ease-out forwards;
+  @keyframes slide-in-from-right {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  --animate-slide-out-from-left: slide-out-from-left 280ms ease-out forwards;
+  @keyframes slide-out-from-left {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  --animate-fade-in: fade-in 150ms ease-in-out forwards;
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  --animate-fade-out: fade-out 150ms ease-in-out forwards;
+  @keyframes fade-out {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
 }
 
 /* レスポンシブでCSS変数を定義するとき、@theme構文では認識されないので */

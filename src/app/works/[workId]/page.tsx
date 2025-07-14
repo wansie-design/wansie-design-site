@@ -10,7 +10,7 @@ import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
 
 import { Placeholder } from "./_ui/placeholder";
-import { TagLinkGrid } from "./_ui/tag-button-grid";
+import { TagLinkGrid } from "./_ui/tag-link-grid";
 
 interface Props {
   params: Promise<{ workId: string }>;

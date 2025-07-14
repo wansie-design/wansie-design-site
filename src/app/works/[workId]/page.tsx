@@ -9,8 +9,8 @@ import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
-import { Placeholder } from "@/shared/design-system/placeholder";
 
+import { Placeholder } from "./_ui/placeholder";
 import { TagLinkGrid } from "./_ui/tag-button-grid";
 
 interface Props {

@@ -7,7 +7,6 @@ import { TagLink } from "@/features/works/tag-link";
 import { WorkCard } from "@/features/works/work-card";
 import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
-import { join } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
 
 import { Placeholder } from "./_ui/placeholder";
@@ -68,10 +67,7 @@ export default async function Page({ params }: Props) {
         <div className="mt-10 space-y-4 sm:mt-10 sm:space-y-2.5">
           <TagLinkGrid
             label="CATEGORY"
-            toggleContainerClassName={join(
-              "-mx-5 *:first:ml-5 *:last:mr-5",
-              "sm:-mx-0 sm:*:first:ml-0 sm:*:last:mr-0",
-            )}
+            toggleContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
           >
             {work.categories.map((category) => (
               <TagLink
@@ -85,10 +81,7 @@ export default async function Page({ params }: Props) {
           </TagLinkGrid>
           <TagLinkGrid
             label="KEYWORD"
-            toggleContainerClassName={join(
-              "-mx-5 *:first:ml-5 *:last:mr-5",
-              "sm:-mx-0 sm:*:first:ml-0 sm:*:last:mr-0",
-            )}
+            toggleContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
           >
             {work.keywords.map((keyword) => (
               <TagLink

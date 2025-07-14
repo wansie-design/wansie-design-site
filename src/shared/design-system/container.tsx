@@ -5,5 +5,10 @@ import { cn } from "@/shared/design-system/lib/cn";
 export function Container(props: ComponentPropsWithRef<"div">) {
   const { className, ...rest } = props;
 
-  return <div className={cn("container mx-auto px-5", className)} {...rest} />;
+  return (
+    <div
+      className={cn("container mx-auto px-(--side-space)", className)}
+      {...rest}
+    />
+  );
 }

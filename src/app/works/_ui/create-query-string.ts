@@ -5,7 +5,7 @@ export function createQueryString(
   const params = new URLSearchParams(init);
 
   for (const queryKey in queries) {
-    if (Object.prototype.hasOwnProperty.call(queries, queryKey)) {
+    if (Object.hasOwn(queries, queryKey)) {
       const queryValue = queries[queryKey];
       if (queryValue != null) {
         params.set(queryKey, `${queryValue}`);

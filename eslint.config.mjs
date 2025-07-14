@@ -29,6 +29,8 @@ const baseConfig = {
   rules: {
     // https://eslint.org/docs/latest/rules/dot-notation
     "dot-notation": "error",
+    // https://eslint.org/docs/latest/rules/prefer-object-has-own
+    "prefer-object-has-own": "error",
     // https://eslint.org/docs/latest/rules/no-useless-rename
     "no-useless-rename": "error",
     // https://github.com/lydell/eslint-plugin-simple-import-sort/?tab=readme-ov-file#usage

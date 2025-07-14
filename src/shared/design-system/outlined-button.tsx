@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { type ElementType, type FC } from "react";
 
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 
 import { type ComponentPropsWithAs } from "./lib/as-prop";
 
@@ -16,8 +16,11 @@ const icons = {
   "arrow-down": ArrowDown,
 } as const satisfies Record<OutlinedButtonProps["rightIcon"], FC>;
 
-const baseClassName =
-  "relative h-8 cursor-pointer text-xs font-semibold tracking-[0.1em] text-foreground transition-colors before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-foreground hover:before:h-[2px]";
+const baseClassName = join(
+  "relative h-8 cursor-pointer text-xs font-medium tracking-[0.1em] text-foreground transition-colors active:text-foreground/70",
+  // before要素は、transition-colorsを指定しただけでは何故かdurationが効かない
+  "before:absolute before:bottom-0 before:h-[1px] before:w-full before:bg-foreground before:transition-colors before:duration-150 hover:before:h-[2px] active:before:bg-foreground/70",
+);
 
 export function OutlinedButton<T extends ElementType>(
   props: OutlinedButtonProps<T>,

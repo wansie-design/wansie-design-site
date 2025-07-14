@@ -3,19 +3,19 @@ import { type ReactNode } from "react";
 import { HideScrollbarOnTouchable } from "@/shared/design-system/hide-scrollbar-on-touchable";
 import { cn } from "@/shared/design-system/lib/cn";
 
-export interface TagButtonGridProps {
+export interface TagLinkGridProps {
   label: string;
   children: ReactNode;
   className?: string;
   toggleContainerClassName?: string;
 }
 
-export function TagButtonGrid({
+export function TagLinkGrid({
   label,
   children,
   className,
   toggleContainerClassName,
-}: TagButtonGridProps) {
+}: TagLinkGridProps) {
   return (
     <div
       className={cn("flex flex-col gap-y-1 md:flex-row md:gap-y-0", className)}

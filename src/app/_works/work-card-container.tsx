@@ -10,7 +10,6 @@ const endMarginClassName =
 
 export function WorkCardContainer({
   className,
-  children,
   ...rest
 }: ComponentPropsWithRef<"div">) {
   return (
@@ -19,12 +18,10 @@ export function WorkCardContainer({
         "flex space-x-3 overflow-x-auto pb-3 *:w-[75%] *:shrink-0 md:*:w-[60%]",
         `-mx-5 ${startMarginClassName} ${endMarginClassName}`,
         "md:mx-0 *:md:first:ml-0 md:*:last:after:hidden",
-        "lg:grid lg:w-auto lg:grid-cols-3 lg:gap-x-4 lg:space-x-0 lg:gap-y-12 lg:*:w-auto",
+        "lg:grid lg:w-auto lg:grid-cols-3 lg:gap-x-4 lg:space-x-0 lg:gap-y-12 lg:overflow-x-visible lg:*:w-auto",
         className,
       )}
       {...rest}
-    >
-      {children}
-    </HideScrollbarOnTouchable>
+    />
   );
 }

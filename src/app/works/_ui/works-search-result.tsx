@@ -32,7 +32,7 @@ export function WorksSearchResult({
     <>
       <Container>
         <div className="space-y-12 pt-6 sm:pt-12" id={IDS.worksGrid}>
-          <WorkCardGrid column="md:2 lg:3">
+          <WorkCardGrid>
             {worksResponse.contents.map((work) => (
               <WorkCard
                 key={work.id}

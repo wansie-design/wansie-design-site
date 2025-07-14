@@ -132,7 +132,7 @@ export default async function Page({ params }: Props) {
       <div className="border-t-foreground border-b-foreground mt-20 border-t border-b pt-12 pb-14 md:mt-36">
         <Container>
           <h2 className="typography-headline-2 text-center">RELATED WORKS</h2>
-          <WorkCardGrid column="md:2 lg:3" className="mt-8">
+          <WorkCardGrid className="mt-8">
             {work.relatedWorks.map((work) => (
               <WorkCard
                 key={work.id}

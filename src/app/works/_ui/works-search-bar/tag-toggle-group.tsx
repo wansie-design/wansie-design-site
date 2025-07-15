@@ -1,4 +1,4 @@
-import { type ReactNode, useId } from "react";
+import { type ReactNode, type RefObject, useId } from "react";
 
 import { HideScrollbarOnTouchable } from "@/shared/design-system/hide-scrollbar-on-touchable";
 import { cn } from "@/shared/design-system/lib/cn";
@@ -7,14 +7,16 @@ export interface TagToggleGroupProps {
   label: string;
   children: ReactNode;
   className?: string;
-  toggleContainerClassName?: string;
+  scrollContainerClassName?: string;
+  scrollContainerRef?: RefObject<HTMLDivElement | null>;
 }
 
 export function TagToggleGroup({
   label,
   children,
   className,
-  toggleContainerClassName,
+  scrollContainerClassName,
+  scrollContainerRef,
 }: TagToggleGroupProps) {
   const id = useId();
 
@@ -35,8 +37,9 @@ export function TagToggleGroup({
         className={cn(
           "space-x-1.5 overflow-x-auto whitespace-nowrap lg:space-x-2.5",
           "sm:flex sm:flex-wrap sm:gap-y-1.5 sm:overflow-x-visible sm:whitespace-normal",
-          toggleContainerClassName,
+          scrollContainerClassName,
         )}
+        ref={scrollContainerRef}
       >
         {children}
       </HideScrollbarOnTouchable>

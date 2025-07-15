@@ -1,10 +1,10 @@
-import { type ComponentPropsWithoutRef } from "react";
+import { type ComponentPropsWithRef } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
 
 export interface TagToggleProps
   extends Omit<
-    ComponentPropsWithoutRef<"button">,
+    ComponentPropsWithRef<"button">,
     "type" | "value" | "role" | "aria-checked"
   > {
   checked: boolean;

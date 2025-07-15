@@ -56,6 +56,8 @@
   --z-header: 10;
   --z-mobile-drawer: 50;
 
+  --side-space: calc(var(--spacing) * 5);
+
   --animate-slide-in-from-right: slide-in-from-right 280ms ease-out forwards;
   @keyframes slide-in-from-right {
     0% {

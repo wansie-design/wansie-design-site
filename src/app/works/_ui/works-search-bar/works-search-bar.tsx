@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { Container } from "@/shared/design-system/container";
-import { cn, join } from "@/shared/design-system/lib/cn";
+import { cn } from "@/shared/design-system/lib/cn";
 import { IDS } from "@/shared/id";
 
 import { useReplaceWithQuery } from "../use-replace-with-query";
@@ -62,10 +62,7 @@ export function WorksSearchBar({
         >
           <TagToggleGroup
             label="CATEGORY"
-            toggleContainerClassName={join(
-              "-mx-5 *:first:ml-5 *:last:mr-5",
-              "sm:-mx-0 sm:*:first:ml-0 sm:*:last:mr-0",
-            )}
+            toggleContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
           >
             {categoryOptions.map((option) => (
               <TagToggle
@@ -79,10 +76,7 @@ export function WorksSearchBar({
           </TagToggleGroup>
           <TagToggleGroup
             label="KEYWORD"
-            toggleContainerClassName={join(
-              "-mx-5 *:first:ml-5 *:last:mr-5",
-              "sm:-mx-0 sm:*:first:ml-0 sm:*:last:mr-0",
-            )}
+            toggleContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
           >
             {keywordOptions.map((option) => (
               <TagToggle

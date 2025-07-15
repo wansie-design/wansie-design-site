@@ -80,7 +80,7 @@ export function OurOtherService() {
             LogoComponent={WansieTextLogo}
             imgSrc="/images/wansie-link-thumbnail@2x.png"
           >
-            サービスビジョンやサービスの強み説明などが入ります。サービスビジョンやサービスの強み説明などが入ります。
+            ワークウェアやユニフォームの機能性・耐久性・仕立ての技術をベースに、日本ならではの丁寧なものづくり（クラフトマンシップ）を掛け合わせたアパレルブランドです。
           </ImageLinkCard>
           <ImageLinkCard
             href="https://store.wansie.tokyo/"
@@ -89,7 +89,7 @@ export function OurOtherService() {
             LogoComponent={WansieUniformTextLogo}
             imgSrc="/images/wansie-uniform-link-thumbnail@2x.png"
           >
-            サービスビジョンやサービスの強み説明などが入ります。サービスビジョンやサービスの強み説明などが入ります。
+            チームのアイデンティティを可視化する、オリジナルユニフォーム制作サービス。ファッション性と機能性を両立し、現場の士気を高める「着るブランディング」を実現します。
           </ImageLinkCard>
         </div>
       </Container>

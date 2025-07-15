@@ -1,8 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { scrollIntoViewIfInvisible } from "@/app/works/_ui/works-search-bar/scroll-into-view-if-invisible";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 import { IDS } from "@/shared/id";
@@ -48,6 +49,36 @@ export function WorksSearchBar({
     });
   };
 
+  // クエリで選択されたカテゴリタグが見えていなければ、
+  // それが見える位置までスクロールする
+  const categoryScrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const categoryTagRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  useEffect(() => {
+    const selectedCategoryTagEl = categoryTagRefs.current.find(
+      (el) => el?.dataset.value === searchParams.get("category"),
+    );
+
+    scrollIntoViewIfInvisible(
+      categoryScrollContainerRef.current,
+      selectedCategoryTagEl,
+    );
+  }, [searchParams]);
+
+  // クエリで選択されたキーワードタグが見えていなければ、
+  // それが見える位置までスクロールする
+  const keywordScrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const keywordTagRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  useEffect(() => {
+    const selectedKeywordTagEl = keywordTagRefs.current.find(
+      (el) => el?.dataset.value === searchParams.get("keyword"),
+    );
+
+    scrollIntoViewIfInvisible(
+      keywordScrollContainerRef.current,
+      selectedKeywordTagEl,
+    );
+  }, [searchParams]);
+
   return (
     <div
       className={cn("bg-white pt-3 sm:pt-6", className)}
@@ -62,13 +93,18 @@ export function WorksSearchBar({
         >
           <TagToggleGroup
             label="CATEGORY"
-            toggleContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
+            scrollContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
+            scrollContainerRef={categoryScrollContainerRef}
           >
-            {categoryOptions.map((option) => (
+            {categoryOptions.map((option, index) => (
               <TagToggle
                 key={option.value}
                 onClick={() => handleCategoryTagClick(option.value)}
                 checked={option.value === values.category}
+                data-value={option.value}
+                ref={(node) => {
+                  categoryTagRefs.current[index] = node;
+                }}
               >
                 {option.label}
               </TagToggle>
@@ -76,13 +112,18 @@ export function WorksSearchBar({
           </TagToggleGroup>
           <TagToggleGroup
             label="KEYWORD"
-            toggleContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
+            scrollContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
+            scrollContainerRef={keywordScrollContainerRef}
           >
-            {keywordOptions.map((option) => (
+            {keywordOptions.map((option, index) => (
               <TagToggle
                 key={option.value}
                 onClick={() => handleKeywordTagClick(option.value)}
                 checked={option.value === values.keyword}
+                data-value={option.value}
+                ref={(node) => {
+                  keywordTagRefs.current[index] = node;
+                }}
               >
                 {option.label}
               </TagToggle>

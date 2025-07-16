@@ -1,11 +1,12 @@
 import Link from "next/link";
 
 import { Container } from "@/shared/design-system/container";
+import { IDS } from "@/shared/id";
 
 const primaryNavItems = [
   { href: "/works", label: "WORKS" },
-  { href: "/#service-menu", label: "SERVICE MENU" },
-  { href: "/#news", label: "NEWS" },
+  { href: `/#${IDS.serviceMenu}`, label: "SERVICE MENU" },
+  { href: `/#${IDS.news}`, label: "NEWS" },
   { href: "/contact", label: "CONTACT" },
 ] as const;
 

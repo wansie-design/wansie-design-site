@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Container className="pt-12 pb-24 md:pt-24 md:pb-48">
+    <Container className="h-[calc(100svh_-_var(--height-header))] pt-12 pb-24 md:pt-24 md:pb-48">
       <div className="flex flex-col items-center justify-center">
         <CircleAlert
           aria-hidden="true"

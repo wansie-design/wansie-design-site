@@ -1,12 +1,11 @@
-import { cn } from "@/shared/design-system/lib/cn";
 import { IDS } from "@/shared/id";
 
 import { HeadingLv1 } from "../_ui/heading";
 import { TopNewsList } from "./top-news-list";
 
-export function NewsSection({ className }: { className?: string }) {
+export function NewsSection() {
   return (
-    <section className={cn("lg:flex lg:justify-between", className)}>
+    <section className="lg:flex lg:justify-between">
       <HeadingLv1
         id={IDS.news}
         variant="normal"

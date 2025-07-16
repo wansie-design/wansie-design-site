@@ -4,9 +4,9 @@ import { HeadingLv1 } from "../_ui/heading";
 import { serviceItems } from "./data";
 import { ServiceCardGrid } from "./service-card";
 
-export function ServiceMenuSection({ className }: { className?: string }) {
+export function ServiceMenuSection() {
   return (
-    <section className={className}>
+    <section>
       <HeadingLv1 id={IDS.serviceMenu} variant="bordered">
         SERVICE MENU
       </HeadingLv1>

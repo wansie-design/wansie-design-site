@@ -110,10 +110,6 @@
   }
 }
 
-html {
-  scroll-padding-top: calc(var(--height-header) + var(--spacing) * 5);
-}
-
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);

@@ -1,5 +1,6 @@
 import { IDS } from "@/shared/id";
 
+import { AnchorLinkOffsetWrap } from "../_ui/anchor-link-offset-wrap";
 import { HeadingLv1 } from "../_ui/heading";
 import { serviceItems } from "./data";
 import { ServiceCardGrid } from "./service-card";
@@ -7,9 +8,10 @@ import { ServiceCardGrid } from "./service-card";
 export function ServiceMenuSection() {
   return (
     <section>
-      <HeadingLv1 id={IDS.serviceMenu} variant="bordered">
-        SERVICE MENU
-      </HeadingLv1>
+      <AnchorLinkOffsetWrap id={IDS.serviceMenu}>
+        <HeadingLv1 variant="bordered">SERVICE MENU</HeadingLv1>
+      </AnchorLinkOffsetWrap>
+
       <p className="typography-body-md mt-5">
         ブランドやプロダクトの立ち上げ・発信に必要なクリエイティブとシステム開発をワンストップで対応しています。
         <br />

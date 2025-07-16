@@ -1,22 +1,22 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-import { createQueryString } from "./create-query-string";
+import {
+  createQueryString,
+  type QueriesInput,
+} from "@/shared/create-query-string";
 
 export function useReplaceWithQuery() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const replaceWithQuery = (
-    queries: Parameters<typeof createQueryString>[0],
-    merge?: boolean,
-  ) => {
+  const replaceWithQuery = (queries: QueriesInput, merge?: boolean) => {
     const queryString = createQueryString(
       queries,
       merge ? searchParams : undefined,
     );
 
-    const nextHref = `${pathname}?${queryString}`;
+    const nextHref = queryString ? `${pathname}?${queryString}` : pathname;
 
     router.replace(nextHref, { scroll: false });
   };

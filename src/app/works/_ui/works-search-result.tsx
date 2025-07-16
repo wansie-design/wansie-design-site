@@ -6,9 +6,9 @@ import { type MockGetWorksResponse } from "@/api-client/_mock";
 import { ViewMoreButton } from "@/features/works/view-more-button";
 import { WorkCard } from "@/features/works/work-card";
 import { WorkCardGrid } from "@/features/works/work-card-grid";
+import { createQueryString } from "@/shared/create-query-string";
 import { Container } from "@/shared/design-system/container";
 
-import { createQueryString } from "./create-query-string";
 import { useReplaceWithQuery } from "./use-replace-with-query";
 
 export function WorksSearchResult({

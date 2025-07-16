@@ -11,9 +11,9 @@ const clients = [
   { src: "/images/company-gifs/unic.gif", alt: "UNIC" },
 ] as const;
 
-export function ClientSection({ className }: { className?: string }) {
+export function ClientSection() {
   return (
-    <section className={className}>
+    <section>
       <HeadingLv1 variant="normal" className="text-center indent-[0.04em]">
         CLIENT
       </HeadingLv1>

@@ -1,5 +1,7 @@
+export type QueriesInput = Record<string, string | number | null>;
+
 export function createQueryString(
-  queries: Record<string, string | number | null>,
+  queries: QueriesInput,
   init?: ConstructorParameters<typeof URLSearchParams>[0],
 ) {
   const params = new URLSearchParams(init);

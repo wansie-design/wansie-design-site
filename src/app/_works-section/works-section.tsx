@@ -1,11 +1,12 @@
 import { mockGetWorks } from "@/api-client/_mock";
 import { WorkCard } from "@/features/works/work-card";
+import { createQueryString } from "@/shared/create-query-string";
 
 import { HeadingLv1 } from "../_ui/heading";
 import { CategoryHeading } from "./category-heading";
 import { WorkCardContainer } from "./work-card-container";
 
-export async function WorksSection({ className }: { className?: string }) {
+export async function WorksSection() {
   const mockBrandingDesignWorksResult = await mockGetWorks({
     limit: 3,
     category: "...",
@@ -22,10 +23,10 @@ export async function WorksSection({ className }: { className?: string }) {
   });
 
   return (
-    <section className={className}>
+    <section>
       <HeadingLv1 variant="bordered">WORKS</HeadingLv1>
 
-      <section className="mt-4 sm:mt-6">
+      <section className="mt-6 md:mt-12">
         <CategoryHeading
           no={1}
           description={
@@ -40,7 +41,7 @@ export async function WorksSection({ className }: { className?: string }) {
         >
           Branding Design
         </CategoryHeading>
-        <WorkCardContainer className="mt-9">
+        <WorkCardContainer className="mt-4 md:mt-9">
           {mockBrandingDesignWorksResult.contents.map((work) => (
             <WorkCard
               key={work.id}
@@ -48,16 +49,23 @@ export async function WorksSection({ className }: { className?: string }) {
               thumbnailSrc={work.thumbnailSrc}
               title={work.title}
               companyName={work.companyName}
-              keywordTagLinks={work.keywords.map((keyword) => ({
-                href: `/works?category=branding&keyword=${keyword.value}`,
-                label: keyword.label,
-              }))}
+              keywordTagLinks={work.keywords.map((keyword) => {
+                const queryString = createQueryString({
+                  category: "branding",
+                  keyword: keyword.value,
+                });
+
+                return {
+                  href: `/works?${queryString}`,
+                  label: keyword.label,
+                };
+              })}
             />
           ))}
         </WorkCardContainer>
       </section>
 
-      <section className="mt-4 sm:mt-6">
+      <section className="mt-6 md:mt-16">
         <CategoryHeading
           no={2}
           description={
@@ -72,7 +80,7 @@ export async function WorksSection({ className }: { className?: string }) {
         >
           Online Commerce
         </CategoryHeading>
-        <WorkCardContainer className="mt-9">
+        <WorkCardContainer className="mt-4 md:mt-9">
           {mockWebCommunicationWorksResult.contents.map((work) => (
             <WorkCard
               key={work.id}
@@ -80,16 +88,23 @@ export async function WorksSection({ className }: { className?: string }) {
               thumbnailSrc={work.thumbnailSrc}
               title={work.title}
               companyName={work.companyName}
-              keywordTagLinks={work.keywords.map((keyword) => ({
-                href: `/works?category=online-commerce&keyword=${keyword.value}`,
-                label: keyword.label,
-              }))}
+              keywordTagLinks={work.keywords.map((keyword) => {
+                const queryString = createQueryString({
+                  category: "online-commerce",
+                  keyword: keyword.value,
+                });
+
+                return {
+                  href: `/works?${queryString}`,
+                  label: keyword.label,
+                };
+              })}
             />
           ))}
         </WorkCardContainer>
       </section>
 
-      <section className="mt-4 sm:mt-6">
+      <section className="mt-6 md:mt-16">
         <CategoryHeading
           no={3}
           description={
@@ -104,7 +119,7 @@ export async function WorksSection({ className }: { className?: string }) {
         >
           Web Communication
         </CategoryHeading>
-        <WorkCardContainer className="mt-9">
+        <WorkCardContainer className="mt-4 md:mt-9">
           {mockOnlineCommerceWorksResult.contents.map((work) => (
             <WorkCard
               key={work.id}
@@ -112,10 +127,17 @@ export async function WorksSection({ className }: { className?: string }) {
               thumbnailSrc={work.thumbnailSrc}
               title={work.title}
               companyName={work.companyName}
-              keywordTagLinks={work.keywords.map((keyword) => ({
-                href: `/works?category=web-communication&keyword=${keyword.value}`,
-                label: keyword.label,
-              }))}
+              keywordTagLinks={work.keywords.map((keyword) => {
+                const queryString = createQueryString({
+                  category: "web-communication",
+                  keyword: keyword.value,
+                });
+
+                return {
+                  href: `/works?${queryString}`,
+                  label: keyword.label,
+                };
+              })}
             />
           ))}
         </WorkCardContainer>

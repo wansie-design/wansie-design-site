@@ -4,13 +4,15 @@ import { type SearchParamsProp } from "@/lib/next-js";
 
 import { worksSearchBarSchema } from "../_ui/works-search-bar/schema";
 
+function isPositiveIntString(value: unknown): value is `${number}` {
+  return typeof value === "string" && /^[1-9]\d*$/.test(value);
+}
+
 const querySchema = z.object({
   ...worksSearchBarSchema.shape,
   page: z.refine((value) => {
     if (typeof value === "undefined") return true;
-    return (
-      typeof value === "string" && !Number.isNaN(value) && Number(value) > 0
-    );
+    return isPositiveIntString(value);
   }),
 });
 

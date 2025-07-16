@@ -1,5 +1,6 @@
 import { ContactBanner } from "@/features/contact-banner";
 import { Container } from "@/shared/design-system/container";
+import { join } from "@/shared/design-system/lib/cn";
 
 import { AboutUsSection } from "./_about-us-section/about-us-section";
 import { ClientSection } from "./_client-section/client-section";
@@ -12,13 +13,18 @@ export default async function Home() {
   return (
     <>
       <HeroSection />
-      <Container className="pt-10 pb-24 md:pt-20 md:pb-48">
+      <Container
+        className={join(
+          "pt-10 pb-24 md:pt-20 md:pb-48",
+          "space-y-12 md:space-y-28",
+        )}
+      >
         <AboutUsSection />
-        <WorksSection className="mt-16 sm:mt-20" />
-        <ServiceMenuSection className="mt-10 md:mt-20" />
-        <ClientSection className="mt-14 md:mt-28" />
-        <NewsSection className="mt-12 md:mt-36" />
-        <ContactBanner className="mx-auto mt-10 md:mt-20" />
+        <WorksSection />
+        <ServiceMenuSection />
+        <ClientSection />
+        <NewsSection />
+        <ContactBanner className="mx-auto" />
       </Container>
     </>
   );

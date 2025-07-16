@@ -83,7 +83,7 @@ export function OurOtherService() {
             ワークウェアやユニフォームの機能性・耐久性・仕立ての技術をベースに、日本ならではの丁寧なものづくり（クラフトマンシップ）を掛け合わせたアパレルブランドです。
           </ImageLinkCard>
           <ImageLinkCard
-            href="https://store.wansie.tokyo/"
+            href="https://wansie.tokyo/uniform/"
             labelClassName="bg-[#111]"
             srOnlyLabel="Wansie Uniform"
             LogoComponent={WansieUniformTextLogo}

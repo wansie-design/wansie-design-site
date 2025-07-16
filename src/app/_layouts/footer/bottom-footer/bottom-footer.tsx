@@ -44,7 +44,7 @@ export function BottomFooter() {
         <div className="sm:flex sm:justify-between lg:items-center">
           <div className="text-white">
             <p className="text-2xl font-bold md:text-3xl">WANSIE DESIGN</p>
-            <p className="mt-1 text-sm">online for all brands.</p>
+            <p className="mt-1 text-sm">bring power to your brands.</p>
           </div>
           <div className="mt-8 flex gap-x-10 sm:mt-0 lg:hidden">
             <ul className="flex flex-col gap-y-1.5">

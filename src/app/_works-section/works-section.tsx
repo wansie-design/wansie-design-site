@@ -1,5 +1,6 @@
 import { mockGetWorks } from "@/api-client/_mock";
 import { WorkCard } from "@/features/works/work-card";
+import { createQueryString } from "@/shared/create-query-string";
 
 import { HeadingLv1 } from "../_ui/heading";
 import { CategoryHeading } from "./category-heading";
@@ -48,10 +49,17 @@ export async function WorksSection() {
               thumbnailSrc={work.thumbnailSrc}
               title={work.title}
               companyName={work.companyName}
-              keywordTagLinks={work.keywords.map((keyword) => ({
-                href: `/works?category=branding&keyword=${keyword.value}`,
-                label: keyword.label,
-              }))}
+              keywordTagLinks={work.keywords.map((keyword) => {
+                const queryString = createQueryString({
+                  category: "branding",
+                  keyword: keyword.value,
+                });
+
+                return {
+                  href: `/works?${queryString}`,
+                  label: keyword.label,
+                };
+              })}
             />
           ))}
         </WorkCardContainer>
@@ -80,10 +88,17 @@ export async function WorksSection() {
               thumbnailSrc={work.thumbnailSrc}
               title={work.title}
               companyName={work.companyName}
-              keywordTagLinks={work.keywords.map((keyword) => ({
-                href: `/works?category=online-commerce&keyword=${keyword.value}`,
-                label: keyword.label,
-              }))}
+              keywordTagLinks={work.keywords.map((keyword) => {
+                const queryString = createQueryString({
+                  category: "online-commerce",
+                  keyword: keyword.value,
+                });
+
+                return {
+                  href: `/works?${queryString}`,
+                  label: keyword.label,
+                };
+              })}
             />
           ))}
         </WorkCardContainer>
@@ -112,10 +127,17 @@ export async function WorksSection() {
               thumbnailSrc={work.thumbnailSrc}
               title={work.title}
               companyName={work.companyName}
-              keywordTagLinks={work.keywords.map((keyword) => ({
-                href: `/works?category=web-communication&keyword=${keyword.value}`,
-                label: keyword.label,
-              }))}
+              keywordTagLinks={work.keywords.map((keyword) => {
+                const queryString = createQueryString({
+                  category: "web-communication",
+                  keyword: keyword.value,
+                });
+
+                return {
+                  href: `/works?${queryString}`,
+                  label: keyword.label,
+                };
+              })}
             />
           ))}
         </WorkCardContainer>

@@ -7,7 +7,6 @@ import { ViewMoreButton } from "@/features/works/view-more-button";
 import { WorkCard } from "@/features/works/work-card";
 import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { Container } from "@/shared/design-system/container";
-import { IDS } from "@/shared/id";
 
 import { createQueryString } from "./create-query-string";
 import { useReplaceWithQuery } from "./use-replace-with-query";
@@ -31,7 +30,7 @@ export function WorksSearchResult({
   return (
     <>
       <Container>
-        <div className="space-y-12 pt-6 sm:pt-12" id={IDS.worksGrid}>
+        <div className="space-y-12 pt-6 sm:pt-12">
           <WorkCardGrid>
             {worksResponse.contents.map((work) => (
               <WorkCard

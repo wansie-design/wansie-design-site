@@ -1,11 +1,12 @@
 import Link from "next/link";
 
 import { Container } from "@/shared/design-system/container";
+import { IDS } from "@/shared/id";
 
 const primaryNavItems = [
   { href: "/works", label: "WORKS" },
-  { href: "/#service-menu", label: "SERVICE MENU" },
-  { href: "/#news", label: "NEWS" },
+  { href: `/#${IDS.serviceMenu}`, label: "SERVICE MENU" },
+  { href: `/#${IDS.news}`, label: "NEWS" },
   { href: "/contact", label: "CONTACT" },
 ] as const;
 
@@ -43,7 +44,7 @@ export function BottomFooter() {
         <div className="sm:flex sm:justify-between lg:items-center">
           <div className="text-white">
             <p className="text-2xl font-bold md:text-3xl">WANSIE DESIGN</p>
-            <p className="mt-1 text-sm">online for all brands.</p>
+            <p className="mt-1 text-sm">bring power to your brands.</p>
           </div>
           <div className="mt-8 flex gap-x-10 sm:mt-0 lg:hidden">
             <ul className="flex flex-col gap-y-1.5">

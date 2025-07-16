@@ -1,7 +1,9 @@
+import { IDS } from "@/shared/id";
+
 export const NAV_ITEMS = [
   { href: "/", label: "TOP" },
   { href: "/works", label: "WORKS" },
-  { href: "/#service-menu", label: "SERVICE MENU" },
-  { href: "/#news", label: "NEWS" },
+  { href: `/#${IDS.serviceMenu}`, label: "SERVICE MENU" },
+  { href: `/#${IDS.news}`, label: "NEWS" },
   { href: "/contact", label: "CONTACT" },
 ] as const;

@@ -7,15 +7,16 @@ export function HeroSection() {
   return (
     <div
       className={join(
-        "relative flex h-[calc(100svh_-_var(--height-header))] items-center sm:h-[560px]",
+        "relative flex items-center",
         "bg-cover bg-center bg-no-repeat",
-        "bg-[url(/images/main-visual-sp@2x.png)] sm:bg-[url(/images/main-visual@2x.png)]",
+        "h-[calc(100svh_-_var(--height-header))] bg-[url(/images/main-visual-sp@2x.png)]",
+        "sm:aspect-[2480/1120] sm:h-auto sm:w-full sm:bg-[url(/images/main-visual@2x.png)]",
       )}
     >
       <Container>
         <div className="mr-auto ml-auto space-y-4 sm:w-fit sm:space-y-6 lg:mr-0">
           <BringPowerToYourBrandsLogo />
-          <p className="text-center text-xl tracking-[0.1em] text-white sm:pl-14 sm:text-left">
+          <p className="text-center text-xl tracking-[0.1em] text-white sm:pl-14 sm:text-left sm:text-lg md:text-xl">
             ブランドの“らしさ”を届ける、
             <br className="sm:hidden" />
             ワンストップ支援。

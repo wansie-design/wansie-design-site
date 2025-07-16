@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { scrollIntoViewIfInvisible } from "@/app/works/_ui/works-search-bar/scroll-into-view-if-invisible";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
-import { IDS } from "@/shared/id";
 
 import { useReplaceWithQuery } from "../use-replace-with-query";
 import {
@@ -80,10 +79,7 @@ export function WorksSearchBar({
   }, [searchParams]);
 
   return (
-    <div
-      className={cn("bg-white pt-3 sm:pt-6", className)}
-      id={IDS.worksSearchBar}
-    >
+    <div className={cn("bg-white pt-3 sm:pt-6", className)}>
       <Container>
         <div
           className={cn(

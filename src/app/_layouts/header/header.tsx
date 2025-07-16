@@ -15,7 +15,7 @@ export function Header() {
         <div className="h-hea flex items-center gap-x-3">
           <HeaderHomeLink />
           <p className="hidden translate-y-1.5 pb-0.5 text-sm font-semibold lg:inline">
-            online for all brands.
+            bring power to your brands.
           </p>
         </div>
         <MobileDrawer triggerClassName="md:hidden" />

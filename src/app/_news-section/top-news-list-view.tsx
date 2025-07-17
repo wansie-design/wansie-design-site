@@ -33,8 +33,6 @@ export function TopNewsListView({
   limit,
   className,
 }: TopNewsListViewProps) {
-  const viewMoreButtonVisible = newsRSSItems.length > limit;
-
   const validNewsRSSItems = newsRSSItems.filter(
     (item) => !!item.guid && !!item.link && !!item.isoDate,
   ) as Array<SomeRequired<NewsRSSItem, "guid" | "link" | "isoDate">>;
@@ -66,17 +64,15 @@ export function TopNewsListView({
             </li>
           ))}
       </ul>
-      {viewMoreButtonVisible && (
-        <div className="mt-6 flex justify-end">
-          <ViewMoreButton
-            as="a"
-            href={viewMoreHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            rightIcon="arrow-right"
-          />
-        </div>
-      )}
+      <div className="mt-6 flex justify-end">
+        <ViewMoreButton
+          as="a"
+          href={viewMoreHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          rightIcon="arrow-right"
+        />
+      </div>
     </div>
   );
 }

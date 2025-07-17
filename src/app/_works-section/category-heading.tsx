@@ -10,13 +10,11 @@ function leftFillNum(num: number, targetLength: number) {
 export interface CategoryHeadingProps extends ComponentPropsWithRef<"h3"> {
   no: number;
   description: ReactNode;
-  viewMoreVisible: boolean;
   viewMoreHref: string;
 }
 
 export function CategoryHeading(props: CategoryHeadingProps) {
-  const { no, description, viewMoreVisible, viewMoreHref, children, ...rest } =
-    props;
+  const { no, description, viewMoreHref, children, ...rest } = props;
 
   return (
     <>
@@ -31,28 +29,24 @@ export function CategoryHeading(props: CategoryHeadingProps) {
           <div className="text-xl font-bold sm:text-[1.875rem] md:text-[2.5rem]">
             {children}
           </div>
-          {viewMoreVisible && (
-            <ViewMoreButton
-              rightIcon="arrow-right"
-              as={Link}
-              href={viewMoreHref}
-              className="sm:hidden"
-            />
-          )}
+          <ViewMoreButton
+            rightIcon="arrow-right"
+            as={Link}
+            href={viewMoreHref}
+            className="sm:hidden"
+          />
         </div>
       </h3>
       <div className="mt-5 flex items-center justify-between">
         <p className="typography-body-md sm:max-w-[70%] lg:max-w-full">
           {description}
         </p>
-        {viewMoreVisible && (
-          <ViewMoreButton
-            rightIcon="arrow-right"
-            as={Link}
-            href={viewMoreHref}
-            className="hidden sm:inline-flex"
-          />
-        )}
+        <ViewMoreButton
+          rightIcon="arrow-right"
+          as={Link}
+          href={viewMoreHref}
+          className="hidden sm:inline-flex"
+        />
       </div>
     </>
   );

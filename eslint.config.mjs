@@ -74,6 +74,15 @@ const typescriptConfig = {
   },
 };
 
+// https://github.com/import-js/eslint-plugin-import/tree/01c9eb04331d2efa8d63f2d7f4bfec3bc44c94f3?tab=readme-ov-file#config---flat-eslintconfigjs
+/** @type {import('eslint').Linter.Config} */
+const importPluginConfig = {
+  files: ["**/*.{ts,tsx}"],
+  rules: {
+    "import/no-cycle": "error",
+  },
+};
+
 /** @type {import('eslint').Linter.Config} */
 const reactConfig = {
   files: ["src/**/*.{ts,tsx}"],
@@ -109,6 +118,7 @@ export default tseslint.config(
   baseConfig,
   noBarrelConfig,
   typescriptConfig,
+  importPluginConfig,
   reactConfig,
   storybookConfig,
 );

@@ -36,7 +36,6 @@ export async function WorksSection() {
               ロゴやサイト、グラフィックなど、ブランドの核となる表現を丁寧に設計・制作します。
             </>
           }
-          viewMoreVisible={mockBrandingDesignWorksResult.totalCount > 3}
           viewMoreHref="/works?category=branding"
         >
           Branding Design
@@ -75,7 +74,6 @@ export async function WorksSection() {
               EC立ち上げからCMS開発、運用導線までを設計し、使いやすさと発信力を両立した販売環境を整えます。
             </>
           }
-          viewMoreVisible={mockWebCommunicationWorksResult.totalCount > 3}
           viewMoreHref="/works?category=online-commerce"
         >
           Online Commerce
@@ -114,7 +112,6 @@ export async function WorksSection() {
               “誰に、何を、どう届けるか”を整理し、継続的に伝わる仕組みを伴走型で支援しています。
             </>
           }
-          viewMoreVisible={mockOnlineCommerceWorksResult.totalCount >= 3}
           viewMoreHref="/works?category=web-communication"
         >
           Web Communication

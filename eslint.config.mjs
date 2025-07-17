@@ -1,5 +1,6 @@
 import { FlatCompat } from "@eslint/eslintrc";
 import prettierConfig from "eslint-config-prettier";
+import noBarrelFiles from "eslint-plugin-no-barrel-files";
 import reactPlugin from "eslint-plugin-react";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import storybook from "eslint-plugin-storybook";
@@ -37,6 +38,8 @@ const baseConfig = {
     "simple-import-sort/imports": "error",
   },
 };
+
+const noBarrelConfig = noBarrelFiles.flat;
 
 /** @type {import('eslint').Linter.Config} */
 const typescriptConfig = {
@@ -104,6 +107,7 @@ export default tseslint.config(
   ...nextConfigs,
   prettierConfig,
   baseConfig,
+  noBarrelConfig,
   typescriptConfig,
   reactConfig,
   storybookConfig,

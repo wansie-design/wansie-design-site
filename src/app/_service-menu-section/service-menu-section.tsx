@@ -17,7 +17,7 @@ export function ServiceMenuSection() {
         <br />
         ロゴやWEBサイトの制作、EC構築、CMS開発、SNS運用設計など、幅広い領域をカバー。
       </p>
-      <ServiceCardGrid className="mt-14" items={serviceItems} />
+      <ServiceCardGrid className="mt-7 md:mt-14" items={serviceItems} />
     </section>
   );
 }

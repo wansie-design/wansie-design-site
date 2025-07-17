@@ -16,7 +16,7 @@ export function HeroSection() {
       <Container>
         <div className="mr-auto ml-auto space-y-4 sm:w-fit sm:space-y-6 lg:mr-0">
           <BringPowerToYourBrandsLogo />
-          <p className="text-center text-xl tracking-[0.1em] text-white sm:pl-14 sm:text-left sm:text-lg md:text-xl">
+          <p className="text-center text-xl tracking-[0.1em] text-white sm:ml-14 sm:bg-[#111] sm:px-3 sm:py-1.5 sm:text-left sm:text-lg md:text-xl">
             ブランドの“らしさ”を届ける、
             <br className="sm:hidden" />
             ワンストップ支援。

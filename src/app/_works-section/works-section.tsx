@@ -26,7 +26,7 @@ export async function WorksSection() {
     <section>
       <HeadingLv1 variant="bordered">WORKS</HeadingLv1>
 
-      <section className="mt-6 md:mt-12">
+      <section className="mt-5 md:mt-6">
         <CategoryHeading
           description={
             <>
@@ -63,7 +63,7 @@ export async function WorksSection() {
         </WorkCardContainer>
       </section>
 
-      <section className="mt-6 md:mt-16">
+      <section className="mt-5 md:mt-10">
         <CategoryHeading
           description={
             <>
@@ -100,7 +100,7 @@ export async function WorksSection() {
         </WorkCardContainer>
       </section>
 
-      <section className="mt-6 md:mt-16">
+      <section className="mt-5 md:mt-10">
         <CategoryHeading
           description={
             <>

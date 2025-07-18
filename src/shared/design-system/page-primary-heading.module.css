@@ -1,0 +1,4 @@
+.bgImage {
+  background-image: var(--bg-url-1x);
+  background-image: image-set(var(--bg-url-1x) 1x, var(--bg-url-2x) 2x);
+}

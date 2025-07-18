@@ -55,7 +55,12 @@ function CompanyInfoList({ records, className }: CompanyInfoListProps) {
 export default function Page() {
   return (
     <>
-      <PagePrimaryHeading backgroundImgUrl="/images/heading-bg-foot.png">
+      <PagePrimaryHeading
+        backgroundImgUrls={{
+          "@1x": "/images/heading-bg-foot.png",
+          "@2x": "/images/heading-bg-foot@2x.png",
+        }}
+      >
         COMPANY
       </PagePrimaryHeading>
       <Container className="pt-14 pb-24 md:pt-28 md:pb-48">

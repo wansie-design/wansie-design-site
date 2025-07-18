@@ -2,6 +2,7 @@ import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
 
 import { BringPowerToYourBrandsLogo } from "./bring-power-to-your-brands-logo";
+import styles from "./hero-section.module.css";
 
 export function HeroSection() {
   return (
@@ -9,8 +10,9 @@ export function HeroSection() {
       className={join(
         "relative flex items-center",
         "bg-cover bg-center bg-no-repeat",
-        "h-[calc(100svh_-_var(--height-header))] bg-[url(/images/main-visual-sp@2x.png)]",
-        "sm:aspect-[2480/1120] sm:h-auto sm:w-full sm:bg-[url(/images/main-visual@2x.png)]",
+        "h-[calc(100svh_-_var(--height-header))]",
+        "sm:aspect-[2480/1120] sm:h-auto sm:w-full",
+        styles.bgImage,
       )}
     >
       <Container>

@@ -1,11 +1,6 @@
 import { cn, join } from "@/shared/design-system/lib/cn";
 
-function leftFillNum(num: number, targetLength: number) {
-  return num.toString().padStart(targetLength, "0");
-}
-
 export interface ServiceCardItem {
-  no: number;
   title: string;
   description: string;
   listItems: string[];
@@ -40,25 +35,11 @@ export function ServiceCardGrid({ className, items }: ServiceCardGridProps) {
       )}
     >
       {items.map(
-        ({
-          no,
-          title,
-          description,
-          listItems,
-          titleFontSize,
-          titleTracking,
-        }) => (
+        ({ title, description, listItems, titleFontSize, titleTracking }) => (
           <div
-            key={no}
-            className="bg-[#F1F0EA] px-4 pt-4 pb-8 sm:px-7 sm:pt-7 sm:pb-14"
+            key={title}
+            className="border-t-foreground border-t bg-[#F1F0EA] px-4 pt-4 pb-8 sm:px-7 sm:pt-7 sm:pb-14"
           >
-            <div className="flex h-8 items-center">
-              <hr className="flex-auto" />
-              <div className="font-dm-serif-text flex h-8 w-[4.5rem] items-center justify-center text-xl whitespace-nowrap italic">
-                ( {leftFillNum(no, 2)} )
-              </div>
-              <hr className="flex-auto" />
-            </div>
             <h3
               className={join(
                 "font-dm-serif-text flex h-16 items-center justify-center text-center",

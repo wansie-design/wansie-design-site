@@ -18,7 +18,7 @@ export function ViewMoreButton<T extends ElementType = ElementType>({
   return (
     <OutlinedButton
       alignType="left"
-      className={cn("w-[100px]", className)}
+      className={cn("w-[94px] sm:w-[100px]", className)}
       {...props}
       aria-label="もっと見る"
     >

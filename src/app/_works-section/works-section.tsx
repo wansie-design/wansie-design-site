@@ -28,7 +28,6 @@ export async function WorksSection() {
 
       <section className="mt-6 md:mt-12">
         <CategoryHeading
-          no={1}
           description={
             <>
               ブランドの“想い”を可視化し、世界観を一貫して伝えるためのデザインを提案しています。
@@ -66,7 +65,6 @@ export async function WorksSection() {
 
       <section className="mt-6 md:mt-16">
         <CategoryHeading
-          no={2}
           description={
             <>
               商品やブランドの魅力を“売れる仕組み”としてオンライン上に構築。
@@ -104,7 +102,6 @@ export async function WorksSection() {
 
       <section className="mt-6 md:mt-16">
         <CategoryHeading
-          no={3}
           description={
             <>
               SNSをはじめとしたオンラインでの発信を、ブランドの声として丁寧に設計・運用。

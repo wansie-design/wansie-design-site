@@ -3,6 +3,7 @@ import { type FC } from "react";
 
 import { Container } from "@/shared/design-system/container";
 import { cn, join } from "@/shared/design-system/lib/cn";
+import { createImgSizes } from "@/shared/design-system/lib/create-img-sizes";
 
 import { WansieTextLogo } from "./wansie-text-logo";
 import { WansieUniformTextLogo } from "./wansie-uniform-text-logo";
@@ -52,6 +53,11 @@ function ImageLinkCard({
             alt=""
             src={imgSrc}
             fill
+            sizes={createImgSizes([
+              ["48rem", `${100 / 2}vw`], // width >= theme(--breakpoint-md)
+              ["40rem", "100vw"], // width >= theme(--breakpoint-sm)
+              "100vw",
+            ])}
           />
         </div>
       </a>

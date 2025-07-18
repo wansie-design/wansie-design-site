@@ -2,7 +2,6 @@ import { type ServiceCardItem } from "./service-card";
 
 export const serviceItems = [
   {
-    no: 1,
     title: "SERVICE",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
@@ -11,7 +10,6 @@ export const serviceItems = [
     titleTracking: "loose",
   },
   {
-    no: 2,
     title: "DESIGN",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
@@ -20,7 +18,6 @@ export const serviceItems = [
     titleTracking: "loose",
   },
   {
-    no: 3,
     title: "EC PLATFORM",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
@@ -36,7 +33,6 @@ export const serviceItems = [
     titleTracking: "normal",
   },
   {
-    no: 4,
     title: "CMS",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
@@ -45,7 +41,6 @@ export const serviceItems = [
     titleTracking: "loose",
   },
   {
-    no: 5,
     title: "Development Language",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
@@ -54,7 +49,6 @@ export const serviceItems = [
     titleTracking: "normal",
   },
   {
-    no: 6,
     title: "Web Communication",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",

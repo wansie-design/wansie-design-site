@@ -44,7 +44,12 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
-      <PagePrimaryHeading backgroundImgUrl="/images/heading-bg-human-and-clothes.png">
+      <PagePrimaryHeading
+        backgroundImgUrls={{
+          "@1x": "/images/heading-bg-human-and-clothes.png",
+          "@2x": "/images/heading-bg-human-and-clothes@2x.png",
+        }}
+      >
         WORKS
       </PagePrimaryHeading>
       <Container className="mt-10 sm:mt-20">

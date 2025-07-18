@@ -1,0 +1,15 @@
+.bgImage {
+  background-image: url(/images/main-visual-sp.png);
+  background-image: image-set(
+    url(/images/main-visual-sp.png) 1x,
+    url(/images/main-visual-sp@2x.png) 2x
+  );
+
+  @media (width >= 40rem /* 640px (--breakpoint-sm) */) {
+    background-image: url(/images/main-visual.png);
+    background-image: image-set(
+      url(/images/main-visual.png) 1x,
+      url(/images/main-visual@2x.png) 2x
+    );
+  }
+}

@@ -21,6 +21,9 @@ export const Default: Story = {
 export const WithBackgroundImage: Story = {
   args: {
     children: "LOREM IPSUM",
-    backgroundImgUrl: "/images/heading-bg-human-and-clothes.png",
+    backgroundImgUrls: {
+      "@1x": "/images/heading-bg-human-and-clothes.png",
+      "@2x": "/images/heading-bg-human-and-clothes@2x.png",
+    },
   },
 };

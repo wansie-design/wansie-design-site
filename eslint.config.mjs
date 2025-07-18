@@ -79,6 +79,9 @@ const typescriptConfig = {
 const importPluginConfig = {
   files: ["**/*.{ts,tsx}"],
   rules: {
+    // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/newline-after-import.md
+    "import/newline-after-import": ["error", { count: 1 }],
+    // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-cycle.md
     "import/no-cycle": "error",
   },
 };

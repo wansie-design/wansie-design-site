@@ -1,10 +1,9 @@
 import { mockGetWorks } from "@/api-client/_mock";
-import { WorkCard } from "@/features/works/work-card";
 import { createQueryString } from "@/shared/create-query-string";
 
 import { HeadingLv1 } from "../_ui/heading";
 import { CategoryHeading } from "./category-heading";
-import { WorkCardContainer } from "./work-card-container";
+import { WorkCardScrollView } from "./work-card-scroll-view";
 
 export async function WorksSection() {
   const mockBrandingDesignWorksResult = await mockGetWorks({
@@ -39,28 +38,27 @@ export async function WorksSection() {
         >
           Branding Design
         </CategoryHeading>
-        <WorkCardContainer className="mt-4 md:mt-9">
-          {mockBrandingDesignWorksResult.contents.map((work) => (
-            <WorkCard
-              key={work.id}
-              href={`/works/${work.id}`}
-              thumbnailSrc={work.thumbnailSrc}
-              title={work.title}
-              companyName={work.companyName}
-              keywordTagLinks={work.keywords.map((keyword) => {
-                const queryString = createQueryString({
-                  category: "branding",
-                  keyword: keyword.value,
-                });
+        <WorkCardScrollView
+          className="mt-4 md:mt-9"
+          items={mockBrandingDesignWorksResult.contents.map((work) => ({
+            id: work.id,
+            href: `/works/${work.id}`,
+            thumbnailSrc: work.thumbnailSrc,
+            title: work.title,
+            companyName: work.companyName,
+            keywordTagLinks: work.keywords.map((keyword) => {
+              const queryString = createQueryString({
+                category: "branding",
+                keyword: keyword.value,
+              });
 
-                return {
-                  href: `/works?${queryString}`,
-                  label: keyword.label,
-                };
-              })}
-            />
-          ))}
-        </WorkCardContainer>
+              return {
+                href: `/works?${queryString}`,
+                label: keyword.label,
+              };
+            }),
+          }))}
+        />
       </section>
 
       <section className="mt-5 md:mt-10">
@@ -76,28 +74,27 @@ export async function WorksSection() {
         >
           Online Commerce
         </CategoryHeading>
-        <WorkCardContainer className="mt-4 md:mt-9">
-          {mockWebCommunicationWorksResult.contents.map((work) => (
-            <WorkCard
-              key={work.id}
-              href={`/works/${work.id}`}
-              thumbnailSrc={work.thumbnailSrc}
-              title={work.title}
-              companyName={work.companyName}
-              keywordTagLinks={work.keywords.map((keyword) => {
-                const queryString = createQueryString({
-                  category: "online-commerce",
-                  keyword: keyword.value,
-                });
+        <WorkCardScrollView
+          className="mt-4 md:mt-9"
+          items={mockOnlineCommerceWorksResult.contents.map((work) => ({
+            id: work.id,
+            href: `/works/${work.id}`,
+            thumbnailSrc: work.thumbnailSrc,
+            title: work.title,
+            companyName: work.companyName,
+            keywordTagLinks: work.keywords.map((keyword) => {
+              const queryString = createQueryString({
+                category: "online-commerce",
+                keyword: keyword.value,
+              });
 
-                return {
-                  href: `/works?${queryString}`,
-                  label: keyword.label,
-                };
-              })}
-            />
-          ))}
-        </WorkCardContainer>
+              return {
+                href: `/works?${queryString}`,
+                label: keyword.label,
+              };
+            }),
+          }))}
+        />
       </section>
 
       <section className="mt-5 md:mt-10">
@@ -113,28 +110,27 @@ export async function WorksSection() {
         >
           Web Communication
         </CategoryHeading>
-        <WorkCardContainer className="mt-4 md:mt-9">
-          {mockOnlineCommerceWorksResult.contents.map((work) => (
-            <WorkCard
-              key={work.id}
-              href={`/works/${work.id}`}
-              thumbnailSrc={work.thumbnailSrc}
-              title={work.title}
-              companyName={work.companyName}
-              keywordTagLinks={work.keywords.map((keyword) => {
-                const queryString = createQueryString({
-                  category: "web-communication",
-                  keyword: keyword.value,
-                });
+        <WorkCardScrollView
+          className="mt-4 md:mt-9"
+          items={mockWebCommunicationWorksResult.contents.map((work) => ({
+            id: work.id,
+            href: `/works/${work.id}`,
+            thumbnailSrc: work.thumbnailSrc,
+            title: work.title,
+            companyName: work.companyName,
+            keywordTagLinks: work.keywords.map((keyword) => {
+              const queryString = createQueryString({
+                category: "web-communication",
+                keyword: keyword.value,
+              });
 
-                return {
-                  href: `/works?${queryString}`,
-                  label: keyword.label,
-                };
-              })}
-            />
-          ))}
-        </WorkCardContainer>
+              return {
+                href: `/works?${queryString}`,
+                label: keyword.label,
+              };
+            }),
+          }))}
+        />
       </section>
     </section>
   );

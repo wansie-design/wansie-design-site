@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 import { mockGetWork, mockGetWorks } from "@/api-client/_mock";
 import { ContactBanner } from "@/features/contact-banner";
 import { TagLink } from "@/features/works/tag-link";
-import { WorkCard } from "@/features/works/work-card";
-import { WorkCardGrid } from "@/features/works/work-card-grid";
+import { WorkCardGridView } from "@/features/works/work-card-grid-view";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
 
@@ -130,25 +129,24 @@ export default async function Page({ params }: Props) {
       <div className="border-t-foreground border-b-foreground mt-20 border-t border-b pt-12 pb-14 md:mt-36">
         <Container>
           <h2 className="typography-headline-2 text-center">RELATED WORKS</h2>
-          <WorkCardGrid className="mt-8">
-            {work.relatedWorks.map((work) => (
-              <WorkCard
-                key={work.id}
-                href={`/works/${work.id}`}
-                thumbnailSrc={work.thumbnailSrc}
-                title={work.title}
-                companyName={work.companyName}
-                categoryTagLinks={work.categories.map((category) => ({
-                  href: `/works?category=${category.value}`,
-                  label: category.label,
-                }))}
-                keywordTagLinks={work.keywords.map((keyword) => ({
-                  href: `/works?keyword=${keyword.value}`,
-                  label: keyword.label,
-                }))}
-              />
-            ))}
-          </WorkCardGrid>
+          <WorkCardGridView
+            className="mt-8"
+            items={work.relatedWorks.map((work) => ({
+              id: work.id,
+              href: `/works/${work.id}`,
+              thumbnailSrc: work.thumbnailSrc,
+              title: work.title,
+              companyName: work.companyName,
+              categoryTagLinks: work.categories.map((category) => ({
+                href: `/works?category=${category.value}`,
+                label: category.label,
+              })),
+              keywordTagLinks: work.keywords.map((keyword) => ({
+                href: `/works?keyword=${keyword.value}`,
+                label: keyword.label,
+              })),
+            }))}
+          />
         </Container>
       </div>
 

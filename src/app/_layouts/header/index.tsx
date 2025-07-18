@@ -12,9 +12,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-(--z-header) bg-white">
       <Container className="flex h-(--height-header) items-center justify-between">
-        <div className="h-hea flex items-center gap-x-3">
+        <div className="flex items-center gap-x-3">
           <HeaderHomeLink />
-          <p className="hidden translate-y-1.5 pb-0.5 text-sm font-semibold lg:inline">
+          <p className="hidden pt-3 text-sm font-semibold lg:inline">
             bring power to your brands.
           </p>
         </div>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { type ComponentPropsWithRef, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import { TagLink } from "./tag-link";
 
@@ -12,14 +12,14 @@ function TagContainer({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap gap-x-2.5 gap-y-1.5">{children}</div>;
 }
 
-export interface WorkCardProps
-  extends Omit<ComponentPropsWithRef<"div">, "children"> {
+export interface WorkCardProps {
   href: string;
   thumbnailSrc: string;
   title: string;
   companyName: string;
   categoryTagLinks?: Array<{ label: string; href: string }>;
   keywordTagLinks: Array<{ label: string; href: string }>;
+  imageSizes?: string;
 }
 
 export function WorkCard(props: WorkCardProps) {
@@ -30,11 +30,11 @@ export function WorkCard(props: WorkCardProps) {
     companyName,
     categoryTagLinks,
     keywordTagLinks,
-    ...rest
+    imageSizes,
   } = props;
 
   return (
-    <div {...rest}>
+    <div>
       <Link href={href} className="group block overflow-hidden">
         <div className="relative aspect-[1.5] overflow-hidden">
           <Image
@@ -42,6 +42,7 @@ export function WorkCard(props: WorkCardProps) {
             src={thumbnailSrc}
             alt={`${companyName}のサムネイル`}
             fill
+            sizes={imageSizes}
           />
         </div>
         <p className="mt-5 font-bold tracking-[0.1em] lg:text-lg">{title}</p>

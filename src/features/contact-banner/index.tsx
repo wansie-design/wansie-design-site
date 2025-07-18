@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { type ComponentPropsWithRef } from "react";
 
@@ -20,13 +19,10 @@ export function ContactBanner({
       {...rest}
     >
       <div className="relative mx-auto aspect-[1.15] w-full lg:mx-0 lg:max-w-[524px]">
-        <Image
-          className="block w-full object-cover"
-          // TODO: 画像を差し替え
-          src="/images/desk-and-papers@2x.png"
-          alt=""
-          fill
-        />
+        {/* TODO: 画像を挿入*/}
+        <div className="bg-gray-darkest flex h-full w-full items-center justify-center text-white">
+          画像が入ります
+        </div>
       </div>
       <div className="mx-auto mt-6 w-fit px-4 pb-6 text-center lg:px-0 lg:pb-0 lg:text-left">
         <BringPowerToYourBrandsLogo className="h-auto w-full" />

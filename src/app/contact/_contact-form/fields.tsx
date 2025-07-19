@@ -1,5 +1,3 @@
-"use client";
-
 import { CircleIcon } from "lucide-react";
 import { type ComponentProps, type ComponentPropsWithRef } from "react";
 

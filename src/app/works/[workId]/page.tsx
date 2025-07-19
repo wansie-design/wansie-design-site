@@ -1,4 +1,5 @@
 import { type Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { mockGetWork, mockGetWorks } from "@/api-client/_mock";
@@ -75,6 +76,7 @@ export default async function Page({ params }: Props) {
           >
             {work.categories.map((category) => (
               <TagLink
+                as={Link}
                 href={`/works?category=${category.value}`}
                 key={category.value}
                 variant="category"
@@ -89,6 +91,7 @@ export default async function Page({ params }: Props) {
           >
             {work.keywords.map((keyword) => (
               <TagLink
+                as={Link}
                 href={`/works?keyword=${keyword.value}`}
                 key={keyword.value}
                 variant="keyword"

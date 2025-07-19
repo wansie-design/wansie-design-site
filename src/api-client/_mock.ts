@@ -28,7 +28,7 @@ export async function mockGetWorks(
       id: `${i + 1}`,
       thumbnailSrc: "/images/example-website@2x.png",
       title: `XiT様リクルートサイト構築`,
-      companyName: `XiT Inc. (${i + 1}/${length})`,
+      companyName: `XiT Inc. ${i + 1}/${length}`,
       categories: [
         {
           value: "branding",
@@ -39,7 +39,9 @@ export async function mockGetWorks(
         { value: "uniform", label: "UNIFORM" },
         { value: "corporate", label: "CORPORATE" },
         { value: "recruit", label: "RECRUIT" },
-      ],
+        { value: "logo", label: "LOGO" },
+        { value: "seo", label: "SEO" },
+      ].slice(0, (i + 1) % 2 === 0 ? 5 : 3),
     };
   });
 

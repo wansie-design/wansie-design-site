@@ -1,5 +1,3 @@
-"use client";
-
 import * as Dialog from "@radix-ui/react-dialog";
 import { Ellipsis } from "lucide-react";
 import { type RefObject } from "react";

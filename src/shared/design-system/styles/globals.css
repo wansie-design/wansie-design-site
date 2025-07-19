@@ -54,7 +54,7 @@
   --text-9xl--line-height: var(--line-height);
 
   --z-header: 10;
-  --z-mobile-drawer: 50;
+  --z-dialog-content: 50;
 
   --side-space: calc(var(--spacing) * 5);
 
@@ -94,6 +94,30 @@
       opacity: 1;
     }
     100% {
+      opacity: 0;
+    }
+  }
+
+  --animate-zoom-in-95: zoom-in-95 150ms ease-in-out forwards;
+  @keyframes zoom-in-95 {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  --animate-zoom-out-95: zoom-out-95 150ms ease-in-out forwards;
+  @keyframes zoom-out-95 {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: scale(0.95);
       opacity: 0;
     }
   }

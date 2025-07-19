@@ -2,9 +2,9 @@ import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { useState } from "react";
 
+import { CloseIcon } from "@/assets/close-icon";
 import { cn } from "@/shared/design-system/lib/cn";
 
-import { CloseIcon } from "./close-icon";
 import { NAV_ITEMS } from "./constants";
 import { HamburgerIcon } from "./hamburger-icon";
 import { WansieLogo } from "./wansie-logo";
@@ -33,10 +33,10 @@ export function MobileDrawer({
         <HamburgerIcon className="[&>rect]:fill-foreground" />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out fixed inset-0 z-(--z-mobile-drawer) bg-black/50" />
+        <Dialog.Overlay className="data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out fixed inset-0 z-(--z-dialog-content) bg-black/50" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="data-[state=open]:animate-slide-in-from-right data-[state=closed]:animate-slide-out-from-left fixed top-0 right-0 z-(--z-mobile-drawer) h-full w-[60%] bg-white"
+          className="data-[state=open]:animate-slide-in-from-right data-[state=closed]:animate-slide-out-from-left fixed top-0 right-0 z-(--z-dialog-content) h-full w-[60%] bg-white"
         >
           <Dialog.Title className="sr-only">グローバルメニュー</Dialog.Title>
           <div className="flex h-(--height-header) items-center justify-end pr-5">

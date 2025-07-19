@@ -1,0 +1,184 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import {
+  cloneElement,
+  isValidElement,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import { cn } from "@/shared/design-system/lib/cn";
+
+import { TagLink } from "../tag-link";
+import { TagDialog, type TagDialogProps } from "./tag-dialog";
+import { isNonEmptyArray } from "./utils";
+
+// ----------------------------------------
+
+function castArray<T>(value: T | T[]): T[] {
+  return Array.isArray(value) ? value : [value];
+}
+
+function remToPx(rem: number): number {
+  return rem * 16;
+}
+
+interface TagContainerProps {
+  children: ReactNode;
+  dialogProps: Pick<
+    TagDialogProps,
+    | "dialogTitle"
+    | "categoryTagLinks"
+    | "keywordTagLinks"
+    | "siteName"
+    | "companyName"
+  >;
+}
+
+// タグがコンテナに収まらない場合に、「...」を表示する
+function TagContainer({ children, dialogProps }: TagContainerProps) {
+  const childrenArray = castArray(children);
+  const columnGap = "0.625rem"; // 10px
+  const columnGapPx = remToPx(parseFloat(columnGap));
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const tagRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const ellipsisRef = useRef<HTMLButtonElement>(null);
+
+  const [visibleTagCount, setVisibleTagCount] = useState(childrenArray.length);
+  const [measured, setMeasured] = useState(false);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    const containerWidth = containerRef.current.offsetWidth;
+    let usedWidth = 0;
+    let count = 0;
+
+    for (let i = 0; i < childrenArray.length; i++) {
+      const tagEl = tagRefs.current[i];
+      if (tagEl) {
+        const tagWidth = tagEl.offsetWidth + columnGapPx;
+        if (usedWidth + tagWidth > containerWidth) break;
+        usedWidth += tagWidth;
+        count++;
+      }
+    }
+
+    if (count < childrenArray.length && ellipsisRef.current) {
+      const ellipsisWidth = ellipsisRef.current.offsetWidth + columnGapPx;
+      while (usedWidth + ellipsisWidth > containerWidth && count > 0) {
+        count--;
+        const tagEl = tagRefs.current[count];
+        usedWidth -= tagEl?.offsetWidth || 0;
+      }
+    }
+
+    setVisibleTagCount(count);
+    setMeasured(true);
+  }, [columnGapPx, childrenArray.length]);
+
+  return (
+    <div
+      ref={containerRef}
+      className={cn(
+        "flex overflow-hidden whitespace-nowrap",
+        !measured && "invisible",
+      )}
+      style={{ columnGap }}
+    >
+      {childrenArray.slice(0, visibleTagCount).map((tag, index) =>
+        isValidElement(tag)
+          ? cloneElement(tag, {
+              // @ts-expect-error 解決方法が分からないが一旦これで凌ぐ
+              ref: (el: HTMLSpanElement) => (tagRefs.current[index] = el),
+              key: index,
+            })
+          : null,
+      )}
+      {visibleTagCount < childrenArray.length && (
+        <TagDialog triggerRef={ellipsisRef} {...dialogProps} />
+      )}
+    </div>
+  );
+}
+
+// ----------------------------------------
+
+export interface WorkCardProps {
+  href: string;
+  thumbnailSrc: string;
+  title: string;
+  companyName: string;
+  categoryTagLinks?: Array<{ label: string; href: string }>;
+  keywordTagLinks: Array<{ label: string; href: string }>;
+  imageSizes?: string;
+}
+
+export function WorkCard(props: WorkCardProps) {
+  const {
+    href,
+    thumbnailSrc,
+    title,
+    companyName,
+    categoryTagLinks,
+    keywordTagLinks,
+    imageSizes,
+  } = props;
+
+  return (
+    <div>
+      <Link href={href} className="group block overflow-hidden">
+        <div className="relative aspect-[1.5] overflow-hidden">
+          <Image
+            className="block object-cover transition-transform duration-500 ease-out group-hover:transform-[scale(1.08)]"
+            src={thumbnailSrc}
+            alt={`${companyName}のサムネイル`}
+            fill
+            sizes={imageSizes}
+          />
+        </div>
+        <p className="mt-5 font-bold tracking-[0.1em] lg:text-lg">{title}</p>
+        <p className="mt-1 text-sm font-bold tracking-[0.1em]">{companyName}</p>
+      </Link>
+      <div className="border-t-foreground mt-5 flex flex-col gap-y-2 border-t pt-3 sm:pt-4">
+        {isNonEmptyArray(categoryTagLinks) && (
+          <TagContainer
+            dialogProps={{
+              dialogTitle: "CATEGORY",
+              siteName: title,
+              companyName,
+              categoryTagLinks,
+            }}
+          >
+            {categoryTagLinks.map(({ href, label }, index) => (
+              <TagLink as={Link} key={index} href={href} variant="category">
+                {label}
+              </TagLink>
+            ))}
+          </TagContainer>
+        )}
+        {isNonEmptyArray(keywordTagLinks) && (
+          <TagContainer
+            dialogProps={{
+              dialogTitle: "KEYWORD",
+              siteName: title,
+              companyName,
+              keywordTagLinks,
+            }}
+          >
+            {keywordTagLinks.map(({ href, label }, index) => (
+              <TagLink as={Link} key={index} href={href} variant="keyword">
+                {label}
+              </TagLink>
+            ))}
+          </TagContainer>
+        )}
+      </div>
+    </div>
+  );
+}

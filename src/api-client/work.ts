@@ -15,7 +15,7 @@ export const getWorksResponseSchema = z.object({
       thumbnail: imageSchema.optional(),
       siteName: z.string(),
       companyName: z.string(),
-      companySiteUrl: z.url().optional(),
+      url: z.url().optional(),
       heading: z.string().optional(),
       description: z.string().optional(),
       detailImages: z.array(imageSchema).optional(),
@@ -27,11 +27,11 @@ export const getWorksResponseSchema = z.object({
         .optional(),
       credits: z
         .object({
-          fieldId: z.string(),
-          producer: z.string(),
-          artDirector: z.string(),
-          designer: z.string(),
-          engineer: z.string(),
+          fieldId: z.string().optional(),
+          producer: z.string().optional(),
+          artDirector: z.string().optional(),
+          designer: z.string().optional(),
+          engineer: z.string().optional(),
         })
         .optional(),
     }),
@@ -41,11 +41,11 @@ export const getWorksResponseSchema = z.object({
   limit: z.number(),
 });
 
-export type GetKeywordsResponse = z.infer<typeof getWorksResponseSchema>;
+export type GetWorksResponse = z.infer<typeof getWorksResponseSchema>;
 
 export async function getWorks(
   queries?: MicroCMSQueries,
-): Promise<GetKeywordsResponse | undefined> {
+): Promise<GetWorksResponse | undefined> {
   try {
     const data = await client.getList({
       endpoint: "works",
@@ -64,7 +64,7 @@ export const getWorkResponseSchema = automaticGrantFieldsSchema.extend({
   thumbnail: imageSchema.optional(),
   siteName: z.string(),
   companyName: z.string(),
-  companySiteUrl: z.url().optional(),
+  url: z.url().optional(),
   heading: z.string().optional(),
   description: z.string().optional(),
   detailImages: z.array(imageSchema).optional(),
@@ -76,11 +76,11 @@ export const getWorkResponseSchema = automaticGrantFieldsSchema.extend({
     .optional(),
   credits: z
     .object({
-      fieldId: z.string(),
-      producer: z.string(),
-      artDirector: z.string(),
-      designer: z.string(),
-      engineer: z.string(),
+      fieldId: z.string().optional(),
+      producer: z.string().optional(),
+      artDirector: z.string().optional(),
+      designer: z.string().optional(),
+      engineer: z.string().optional(),
     })
     .optional(),
 });
@@ -89,7 +89,7 @@ export type GetWorkResponse = z.infer<typeof getWorkResponseSchema>;
 
 export async function getWork(
   workId: string,
-): Promise<GetKeywordsResponse | undefined> {
+): Promise<GetWorksResponse | undefined> {
   try {
     const data = await client.getListDetail({
       endpoint: "works",

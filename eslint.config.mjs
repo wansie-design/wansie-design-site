@@ -34,6 +34,8 @@ const baseConfig = {
     "prefer-object-has-own": "error",
     // https://eslint.org/docs/latest/rules/no-useless-rename
     "no-useless-rename": "error",
+    // https://eslint.org/docs/latest/rules/no-console
+    "no-console": "warn",
     // https://github.com/lydell/eslint-plugin-simple-import-sort/?tab=readme-ov-file#usage
     "simple-import-sort/imports": "error",
   },

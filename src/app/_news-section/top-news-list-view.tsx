@@ -1,6 +1,6 @@
 import { format, parseISO } from "date-fns";
 
-import { type getNewsRSSItems } from "@/api-client/news";
+import { type getNewsRSSItems } from "@/api-client/endpoints/news";
 import { ViewMoreButton } from "@/features/works/view-more-button";
 import { cn, join } from "@/shared/design-system/lib/cn";
 

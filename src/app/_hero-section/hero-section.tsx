@@ -18,13 +18,19 @@ export function HeroSection() {
       <Container>
         <div className="mr-auto ml-auto space-y-4 sm:w-fit sm:space-y-6 lg:mr-0">
           <BringPowerToYourBrandsLogo />
-          <div className="space-y-1.5 text-center tracking-[0.1em] text-white *:inline-block *:bg-[#111] *:py-1 *:pr-1.5 *:pl-4 sm:hidden">
-            <p>ブランドの“らしさ”を届ける、</p>
+          <div className="space-y-1.5 text-center indent-[0.1em] tracking-[0.1em] text-white *:inline-block *:bg-[#111] *:px-4 *:py-1 sm:hidden">
+            <p>
+              ブランドの“らしさ”を届ける<span className="palt">、</span>
+            </p>
             <br />
-            <p>ワンストップ支援。</p>
+            <p>
+              ワンストップ支援<span className="palt">。</span>
+            </p>
           </div>
+
           <p className="ml-14 hidden bg-[#111] px-3 py-1.5 text-left text-lg tracking-[0.1em] text-white sm:block md:text-xl">
-            ブランドの“らしさ”を届ける、ワンストップ支援。
+            ブランドの“らしさ”を届ける、ワンストップ支援
+            <span className="palt">。</span>
           </p>
         </div>
       </Container>

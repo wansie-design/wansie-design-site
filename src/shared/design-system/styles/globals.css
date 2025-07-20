@@ -192,6 +192,10 @@ body {
   letter-spacing: 0.1em;
 }
 
+@utility palt {
+  font-feature-settings: "palt" 1;
+}
+
 @utility scroll-hidden {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE 10+ */

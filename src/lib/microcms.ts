@@ -1,5 +1,6 @@
 import { createClient } from "microcms-js-sdk";
 import { z } from "zod/v4";
+import { type $ZodType } from "zod/v4/core";
 
 // https://blog.microcms.io/microcms-next15-jamstack-blog
 // 5. microcms-js-sdkのインストール
@@ -32,3 +33,19 @@ export const imageSchema = z.object({
   height: z.number(),
   width: z.number(),
 });
+
+/**
+ * 一覧取得レスポンスの作成
+ *
+ * @see https://document.microcms.io/content-api/get-list-contents#h8a4c320d89
+ */
+export function createListResponseSchema<
+  T extends Readonly<Record<string, $ZodType>>,
+>(contentSchema: z.ZodObject<T>) {
+  return z.object({
+    contents: z.array(contentSchema),
+    totalCount: z.number(),
+    offset: z.number(),
+    limit: z.number(),
+  });
+}

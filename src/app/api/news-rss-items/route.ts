@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { handleError } from "@/api-client/_common";
-import { getNewsRSSItems } from "@/api-client/news";
+import { handleError } from "@/api-client/endpoints/_common";
+import { getNewsRSSItems } from "@/api-client/endpoints/news";
 
 export async function GET() {
   try {

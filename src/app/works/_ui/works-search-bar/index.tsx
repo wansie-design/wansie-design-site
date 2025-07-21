@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { scrollIntoViewIfInvisible } from "@/app/works/_ui/works-search-bar/scroll-into-view-if-invisible";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
+import { getCSSVariable, remToPx } from "@/shared/design-system/lib/utils";
 
 import { useReplaceWithQuery } from "../use-replace-with-query";
 import {
@@ -60,6 +61,7 @@ export function WorksSearchBar({
     scrollIntoViewIfInvisible(
       categoryScrollContainerRef.current,
       selectedCategoryTagEl,
+      remToPx(parseFloat(getCSSVariable("--spacing"))) * 5,
     );
   }, [searchParams]);
 
@@ -75,6 +77,7 @@ export function WorksSearchBar({
     scrollIntoViewIfInvisible(
       keywordScrollContainerRef.current,
       selectedKeywordTagEl,
+      remToPx(parseFloat(getCSSVariable("--spacing"))) * 5,
     );
   }, [searchParams]);
 

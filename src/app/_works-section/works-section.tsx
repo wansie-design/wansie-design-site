@@ -61,7 +61,7 @@ export async function WorksSection() {
         />
       </section>
 
-      <section className="mt-5 md:mt-10">
+      <section className="mt-8 md:mt-10">
         <CategoryHeading
           description={
             <>
@@ -97,7 +97,7 @@ export async function WorksSection() {
         />
       </section>
 
-      <section className="mt-5 md:mt-10">
+      <section className="mt-8 md:mt-10">
         <CategoryHeading
           description={
             <>

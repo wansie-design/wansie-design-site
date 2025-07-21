@@ -1,5 +1,6 @@
 import Parser from "rss-parser";
-import { z } from "zod/v4";
+
+import { NOTE_MAGAZINE_URL } from "@/shared/note";
 
 import { handleError } from "./_common";
 
@@ -11,7 +12,7 @@ const parser = new Parser({
 
 export async function getNewsRSSItems() {
   try {
-    const url = z.url().parse(process.env.NEXT_PUBLIC_NOTE_MAGAZINE_RSS_URL);
+    const url = `${NOTE_MAGAZINE_URL}/rss`;
     const feed = await parser.parseURL(url);
     return feed.items;
   } catch (error) {

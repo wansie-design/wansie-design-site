@@ -51,10 +51,11 @@ export function TagDialog({
           className={join(
             "data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out",
             "data-[state=open]:animate-zoom-in-95 data-[state=closed]:animate-zoom-out-95",
-            "fixed top-[50%] left-[50%] z-(--z-dialog-content) w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] bg-white px-4 pt-4 pb-6 sm:w-auto sm:px-7",
+            "fixed top-[50%] left-[50%] z-(--z-dialog-content) w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%]",
+            "space-y-5 rounded-lg bg-white px-7 pt-4 pb-6 sm:w-auto",
           )}
         >
-          <div className="mb-3 flex justify-between">
+          <div className="flex justify-between">
             <Dialog.Title
               className="block text-2xl font-bold"
               aria-label="すべてのKEYWORD"
@@ -62,46 +63,51 @@ export function TagDialog({
               {dialogTitle}
             </Dialog.Title>
             <Dialog.Close
-              className="inline-flex size-10 cursor-pointer items-center justify-center text-xl transition-colors"
+              className="inline-flex size-10 translate-x-1.5 cursor-pointer items-center justify-center text-xl transition-colors"
               aria-label="閉じる"
             >
               <CloseIcon className="[&>path]:fill-foreground" />
             </Dialog.Close>
           </div>
-          <div className="typography-body-md mb-1 font-bold">{siteName}</div>
-          <div className="typography-body-sm mb-4 font-bold">{companyName}</div>
 
-          {isNonEmptyArray(categoryTagLinks) && (
-            <HideScrollbarOnTouchable className="-mx-4 space-x-2.5 overflow-x-auto px-4 whitespace-nowrap sm:-mx-7 sm:px-7">
-              {categoryTagLinks.map(({ href, label }, index) => (
-                <TagLink
-                  // 元のフォーカスに戻らないようにしたいので、Linkではなくハードナビゲーションで遷移させる
-                  // TODO: ソフトナビゲーションでできないか検討
-                  key={index}
-                  href={href}
-                  variant="category"
-                >
-                  {label}
-                </TagLink>
-              ))}
-            </HideScrollbarOnTouchable>
-          )}
+          <div className="space-y-2">
+            <div className="typography-body-md">{siteName}</div>
+            <div className="typography-body-sm">{companyName}</div>
+          </div>
 
-          {isNonEmptyArray(keywordTagLinks) && (
-            <div className="flex flex-wrap gap-x-2 gap-y-2">
-              {keywordTagLinks.map(({ href, label }, index) => (
-                <TagLink
-                  // 元のフォーカスに戻らないようにしたいので、Linkではなくハードナビゲーションで遷移させる
-                  // TODO: ソフトナビゲーションでできないか検討
-                  key={index}
-                  href={href}
-                  variant="keyword"
-                >
-                  {label}
-                </TagLink>
-              ))}
-            </div>
-          )}
+          <div>
+            {isNonEmptyArray(categoryTagLinks) && (
+              <HideScrollbarOnTouchable className="-mx-4 space-x-2.5 overflow-x-auto px-4 whitespace-nowrap sm:-mx-7 sm:px-7">
+                {categoryTagLinks.map(({ href, label }, index) => (
+                  <TagLink
+                    // 元のフォーカスに戻らないようにしたいので、Linkではなくハードナビゲーションで遷移させる
+                    // TODO: ソフトナビゲーションでできないか検討
+                    key={index}
+                    href={href}
+                    variant="category"
+                  >
+                    {label}
+                  </TagLink>
+                ))}
+              </HideScrollbarOnTouchable>
+            )}
+
+            {isNonEmptyArray(keywordTagLinks) && (
+              <div className="flex flex-wrap gap-x-2 gap-y-2">
+                {keywordTagLinks.map(({ href, label }, index) => (
+                  <TagLink
+                    // 元のフォーカスに戻らないようにしたいので、Linkではなくハードナビゲーションで遷移させる
+                    // TODO: ソフトナビゲーションでできないか検討
+                    key={index}
+                    href={href}
+                    variant="keyword"
+                  >
+                    {label}
+                  </TagLink>
+                ))}
+              </div>
+            )}
+          </div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

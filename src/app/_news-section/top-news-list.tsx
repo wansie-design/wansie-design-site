@@ -1,8 +1,7 @@
 "use client";
 
-import z from "zod/v4";
-
 import { cn } from "@/shared/design-system/lib/cn";
+import { NOTE_MAGAZINE_URL } from "@/shared/note";
 
 import { TopNewsListView } from "./top-news-list-view";
 import { useNewsRSSItems } from "./use-news-rss-items";
@@ -40,7 +39,7 @@ export function TopNewsList({ className }: { className?: string }) {
     <TopNewsListView
       newsRSSItems={data}
       limit={4}
-      viewMoreHref={z.url().parse(process.env.NEXT_PUBLIC_NOTE_MAGAZINE_URL)}
+      viewMoreHref={NOTE_MAGAZINE_URL}
       className={className}
     />
   );

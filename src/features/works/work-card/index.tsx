@@ -140,7 +140,10 @@ export function WorkCard(props: WorkCardProps) {
 
   return (
     <div {...rest}>
-      <Link href={href} className="group block overflow-hidden">
+      <Link
+        href={href}
+        className="hover:text-foreground/70 group block overflow-hidden transition-colors"
+      >
         <div className="relative aspect-[1.5] overflow-hidden">
           <Image
             className="block object-cover transition-transform duration-500 ease-out group-hover:transform-[scale(1.08)]"

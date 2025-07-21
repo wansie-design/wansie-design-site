@@ -27,7 +27,7 @@ export async function mockGetWorks(
     return {
       id: `${i + 1}`,
       thumbnailSrc: "/images/example-website@2x.png",
-      title: `XiT様リクルートサイト構築`,
+      title: `XiT様リクルートサイト構築${(i + 1) % 2 === 0 ? "、長いタイトル長いタイトル長いタイトル" : ""}`,
       companyName: `XiT Inc. ${i + 1}/${length}`,
       categories: [
         {

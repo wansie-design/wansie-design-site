@@ -26,6 +26,17 @@ export function WorksSearchResult({
     replaceWithQuery({ page: nextPage }, true);
   };
 
+  if (worksResponse.totalCount === 0) {
+    return (
+      <Container className="pt-20">
+        <div className="typography-body-md text-center indent-[0.1em]">
+          <p>該当する検索結果が見つかりませんでした。</p>
+          <p>条件を変更して再度お試しください。</p>
+        </div>
+      </Container>
+    );
+  }
+
   return (
     <>
       <Container>

@@ -4,13 +4,14 @@ import { type RefObject } from "react";
 
 import { CloseIcon } from "@/assets/close-icon";
 import { HideScrollbarOnTouchable } from "@/shared/design-system/hide-scrollbar-on-touchable";
-import { join } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 
 import { TagLink } from "../tag-link";
 import { isNonEmptyArray } from "./utils";
 
 export interface TagDialogProps {
   triggerRef?: RefObject<HTMLButtonElement | null>;
+  triggerClassName?: string;
   dialogTitle: string;
   siteName: string;
   companyName: string;
@@ -20,6 +21,7 @@ export interface TagDialogProps {
 
 export function TagDialog({
   triggerRef,
+  triggerClassName,
   dialogTitle,
   siteName,
   companyName,
@@ -29,7 +31,10 @@ export function TagDialog({
   return (
     <Dialog.Root>
       <Dialog.Trigger
-        className="hover:bg-gray-light active:bg-gray-light h-6 cursor-pointer rounded-full px-1.5"
+        className={cn(
+          "hover:bg-gray-light active:bg-gray-light h-6 cursor-pointer rounded-full px-1.5",
+          triggerClassName,
+        )}
         aria-label="もっと見る"
         ref={triggerRef}
       >

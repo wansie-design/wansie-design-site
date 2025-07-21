@@ -11,10 +11,11 @@ import {
   useState,
 } from "react";
 
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 
 import { TagLink } from "../tag-link";
 import { TagDialog, type TagDialogProps } from "./tag-dialog";
+import { useInnerWidth } from "./use-inner-width";
 import { isNonEmptyArray } from "./utils";
 
 // ----------------------------------------
@@ -86,8 +87,8 @@ function TagContainer({ children, dialogProps }: TagContainerProps) {
     <div
       ref={containerRef}
       className={cn(
-        "flex overflow-hidden whitespace-nowrap",
-        !measured && "invisible",
+        "invisible flex overflow-hidden whitespace-nowrap",
+        measured && "visible",
       )}
       style={{ columnGap }}
     >
@@ -100,9 +101,14 @@ function TagContainer({ children, dialogProps }: TagContainerProps) {
             })
           : null,
       )}
-      {visibleTagCount < childrenArray.length && (
-        <TagDialog triggerRef={ellipsisRef} {...dialogProps} />
-      )}
+      <TagDialog
+        triggerRef={ellipsisRef}
+        {...dialogProps}
+        triggerClassName={join(
+          "invisible",
+          visibleTagCount < childrenArray.length && "visible",
+        )}
+      />
     </div>
   );
 }
@@ -130,6 +136,8 @@ export function WorkCard(props: WorkCardProps) {
     imageSizes,
   } = props;
 
+  const innerWidth = useInnerWidth({ debounceTime: 100 });
+
   return (
     <div>
       <Link href={href} className="group block overflow-hidden">
@@ -145,7 +153,12 @@ export function WorkCard(props: WorkCardProps) {
         <p className="mt-5 font-bold tracking-[0.1em] lg:text-lg">{title}</p>
         <p className="mt-1 text-sm font-bold tracking-[0.1em]">{companyName}</p>
       </Link>
-      <div className="border-t-foreground mt-5 flex flex-col gap-y-2 border-t pt-3 sm:pt-4">
+      {/* HACK: TagContainerの内部実装でinnerWidthが変わる毎にタグ個数判定を再計算させたいが、 */}
+      {/* 上手くいかないのでこちらで強制的に再レンダリングさせる */}
+      <div
+        className="border-t-foreground mt-5 flex flex-col gap-y-2 border-t pt-3 sm:pt-4"
+        key={innerWidth}
+      >
         {isNonEmptyArray(categoryTagLinks) && (
           <TagContainer
             dialogProps={{

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   cloneElement,
+  type ComponentPropsWithRef,
   isValidElement,
   type ReactNode,
   useEffect,
@@ -112,7 +113,8 @@ function TagContainer({ children, dialogProps }: TagContainerProps) {
 
 // ----------------------------------------
 
-export interface WorkCardProps {
+export interface WorkCardProps
+  extends Omit<ComponentPropsWithRef<"div">, "children"> {
   href: string;
   thumbnailSrc: string;
   title: string;
@@ -131,12 +133,13 @@ export function WorkCard(props: WorkCardProps) {
     categoryTagLinks,
     keywordTagLinks,
     imageSizes,
+    ...rest
   } = props;
 
   const innerWidth = useInnerWidth({ debounceTime: 100 });
 
   return (
-    <div>
+    <div {...rest}>
       <Link href={href} className="group block overflow-hidden">
         <div className="relative aspect-[1.5] overflow-hidden">
           <Image
@@ -147,8 +150,12 @@ export function WorkCard(props: WorkCardProps) {
             sizes={imageSizes}
           />
         </div>
-        <p className="mt-5 font-bold tracking-[0.1em] lg:text-lg">{title}</p>
-        <p className="mt-1 text-sm font-bold tracking-[0.1em]">{companyName}</p>
+        <p className="mt-5 leading-[1.4] font-bold tracking-[0.1em] lg:text-lg">
+          {title}
+        </p>
+        <p className="mt-1.5 text-sm font-bold tracking-[0.1em]">
+          {companyName}
+        </p>
       </Link>
       {/* HACK: TagContainerの内部実装でinnerWidthが変わる毎にタグ個数判定を再計算させたいが、 */}
       {/* 上手くいかないのでこちらで強制的に再レンダリングさせる */}

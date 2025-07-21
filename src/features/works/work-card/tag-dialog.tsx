@@ -68,7 +68,7 @@ export function TagDialog({
               <CloseIcon className="[&>path]:fill-foreground" />
             </Dialog.Close>
           </div>
-          <div className="typography-body-md font-bold">{siteName}</div>
+          <div className="typography-body-md mb-1 font-bold">{siteName}</div>
           <div className="typography-body-sm mb-4 font-bold">{companyName}</div>
 
           {isNonEmptyArray(categoryTagLinks) && (

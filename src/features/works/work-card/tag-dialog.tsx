@@ -38,7 +38,11 @@ export function TagDialog({
         aria-label="もっと見る"
         ref={triggerRef}
       >
-        <Ellipsis aria-hidden="true" color="var(--color-gray-darkest)" />
+        <Ellipsis
+          className="pointer-events-none"
+          aria-hidden="true"
+          color="var(--color-gray-darkest)"
+        />
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out fixed inset-0 z-40 bg-black/50" />
@@ -51,10 +55,16 @@ export function TagDialog({
           )}
         >
           <div className="mb-3 flex justify-between">
-            <Dialog.Title className="block text-2xl font-bold">
+            <Dialog.Title
+              className="block text-2xl font-bold"
+              aria-label="すべてのKEYWORD"
+            >
               {dialogTitle}
             </Dialog.Title>
-            <Dialog.Close className="inline-flex size-10 cursor-pointer items-center justify-center text-xl transition-colors">
+            <Dialog.Close
+              className="inline-flex size-10 cursor-pointer items-center justify-center text-xl transition-colors"
+              aria-label="閉じる"
+            >
               <CloseIcon className="[&>path]:fill-foreground" />
             </Dialog.Close>
           </div>

@@ -32,13 +32,16 @@ export function MobileDrawer({
         className={cn(iconButtonClassName, triggerClassName)}
         aria-label="メニューを開く"
       >
-        <HamburgerIcon className="[&>rect]:fill-foreground" />
+        <HamburgerIcon
+          aria-hidden="true"
+          className="[&>rect]:fill-foreground pointer-events-none"
+        />
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out fixed inset-0 z-(--z-dialog-content) bg-black/50" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="data-[state=open]:animate-slide-in-from-right data-[state=closed]:animate-slide-out-from-left fixed top-0 right-0 z-(--z-dialog-content) h-full w-[60%] bg-white"
+          className="data-[state=open]:animate-slide-in-from-right data-[state=closed]:animate-slide-out-from-left fixed top-0 right-0 z-(--z-dialog-content) h-full w-[70%] bg-white"
         >
           <Dialog.Title className="sr-only">グローバルメニュー</Dialog.Title>
           <div className="flex h-(--height-header) items-center justify-end pr-5">
@@ -46,7 +49,10 @@ export function MobileDrawer({
               className={iconButtonClassName}
               aria-label="メニューを閉じる"
             >
-              <CloseIcon className="[&>path]:fill-foreground" />
+              <CloseIcon
+                aria-hidden="true"
+                className="[&>path]:fill-foreground"
+              />
             </Dialog.Close>
           </div>
           <nav className="pt-5">
@@ -55,7 +61,7 @@ export function MobileDrawer({
                 <li key={href}>
                   <Link
                     href={href}
-                    className="active:bg-gray-light flex h-12 items-center px-12 text-sm font-bold tracking-[0.05em] transition-colors"
+                    className="active:bg-gray-natural flex h-12 items-center px-12 text-sm font-bold tracking-[0.05em] transition-colors"
                     onClick={handleLinkClick}
                   >
                     {label}

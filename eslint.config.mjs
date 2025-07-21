@@ -85,6 +85,8 @@ const importPluginConfig = {
     "import/newline-after-import": ["error", { count: 1 }],
     // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-cycle.md
     "import/no-cycle": "error",
+    // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-duplicates.md
+    "import/no-duplicates": "error",
   },
 };
 

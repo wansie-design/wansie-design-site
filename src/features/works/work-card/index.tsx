@@ -118,7 +118,7 @@ export interface WorkCardProps {
   title: string;
   companyName: string;
   categoryTagLinks?: Array<{ label: string; href: string }>;
-  keywordTagLinks: Array<{ label: string; href: string }>;
+  keywordTagLinks?: Array<{ label: string; href: string }>;
   imageSizes?: string;
 }
 

@@ -6,6 +6,7 @@ type Maybe<T> = T | null | undefined;
 export function scrollIntoViewIfInvisible(
   container: Maybe<HTMLElement>,
   item: Maybe<HTMLElement>,
+  scrollPaddingLeft: number,
 ): void {
   if (!container) return;
   if (!item) return;
@@ -20,11 +21,11 @@ export function scrollIntoViewIfInvisible(
 
   if (itemLeft < containerLeft) {
     // 左側が見切れている → 左へスムーズにスクロール
-    const offset = containerLeft - itemLeft;
+    const offset = containerLeft - itemLeft + scrollPaddingLeft;
     container.scrollBy({ left: -offset, behavior: "smooth" });
   } else if (itemRight > containerRight) {
     // 右側が見切れている → 右へスムーズにスクロール
-    const offset = itemRight - containerRight;
+    const offset = itemRight - containerRight + scrollPaddingLeft;
     container.scrollBy({ left: offset, behavior: "smooth" });
   }
 }

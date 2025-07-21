@@ -12,6 +12,7 @@ import {
 } from "react";
 
 import { cn, join } from "@/shared/design-system/lib/cn";
+import { remToPx } from "@/shared/design-system/lib/utils";
 
 import { TagLink } from "../tag-link";
 import { TagDialog, type TagDialogProps } from "./tag-dialog";
@@ -22,10 +23,6 @@ import { isNonEmptyArray } from "./utils";
 
 function castArray<T>(value: T | T[]): T[] {
   return Array.isArray(value) ? value : [value];
-}
-
-function remToPx(rem: number): number {
-  return rem * 16;
 }
 
 interface TagContainerProps {

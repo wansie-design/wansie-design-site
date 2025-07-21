@@ -25,6 +25,7 @@ export function WorkCardGridView(props: WorkCardGridViewProps) {
       {items.map(({ id, ...props }) => (
         <WorkCard
           key={id}
+          className="md:row-span-2 md:grid md:grid-cols-1 md:grid-rows-subgrid md:gap-y-0"
           {...props}
           imageSizes={createImgSizes([
             ["64rem", `${100 / 3}vw`], // width >= theme(--breakpoint-lg)

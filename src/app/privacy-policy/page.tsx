@@ -5,9 +5,17 @@ import { ContactBanner } from "@/features/contact-banner";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
+import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 export const metadata: Metadata = {
   title: "PRIVACY POLICY | WANSIE DESIGN",
+  description: DESCRIPTIONS.base,
+  openGraph: {
+    type: "website",
+    title: "PRIVACY POLICY | WANSIE DESIGN",
+    description: DESCRIPTIONS.base,
+    images: OGP_IMAGE_PATH,
+  },
 };
 
 function Heading3({ className, ...rest }: ComponentPropsWithRef<"h3">) {

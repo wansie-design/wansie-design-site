@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${work?.title} | WANSIE DESIGN`,
+    // TODO: 後で検討
   };
 }
 

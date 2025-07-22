@@ -5,9 +5,17 @@ import { BackButton } from "@/shared/design-system/back-button";
 import { Container } from "@/shared/design-system/container";
 import { cn, join } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
+import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 export const metadata: Metadata = {
   title: "COMPANY | WANSIE DESIGN",
+  description: DESCRIPTIONS.base,
+  openGraph: {
+    type: "website",
+    title: "COMPANY | WANSIE DESIGN",
+    description: DESCRIPTIONS.base,
+    images: OGP_IMAGE_PATH,
+  },
 };
 
 const companyRecords = [

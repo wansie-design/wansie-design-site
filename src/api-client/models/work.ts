@@ -13,22 +13,16 @@ export const workSchema = automaticGrantFieldsSchema.extend({
   url: z.url().optional(),
   heading: z.string().optional(),
   description: z.string().optional(),
-  detailImages: z.array(imageSchema).optional(),
-  categories: z
-    .array(automaticGrantFieldsSchema.extend({ name: z.string() }))
-    .optional(),
-  keywords: z
-    .array(automaticGrantFieldsSchema.extend({ name: z.string() }))
-    .optional(),
-  credits: z
-    .object({
-      fieldId: z.string().optional(),
-      producer: z.string().optional(),
-      artDirector: z.string().optional(),
-      designer: z.string().optional(),
-      engineer: z.string().optional(),
-    })
-    .optional(),
+  detailImages: z.array(imageSchema),
+  categories: z.array(automaticGrantFieldsSchema.extend({ name: z.string() })),
+  keywords: z.array(automaticGrantFieldsSchema.extend({ name: z.string() })),
+  credits: z.object({
+    fieldId: z.string().optional(),
+    producer: z.string().optional(),
+    artDirector: z.string().optional(),
+    designer: z.string().optional(),
+    engineer: z.string().optional(),
+  }),
 });
 
 export type Work = z.infer<typeof workSchema>;

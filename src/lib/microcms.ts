@@ -45,7 +45,35 @@ export function createListResponseSchema<
   return z.object({
     contents: z.array(contentSchema),
     totalCount: z.number(),
-    offset: z.number(),
-    limit: z.number(),
+    offset: z.number().optional(),
+    limit: z.number().optional(),
   });
+}
+
+type NameAndOp = `${string}[${string}]`;
+
+interface FilterOption<T> {
+  value: T;
+  enabled?: (value: T) => boolean;
+}
+
+/**
+ * `filters`パラメータを組み立てる。
+ *
+ * @see https://blog.microcms.io/filters-parameter/
+ */
+export function buildFilters<T>(
+  options: Record<NameAndOp, FilterOption<T>>,
+  separator: "[and]" | "[or]",
+) {
+  const entries = Object.entries(options) as Array<
+    [keyof FilterOption<T>, FilterOption<T>]
+  >;
+
+  return entries
+    .filter(([_, config]) =>
+      config.enabled ? config.enabled(config.value) : true,
+    )
+    .map(([nameAndOp, config]) => `${nameAndOp}${config.value}`)
+    .join(separator);
 }

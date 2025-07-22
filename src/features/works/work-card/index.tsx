@@ -116,7 +116,7 @@ function TagContainer({ children, dialogProps }: TagContainerProps) {
 export interface WorkCardProps
   extends Omit<ComponentPropsWithRef<"div">, "children"> {
   href: string;
-  thumbnailSrc: string;
+  thumbnailSrc?: string;
   title: string;
   companyName: string;
   categoryTagLinks?: Array<{ label: string; href: string }>;
@@ -145,13 +145,19 @@ export function WorkCard(props: WorkCardProps) {
         className="hover:text-foreground/70 group block overflow-hidden transition-colors"
       >
         <div className="relative aspect-[1.5] overflow-hidden">
-          <Image
-            className="block object-cover transition-transform duration-500 ease-out group-hover:transform-[scale(1.08)]"
-            src={thumbnailSrc}
-            alt={`${companyName}のサムネイル`}
-            fill
-            sizes={imageSizes}
-          />
+          {thumbnailSrc ? (
+            <Image
+              className="block object-cover transition-transform duration-500 ease-out group-hover:transform-[scale(1.08)]"
+              src={thumbnailSrc}
+              alt={`${companyName}のサムネイル`}
+              fill
+              sizes={imageSizes}
+            />
+          ) : (
+            <div className="bg-gray-darkest typography-body-lg flex h-full items-center justify-center indent-[0.1em] text-white">
+              準備中
+            </div>
+          )}
         </div>
         <p className="mt-5 leading-[1.4] font-bold tracking-[0.1em] lg:text-lg">
           {title}

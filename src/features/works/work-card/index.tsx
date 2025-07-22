@@ -140,10 +140,7 @@ export function WorkCard(props: WorkCardProps) {
 
   return (
     <div {...rest}>
-      <Link
-        href={href}
-        className="hover:text-foreground/70 group block overflow-hidden transition-colors"
-      >
+      <Link href={href} className="group block overflow-hidden">
         <div className="relative aspect-[1.5] overflow-hidden">
           {thumbnailSrc ? (
             <Image
@@ -154,15 +151,20 @@ export function WorkCard(props: WorkCardProps) {
               sizes={imageSizes}
             />
           ) : (
-            <div className="bg-gray-darkest typography-body-lg flex h-full items-center justify-center indent-[0.1em] text-white">
-              準備中
+            <div
+              className={join(
+                "typography-body-lg border-gray-natural bg-gray-light flex h-full items-end justify-center border pb-6 indent-[0.1em]",
+                "bg-[url('/icons/image.svg')] bg-size-[40%] bg-[50%_30%] bg-no-repeat",
+              )}
+            >
+              サムネイル準備中
             </div>
           )}
         </div>
-        <p className="mt-5 leading-[1.4] font-bold tracking-[0.1em] lg:text-lg">
+        <p className="group-hover:text-foreground/70 mt-5 leading-[1.4] font-bold tracking-[0.1em] transition-colors lg:text-lg">
           {title}
         </p>
-        <p className="mt-1.5 text-sm font-bold tracking-[0.1em]">
+        <p className="group-hover:text-foreground/70 mt-1.5 text-sm font-bold tracking-[0.1em] transition-colors">
           {companyName}
         </p>
       </Link>

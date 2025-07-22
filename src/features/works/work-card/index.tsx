@@ -85,7 +85,7 @@ function TagContainer({ children, dialogProps }: TagContainerProps) {
     <div
       ref={containerRef}
       className={cn(
-        "invisible flex overflow-hidden whitespace-nowrap",
+        "invisible flex overflow-hidden whitespace-nowrap *:shrink-0",
         measured && "visible",
       )}
       style={{ columnGap }}

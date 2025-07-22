@@ -3,12 +3,20 @@ import { type Metadata } from "next";
 import { BackButton } from "@/shared/design-system/back-button";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
+import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 import { ContactForm } from "./_contact-form";
 import { TextAnchor } from "./_ui/text-anchor";
 
 export const metadata: Metadata = {
   title: "CONTACT | WANSIE DESIGN",
+  description: DESCRIPTIONS.contact,
+  openGraph: {
+    type: "website",
+    title: "CONTACT | WANSIE DESIGN",
+    description: DESCRIPTIONS.contact,
+    images: OGP_IMAGE_PATH,
+  },
 };
 
 export default function Page() {

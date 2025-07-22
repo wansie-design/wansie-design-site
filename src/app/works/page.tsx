@@ -6,6 +6,7 @@ import { ContactBanner } from "@/features/contact-banner";
 import { type SearchParamsProp } from "@/lib/next-js";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
+import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 import { defaultQuery, parseQuery } from "./_query/query-schema";
 import { WorksSearchBar } from "./_ui/works-search-bar";
@@ -13,6 +14,13 @@ import { WorksSearchResult } from "./_ui/works-search-result";
 
 export const metadata: Metadata = {
   title: "WORKS | WANSIE DESIGN",
+  description: DESCRIPTIONS.base,
+  openGraph: {
+    type: "website",
+    title: "WORKS | WANSIE DESIGN",
+    description: DESCRIPTIONS.base,
+    images: OGP_IMAGE_PATH,
+  },
 };
 
 const LIMIT = 12;

@@ -4,9 +4,17 @@ import Link from "next/link";
 
 import { Container } from "@/shared/design-system/container";
 import { OutlinedButton } from "@/shared/design-system/outlined-button";
+import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 export const metadata: Metadata = {
   title: "THANK YOU | WANSIE DESIGN",
+  description: DESCRIPTIONS.base,
+  openGraph: {
+    type: "website",
+    title: "THANK YOU | WANSIE DESIGN",
+    description: DESCRIPTIONS.base,
+    images: OGP_IMAGE_PATH,
+  },
 };
 
 export default function Page() {

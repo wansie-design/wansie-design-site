@@ -3,7 +3,6 @@ import { Ellipsis } from "lucide-react";
 import { type RefObject } from "react";
 
 import { CloseIcon } from "@/assets/close-icon";
-import { HideScrollbarOnTouchable } from "@/shared/design-system/hide-scrollbar-on-touchable";
 import { cn, join } from "@/shared/design-system/lib/cn";
 
 import { TagLink } from "../tag-link";
@@ -77,7 +76,7 @@ export function TagDialog({
 
           <div>
             {isNonEmptyArray(categoryTagLinks) && (
-              <HideScrollbarOnTouchable className="-mx-4 space-x-2.5 overflow-x-auto px-4 whitespace-nowrap sm:-mx-7 sm:px-7">
+              <div className="flex flex-wrap gap-x-2 gap-y-2">
                 {categoryTagLinks.map(({ href, label }, index) => (
                   <TagLink
                     // 元のフォーカスに戻らないようにしたいので、Linkではなくハードナビゲーションで遷移させる
@@ -89,7 +88,7 @@ export function TagDialog({
                     {label}
                   </TagLink>
                 ))}
-              </HideScrollbarOnTouchable>
+              </div>
             )}
 
             {isNonEmptyArray(keywordTagLinks) && (

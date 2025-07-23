@@ -2,9 +2,10 @@
 
 import { useSearchParams } from "next/navigation";
 
-import { type MockGetWorksResponse } from "@/api-client/_mock";
+import { type GetWorksResponse } from "@/api-client/models/work";
 import { ViewMoreButton } from "@/features/works/view-more-button";
-import { WorkCardGridView } from "@/features/works/work-card-grid-view";
+import { WorkCardGrid } from "@/features/works/work-card-grid";
+import { WorkCardGridItem } from "@/features/works/work-card-grid-item";
 import { createQueryString } from "@/shared/create-query-string";
 import { Container } from "@/shared/design-system/container";
 
@@ -14,7 +15,7 @@ export function WorksSearchResult({
   worksResponse,
   hasNextPage,
 }: {
-  worksResponse: MockGetWorksResponse;
+  worksResponse: GetWorksResponse;
   hasNextPage: boolean;
 }) {
   const searchParams = useSearchParams();
@@ -41,37 +42,39 @@ export function WorksSearchResult({
     <>
       <Container>
         <div className="space-y-12 pt-6 sm:pt-12">
-          <WorkCardGridView
-            items={worksResponse.contents.map((work) => ({
-              id: work.id,
-              href: `/works/${work.id}`,
-              thumbnailSrc: work.thumbnailSrc,
-              title: work.title,
-              companyName: work.companyName,
-              categoryTagLinks: work.categories.map((category) => {
-                const queryString = createQueryString({
-                  category: category.value,
-                  keyword: searchParams.get("keyword"),
-                });
+          <WorkCardGrid>
+            {worksResponse.contents.map((work) => (
+              <WorkCardGridItem
+                key={work.id}
+                href={`/works/${work.id}`}
+                thumbnailSrc={work.thumbnail?.url}
+                title={work.siteName}
+                companyName={work.companyName}
+                categoryTagLinks={work.categories.map((category) => {
+                  const queryString = createQueryString({
+                    category: category.id,
+                    keyword: searchParams.get("keyword"),
+                  });
 
-                return {
-                  label: category.label,
-                  href: `/works?${queryString}`,
-                };
-              }),
-              keywordTagLinks: work.keywords.map((keyword) => {
-                const queryString = createQueryString({
-                  category: searchParams.get("category"),
-                  keyword: keyword.value,
-                });
+                  return {
+                    label: category.name,
+                    href: `/works?${queryString}`,
+                  };
+                })}
+                keywordTagLinks={work.keywords.map((keyword) => {
+                  const queryString = createQueryString({
+                    category: searchParams.get("category"),
+                    keyword: keyword.id,
+                  });
 
-                return {
-                  label: keyword.label,
-                  href: `/works?${queryString}`,
-                };
-              }),
-            }))}
-          />
+                  return {
+                    label: keyword.name,
+                    href: `/works?${queryString}`,
+                  };
+                })}
+              />
+            ))}
+          </WorkCardGrid>
         </div>
       </Container>
 

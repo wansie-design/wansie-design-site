@@ -3,6 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { type Category } from "@/api-client/models/category";
+import { type Keyword } from "@/api-client/models/keyword";
 import { scrollIntoViewIfInvisible } from "@/app/works/_ui/works-search-bar/scroll-into-view-if-invisible";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
@@ -10,8 +12,8 @@ import { getCSSVariable, remToPx } from "@/shared/design-system/lib/utils";
 
 import { useReplaceWithQuery } from "../use-replace-with-query";
 import {
-  categoryOptions,
-  keywordOptions,
+  createCategoryOptions,
+  createKeywordOptions,
   type WorksSearchBarValues,
 } from "./schema";
 import { TagToggle } from "./tag-toggle";
@@ -19,11 +21,15 @@ import { TagToggleGroup } from "./tag-toggle-group";
 
 export interface WorksSearchBarProps {
   className?: string;
+  categories: Category[];
+  keywords: Keyword[];
   defaultValues: WorksSearchBarValues;
 }
 
 export function WorksSearchBar({
   className,
+  categories,
+  keywords,
   defaultValues,
 }: WorksSearchBarProps) {
   const searchParams = useSearchParams();
@@ -95,7 +101,7 @@ export function WorksSearchBar({
             scrollContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
             scrollContainerRef={categoryScrollContainerRef}
           >
-            {categoryOptions.map((option, index) => (
+            {createCategoryOptions(categories).map((option, index) => (
               <TagToggle
                 key={option.value}
                 onClick={() => handleCategoryTagClick(option.value)}
@@ -114,7 +120,7 @@ export function WorksSearchBar({
             scrollContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
             scrollContainerRef={keywordScrollContainerRef}
           >
-            {keywordOptions.map((option, index) => (
+            {createKeywordOptions(keywords).map((option, index) => (
               <TagToggle
                 key={option.value}
                 onClick={() => handleKeywordTagClick(option.value)}

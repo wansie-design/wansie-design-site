@@ -120,7 +120,7 @@ export default async function Page({ params }: Props) {
           </TagLinkGrid>
         </div>
 
-        {Object.keys(work.credits).length > 0 && (
+        {Object.keys(work.credits).length > 1 && (
           <Credit credits={work.credits} className="mt-9" />
         )}
       </Container>

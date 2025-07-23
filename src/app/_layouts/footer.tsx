@@ -37,7 +37,7 @@ function SecondaryNavLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-export function BottomFooter() {
+export function Footer() {
   return (
     <div className="bg-[#676565] pt-8 pb-7 md:pt-[4.5rem]">
       <Container>

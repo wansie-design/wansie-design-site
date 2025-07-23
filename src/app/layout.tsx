@@ -9,6 +9,7 @@ import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 import { Footer } from "./_layouts/footer";
 import { Header } from "./_layouts/header";
 import { MetaViewportSetter } from "./_layouts/meta-viewport-setter";
+import { OurOtherService } from "./_layouts/our-other-service";
 
 const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -49,7 +50,10 @@ export default function RootLayout({
         <MetaViewportSetter />
         <Header />
         <main>{children}</main>
-        <Footer className="mt-auto" />
+        <div className="mt-auto">
+          <OurOtherService />
+          <Footer />
+        </div>
       </body>
     </html>
   );

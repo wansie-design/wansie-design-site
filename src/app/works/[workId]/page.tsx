@@ -11,11 +11,17 @@ import { ContactBanner } from "@/features/contact-banner";
 import { TagLink } from "@/features/works/tag-link";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
+import { OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 import { Credit } from "./_credit";
 import { RelatedWorks } from "./_related-works";
 import { Placeholder } from "./_ui/placeholder";
 import { TagLinkGrid } from "./_ui/tag-link-grid";
+
+function truncate(text: string, maxLength: number) {
+  if (text.length <= maxLength) return text;
+  return text.slice(0, maxLength) + "...";
+}
 
 interface Props {
   params: Promise<{ workId: string }>;
@@ -27,14 +33,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let work = await getWork(workId);
   work = getWorkResponseSchema.parse(work);
 
+  const title = `${work.siteName} | WANSIE DESIGN`;
+  const description = work.description
+    ? truncate(work.description, 90)
+    : undefined;
+  const ogpImagePath = work.thumbnail ? work.thumbnail.url : OGP_IMAGE_PATH;
+
   return {
-    title: `${work.siteName} | WANSIE DESIGN`,
-    // TODO: description:
+    title,
+    description,
     openGraph: {
       type: "article",
-      title: `${work.siteName} | WANSIE DESIGN`,
-      // TODO: description:
-      // TODO: images:
+      title,
+      description,
+      images: ogpImagePath,
     },
   };
 }

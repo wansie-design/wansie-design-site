@@ -56,7 +56,7 @@
   --z-header: 10;
   --z-dialog-content: 50;
 
-  --side-space: calc(var(--spacing) * 5);
+  --side-space: calc(var(--spacing) * 4);
 
   /* 参考: MUI */
   --animate-slide-in-from-right: slide-in-from-right 225ms

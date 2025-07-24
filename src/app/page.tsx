@@ -2,12 +2,12 @@ import { ContactBanner } from "@/features/contact-banner";
 import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
 
-import { AboutUsSection } from "./_about-us-section/about-us-section";
-import { ClientSection } from "./_client-section/client-section";
-import { HeroSection } from "./_hero-section/hero-section";
-import { NewsSection } from "./_news-section/news-section";
-import { ServiceMenuSection } from "./_service-menu-section/service-menu-section";
-import { WorksSection } from "./_works-section/works-section";
+import { AboutUsSection } from "./_about-us-section";
+import { ClientSection } from "./_client-section";
+import { HeroSection } from "./_hero-section";
+import { NewsSection } from "./_news-section";
+import { ServiceMenuSection } from "./_service-menu-section";
+import { WorksSection } from "./_works-section";
 
 export default async function Home() {
   return (

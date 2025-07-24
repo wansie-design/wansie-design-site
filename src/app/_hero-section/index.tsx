@@ -2,7 +2,7 @@ import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
 
 import { BringPowerToYourBrandsLogo } from "./bring-power-to-your-brands-logo";
-import styles from "./hero-section.module.css";
+import styles from "./index.module.css";
 
 export function HeroSection() {
   return (

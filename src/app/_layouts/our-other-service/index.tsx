@@ -53,11 +53,13 @@ function ImageLinkCard({
             alt=""
             src={imgSrc}
             fill
-            sizes={createImgSizes([
-              ["48rem", `${100 / 2}vw`], // width >= theme(--breakpoint-md)
-              ["40rem", "100vw"], // width >= theme(--breakpoint-sm)
-              "100vw",
-            ])}
+            sizes={createImgSizes({
+              minWidthSizes: {
+                "48rem": "50vw", // width >= theme(--breakpoint-md)
+                "40rem": "100vw", // width >= theme(--breakpoint-sm)
+              },
+              fallback: "100vw",
+            })}
           />
         </div>
       </a>

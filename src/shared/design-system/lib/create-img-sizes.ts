@@ -1,3 +1,8 @@
+export interface CreateImgSizesParams {
+  minWidthSizes: Record<string, string>;
+  fallback: string;
+}
+
 /**
  * `sizes`属性を作成するヘルパー
  *
@@ -5,25 +10,24 @@
  *
  * @example
  * ```ts
- * createImgSizes([["64rem", "33vw"], ["48rem", "50vw"], ["40rem", "100vw"], "100vw"])
+ * createSizes({
+ *   minWidthSizes: {
+ *     "64rem": "33vw",
+ *     "48rem": "50vw",
+ *     "40rem": "100vw",
+ *   },
+ *   fallback: "100vw",
+ * });
+ *
  * // "(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, (min-width: 40rem) 100vw, 100vw"
  * ```
  */
-export function createImgSizes(
-  params: Array<[minWidth: string, size: string] | string>,
-) {
-  if (params.length === 0) return undefined;
+export function createImgSizes(params: CreateImgSizesParams) {
+  const { minWidthSizes, fallback } = params;
 
-  const fallback = params.find((param) => typeof param === "string");
-  if (!fallback) {
-    throw new Error(`Required fallback!`);
-  }
+  const breakpointPart = Object.entries(minWidthSizes)
+    .map(([minWidth, size]) => `(min-width: ${minWidth}) ${size}`)
+    .join(", ");
 
-  const responsiveConfigs = params.filter((param) => Array.isArray(param));
-
-  return (
-    responsiveConfigs
-      .map(([minWidth, size]) => `(min-width: ${minWidth}) ${size}`)
-      .join(", ") + `, ${fallback}`
-  );
+  return `${breakpointPart}, ${fallback}`;
 }

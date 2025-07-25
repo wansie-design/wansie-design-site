@@ -26,12 +26,14 @@ export function WorkCardScrollView({
           key={id}
           {...props}
           className="flex flex-col [&>a]:grow"
-          imageSizes={createImgSizes([
-            ["64rem", `${100 / 3}vw`], // width >= theme(--breakpoint-lg)
-            ["48rem", `${100 / 2}vw`], // width >= theme(--breakpoint-md)
-            ["40rem", "100vw"], // width >= theme(--breakpoint-sm)
-            "100vw",
-          ])}
+          imageSizes={createImgSizes({
+            minWidthSizes: {
+              "64rem": `${100 / 3}vw`, // width >= theme(--breakpoint-lg)
+              "48rem": "50vw", // width >= theme(--breakpoint-md)
+              "40rem": "100vw", // width >= theme(--breakpoint-sm)
+            },
+            fallback: "100vw",
+          })}
         />
       ))}
     </HideScrollbarOnTouchable>

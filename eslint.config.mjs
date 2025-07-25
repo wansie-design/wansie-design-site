@@ -95,8 +95,6 @@ const reactConfig = {
   files: ["src/**/*.{ts,tsx}"],
   ...reactPlugin.configs.flat["jsx-runtime"], // Add this if you are using React 17+
   rules: {
-    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/react-in-jsx-scope.md
-    "react/react-in-jsx-scope": "off",
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/button-has-type.md
     "react/button-has-type": "error",
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-no-useless-fragment.md
@@ -105,8 +103,8 @@ const reactConfig = {
     "react/jsx-curly-brace-presence": "error",
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-boolean-value.md
     "react/jsx-boolean-value": "error",
-    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/prop-types.md
-    "react/prop-types": "off",
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/destructuring-assignment.md
+    "react/destructuring-assignment": ["error", "always"],
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-fragments.md
     "react/jsx-fragments": "error",
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/self-closing-comp.md

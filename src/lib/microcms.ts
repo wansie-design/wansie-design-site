@@ -6,8 +6,8 @@ import { type $ZodType } from "zod/v4/core";
 // 5. microcms-js-sdkのインストール
 
 export const client = createClient({
-  serviceDomain: z.string().parse(process.env.MICROCMS_SERVICE_DOMAIN),
-  apiKey: z.string().parse(process.env.MICROCMS_API_KEY),
+  serviceDomain: z.string().min(1).parse(process.env.MICROCMS_SERVICE_DOMAIN),
+  apiKey: z.string().min(1).parse(process.env.MICROCMS_API_KEY),
 });
 
 /**

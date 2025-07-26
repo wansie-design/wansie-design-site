@@ -29,7 +29,7 @@ export function TagToggleGroup({
     >
       <label
         id={id}
-        className="sr-only inline-block shrink-0 basis-28 -translate-y-px font-bold sm:not-sr-only"
+        className="sr-only inline-block shrink-0 basis-[100px] -translate-y-px font-bold sm:not-sr-only"
       >
         {label}
       </label>

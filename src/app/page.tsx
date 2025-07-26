@@ -15,7 +15,7 @@ export default async function Home() {
       <HeroSection />
       <Container
         className={join(
-          "pt-10 pb-24 md:pt-20 md:pb-48",
+          "pt-10 pb-20 md:pt-20 md:pb-40",
           "space-y-12 md:space-y-28",
         )}
       >

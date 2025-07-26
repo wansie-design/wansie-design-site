@@ -41,7 +41,7 @@ export default function Page() {
   return (
     <>
       <PagePrimaryHeading>PRIVACY POLICY</PagePrimaryHeading>
-      <Container className="pt-12 pb-24 md:mb-48 md:pt-24">
+      <Container className="pt-12 pb-20 md:pt-24 md:pb-40">
         <div className="mx-auto max-w-3xl">
           <h2 className="typography-headline-2 mb-8">プライバシーポリシー</h2>
           <Heading3>1. 基本方針</Heading3>

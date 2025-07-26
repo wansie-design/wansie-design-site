@@ -144,7 +144,7 @@ export default async function Page({ params }: Props) {
         />
       )}
 
-      <Container className="mt-20 pb-24 md:mt-40 md:pb-48">
+      <Container className="mt-20 pb-20 md:mt-40 md:pb-40">
         <ContactBanner className="mx-auto" />
       </Container>
     </>

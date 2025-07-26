@@ -6,14 +6,11 @@ import { createQueryString } from "@/shared/create-query-string";
 
 import { HeadingLv1 } from "../_ui/heading";
 import { CategoryHeading } from "./category-heading";
+import { CATEGORY_IDS } from "./models/category-id";
 import {
   WorkCardScrollView,
   type WorkCardScrollViewProps,
 } from "./work-card-scroll-view";
-
-const BRANDING_ID = "branding";
-const ONLINE_COMMERCE_ID = "online-commerce";
-const WEB_COMMUNICATION_ID = "web-communication";
 
 const LIMIT = 3;
 
@@ -49,15 +46,15 @@ export async function WorksSection() {
   ] = await Promise.all([
     getWorks({
       limit: LIMIT,
-      filters: `categories[contains]${BRANDING_ID}`,
+      filters: `categories[contains]${CATEGORY_IDS.BRANDING}`,
     }),
     getWorks({
       limit: LIMIT,
-      filters: `categories[contains]${ONLINE_COMMERCE_ID}`,
+      filters: `categories[contains]${CATEGORY_IDS.ONLINE_COMMERCE}`,
     }),
     getWorks({
       limit: LIMIT,
-      filters: `categories[contains]${WEB_COMMUNICATION_ID}`,
+      filters: `categories[contains]${CATEGORY_IDS.WEB_COMMUNICATION}`,
     }),
   ]);
 
@@ -92,7 +89,7 @@ export async function WorksSection() {
                   ロゴやサイト、グラフィックなど、ブランドの核となる表現を丁寧に設計・制作します。
                 </>
               }
-              viewMoreHref={`/works?category=${BRANDING_ID}`}
+              viewMoreHref={`/works?category=${CATEGORY_IDS.BRANDING}`}
             >
               Branding Design
             </CategoryHeading>
@@ -100,7 +97,7 @@ export async function WorksSection() {
               className="mt-4 md:mt-9"
               items={mapResponseToWorkCardItemsProps(
                 brandingDesignWorksResponse,
-                BRANDING_ID,
+                CATEGORY_IDS.BRANDING,
               )}
             />
           </section>
@@ -116,7 +113,7 @@ export async function WorksSection() {
                   EC立ち上げからCMS開発、運用導線までを設計し、使いやすさと発信力を両立した販売環境を整えます。
                 </>
               }
-              viewMoreHref={`/works?category=${ONLINE_COMMERCE_ID}`}
+              viewMoreHref={`/works?category=${CATEGORY_IDS.ONLINE_COMMERCE}`}
             >
               Online Commerce
             </CategoryHeading>
@@ -124,7 +121,7 @@ export async function WorksSection() {
               className="mt-4 md:mt-9"
               items={mapResponseToWorkCardItemsProps(
                 onlineCommerceWorksResponse,
-                ONLINE_COMMERCE_ID,
+                CATEGORY_IDS.ONLINE_COMMERCE,
               )}
             />
           </section>
@@ -140,7 +137,7 @@ export async function WorksSection() {
                   “誰に、何を、どう届けるか”を整理し、継続的に伝わる仕組みを伴走型で支援しています。
                 </>
               }
-              viewMoreHref={`/works?category=${WEB_COMMUNICATION_ID}`}
+              viewMoreHref={`/works?category=${CATEGORY_IDS.WEB_COMMUNICATION}`}
             >
               Web Communication
             </CategoryHeading>
@@ -148,7 +145,7 @@ export async function WorksSection() {
               className="mt-4 md:mt-9"
               items={mapResponseToWorkCardItemsProps(
                 webCommunicationWorksResponse,
-                WEB_COMMUNICATION_ID,
+                CATEGORY_IDS.WEB_COMMUNICATION,
               )}
             />
           </section>

@@ -23,9 +23,7 @@ export const relatedWorkSchema = automaticGrantFieldsSchema.extend({
     designer: z.string().optional(),
     engineer: z.string().optional(),
   }),
-  get relatedWorks() {
-    return z.array(relatedWorkSchema);
-  },
+  relatedWorks: z.array(z.object({ id: z.string() })),
 });
 
 export type RelatedWork = z.infer<typeof relatedWorkSchema>;

@@ -97,7 +97,7 @@ export default async function Page({
         />
       </div>
 
-      <Container className="pt-20 pb-24 md:pb-48">
+      <Container className="pt-20 pb-20 md:pb-40">
         <ContactBanner className="mx-auto mt-10 md:mt-20" />
       </Container>
     </>

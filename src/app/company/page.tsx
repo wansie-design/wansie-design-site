@@ -71,7 +71,7 @@ export default function Page() {
       >
         COMPANY
       </PagePrimaryHeading>
-      <Container className="pt-14 pb-24 md:pt-28 md:pb-48">
+      <Container className="pt-14 pb-20 md:pt-28 md:pb-40">
         <CompanyInfoList records={companyRecords} className="md:hidden" />
         <div
           className={join(

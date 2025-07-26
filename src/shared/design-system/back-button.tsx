@@ -9,6 +9,7 @@ export function BackButton() {
 
   return (
     <OutlinedButton
+      type="button"
       onClick={() => router.back()}
       alignType="center"
       rightIcon="arrow-right"

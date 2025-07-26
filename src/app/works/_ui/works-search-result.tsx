@@ -81,6 +81,7 @@ export function WorksSearchResult({
       {hasNextPage && (
         <div className="mt-20 flex justify-center">
           <ViewMoreButton
+            type="button"
             rightIcon="arrow-down"
             onClick={handleViewMoreClick}
           />

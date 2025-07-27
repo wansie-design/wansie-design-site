@@ -14,8 +14,7 @@ export type TagLinkProps<T extends ElementType> = ComponentPropsWithAs<
 
 const variantClassNames = {
   keyword: "[transition:filter_200ms] bg-gray-natural hover:brightness-95",
-  category:
-    "transition-colors border border-current bg-white hover:bg-gray-light",
+  category: "transition-colors border bg-white hover:bg-gray-light",
 } as const satisfies Record<TagLinkVariant, string>;
 
 export function TagLink<T extends ElementType>(props: TagLinkProps<T>) {

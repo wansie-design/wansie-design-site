@@ -18,7 +18,8 @@ const secondaryNavItems = [
 function PrimaryNavLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
-      className="inline-flex h-6 items-center text-sm font-bold tracking-[0.05em] text-white underline-offset-4 outline-current hover:underline"
+      className="inline-flex h-8 items-center text-sm font-bold tracking-[0.05em] text-white outline-current transition-colors hover:text-white/70 active:text-white/70"
+      // className="inline-flex h-6 items-center text-sm font-bold tracking-[0.05em] text-white underline-offset-4 outline-current hover:underline"
       href={href}
     >
       {label}
@@ -29,7 +30,8 @@ function PrimaryNavLink({ href, label }: { href: string; label: string }) {
 function SecondaryNavLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
-      className="text-gray-natural inline-flex h-6 items-center text-xs font-medium underline-offset-4 outline-current hover:underline"
+      className="text-gray-natural hover:text-gray-natural/70 active:text-gray-natural/70 inline-flex h-8 items-center text-xs font-medium outline-current transition-colors"
+      // className="text-gray-natural inline-flex h-6 items-center text-xs font-medium underline-offset-4 outline-current hover:underline"
       href={href}
     >
       {label}
@@ -42,10 +44,13 @@ export function Footer() {
     <div className="bg-[#676565] pt-8 pb-7 md:pt-[4.5rem]">
       <Container>
         <div className="sm:flex sm:justify-between lg:items-center">
-          <div className="text-white">
+          <Link
+            href="/"
+            className="text-white outline-current transition-colors hover:text-white/80 active:text-white/80"
+          >
             <p className="text-2xl font-bold md:text-3xl">WANSIE DESIGN</p>
             <p className="mt-1 text-sm">bring power to your brands.</p>
-          </div>
+          </Link>
           <div className="mt-8 flex gap-x-10 sm:mt-0 lg:hidden">
             <ul className="flex flex-col gap-y-1.5">
               {primaryNavItems.map(({ href, label }) => (

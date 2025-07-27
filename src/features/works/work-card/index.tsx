@@ -161,17 +161,17 @@ export function WorkCard(props: WorkCardProps) {
             </div>
           )}
         </div>
-        <p className="group-hover:text-foreground/70 mt-5 leading-[1.4] font-bold tracking-[0.1em] transition-colors lg:text-lg">
+        <p className="group-hover:text-foreground/70 mt-3 leading-[1.4] font-bold tracking-[0.1em] transition-colors lg:text-lg">
           {title}
         </p>
-        <p className="group-hover:text-foreground/70 mt-1.5 text-sm font-bold tracking-[0.1em] transition-colors">
+        <p className="group-hover:text-foreground/70 mt-1 text-sm font-bold tracking-[0.1em] transition-colors">
           {companyName}
         </p>
       </Link>
       {/* HACK: TagContainerの内部実装でinnerWidthが変わる毎にタグ個数判定を再計算させたいが、 */}
       {/* 上手くいかないのでこちらで強制的に再レンダリングさせる */}
       <div
-        className="border-t-foreground mt-5 flex flex-col gap-y-2 border-t pt-3 sm:pt-4"
+        className="border-t-foreground mt-3 flex flex-col gap-y-2 border-t pt-3 sm:pt-4"
         key={innerWidth}
       >
         {isNonEmptyArray(categoryTagLinks) && (

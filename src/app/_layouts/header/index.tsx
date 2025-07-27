@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "@/shared/design-system/container";
+import { join } from "@/shared/design-system/lib/cn";
 
 import { NAV_ITEMS } from "./constants";
 import { HeaderHomeLink } from "./header-home-link";
@@ -24,7 +25,10 @@ export function Header() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-sm font-bold tracking-[0.05em] underline-offset-[6px] hover:underline"
+                    className={join(
+                      "py-2.5 text-sm font-bold tracking-[0.05em] transition-colors",
+                      "hover:text-foreground/70 active:text-foreground/70",
+                    )}
                   >
                     {label}
                   </Link>

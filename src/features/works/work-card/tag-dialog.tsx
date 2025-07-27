@@ -31,7 +31,7 @@ export function TagDialog({
     <Dialog.Root>
       <Dialog.Trigger
         className={cn(
-          "hover:bg-gray-light active:bg-gray-light h-6 cursor-pointer rounded-full px-1.5",
+          "hover:bg-gray-light active:bg-gray-light h-6 cursor-pointer rounded-full px-1.5 transition-colors",
           triggerClassName,
         )}
         aria-label="もっと見る"

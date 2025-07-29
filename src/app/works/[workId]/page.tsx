@@ -3,10 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getWork, getWorks } from "@/api-client/endpoints/work";
-import {
-  getWorkResponseSchema,
-  getWorksResponseSchema,
-} from "@/api-client/models/work";
 import { ContactBanner } from "@/features/contact-banner";
 import { TagLink } from "@/features/works/tag-link";
 import { Container } from "@/shared/design-system/container";
@@ -30,8 +26,8 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { workId } = await params;
 
-  let work = await getWork(workId);
-  work = getWorkResponseSchema.parse(work);
+  const work = await getWork(workId);
+  if (!work) return {};
 
   const title = `${work.siteName} | WANSIE DESIGN`;
   const description = work.description
@@ -52,10 +48,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  let worksResponse = await getWorks();
-  worksResponse = getWorksResponseSchema.parse(worksResponse);
+  const worksResponse = await getWorks();
 
-  return worksResponse.contents.map((work) => ({
+  return worksResponse?.contents.map((work) => ({
     workId: work.id,
   }));
 }

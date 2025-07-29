@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { type ComponentPropsWithRef } from "react";
 
 import { Button } from "@/shared/design-system/button";
 import { cn } from "@/shared/design-system/lib/cn";
+import { createImgSizes } from "@/shared/design-system/lib/create-img-sizes";
 
 import { BringPowerToYourBrandsLogo } from "./bring-power-to-your-brands-logo";
 
@@ -19,10 +21,19 @@ export function ContactBanner({
       {...rest}
     >
       <div className="relative mx-auto aspect-[1.15] w-full lg:mx-0 lg:max-w-[524px]">
-        {/* TODO: 画像を挿入*/}
-        <div className="bg-gray-darkest flex h-full w-full items-center justify-center text-white">
-          画像が入ります
-        </div>
+        <Image
+          className="block w-full object-cover"
+          src="/images/contact-banner-eyecatch@2x.png"
+          alt=""
+          fill
+          sizes={createImgSizes({
+            minWidthSizes: {
+              "64rem": "50vw", // width >= theme(--breakpoint-lg)
+              "48rem": "100vw", // width >= theme(--breakpoint-md)
+            },
+            fallback: "100vw",
+          })}
+        />
       </div>
       <div className="mx-auto mt-6 w-fit px-4 pb-6 text-center lg:px-0 lg:pb-0 lg:text-left">
         <BringPowerToYourBrandsLogo className="h-auto w-full" />

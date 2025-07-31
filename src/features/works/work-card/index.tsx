@@ -1,5 +1,6 @@
 "use client";
 
+import { Ellipsis, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -16,40 +17,35 @@ import { cn, join } from "@/shared/design-system/lib/cn";
 import { remToPx } from "@/shared/design-system/lib/utils";
 
 import { TagLink } from "../tag-link";
-import { TagDialog, type TagDialogProps } from "./tag-dialog";
 import { useInnerWidth } from "./use-inner-width";
-import { isNonEmptyArray } from "./utils";
 
-// ----------------------------------------
+function isNonEmptyArray<T>(array: T[] | undefined): array is [T, ...T[]] {
+  return !!array && array.length > 0;
+}
 
 function castArray<T>(value: T | T[]): T[] {
   return Array.isArray(value) ? value : [value];
 }
 
+// ----------------------------------------
+
 interface TagContainerProps {
-  children: ReactNode;
-  dialogProps: Pick<
-    TagDialogProps,
-    | "dialogTitle"
-    | "categoryTagLinks"
-    | "keywordTagLinks"
-    | "siteName"
-    | "companyName"
-  >;
+  children?: ReactNode;
+  columnGap: `${string}rem`;
 }
 
 // タグがコンテナに収まらない場合に、「...」を表示する
-function TagContainer({ children, dialogProps }: TagContainerProps) {
-  const childrenArray = castArray(children);
-  const columnGap = "0.625rem"; // 10px
+function TagContainer({ children, columnGap }: TagContainerProps) {
+  const childArray = castArray(children);
   const columnGapPx = remToPx(parseFloat(columnGap));
 
   const containerRef = useRef<HTMLDivElement>(null);
   const tagRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const ellipsisRef = useRef<HTMLButtonElement>(null);
 
-  const [visibleTagCount, setVisibleTagCount] = useState(childrenArray.length);
+  const [visibleTagCount, setVisibleTagCount] = useState(childArray.length);
   const [measured, setMeasured] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -58,7 +54,7 @@ function TagContainer({ children, dialogProps }: TagContainerProps) {
     let usedWidth = 0;
     let count = 0;
 
-    for (let i = 0; i < childrenArray.length; i++) {
+    for (let i = 0; i < childArray.length; i++) {
       const tagEl = tagRefs.current[i];
       if (tagEl) {
         const tagWidth = tagEl.offsetWidth + columnGapPx;
@@ -68,7 +64,7 @@ function TagContainer({ children, dialogProps }: TagContainerProps) {
       }
     }
 
-    if (count < childrenArray.length && ellipsisRef.current) {
+    if (count < childArray.length && ellipsisRef.current) {
       const ellipsisWidth = ellipsisRef.current.offsetWidth + columnGapPx;
       while (usedWidth + ellipsisWidth > containerWidth && count > 0) {
         count--;
@@ -79,34 +75,59 @@ function TagContainer({ children, dialogProps }: TagContainerProps) {
 
     setVisibleTagCount(count);
     setMeasured(true);
-  }, [columnGapPx, childrenArray.length]);
+  }, [columnGapPx, childArray.length]);
+
+  const handleToggleClick = () => {
+    setExpanded((prevState) => !prevState);
+  };
 
   return (
     <div
       ref={containerRef}
       className={cn(
-        "invisible flex overflow-hidden whitespace-nowrap *:shrink-0",
-        measured && "visible",
+        "flex *:shrink-0",
+        expanded ? "flex-wrap gap-y-1.5" : "overflow-hidden whitespace-nowrap",
+        measured ? "visible" : "invisible",
       )}
       style={{ columnGap }}
     >
-      {childrenArray.slice(0, visibleTagCount).map((tag, index) =>
-        isValidElement(tag)
-          ? cloneElement(tag, {
-              // @ts-expect-error 解決方法が分からないが一旦これで凌ぐ
-              ref: (el: HTMLSpanElement) => (tagRefs.current[index] = el),
-              key: index,
-            })
-          : null,
-      )}
-      <TagDialog
-        triggerRef={ellipsisRef}
-        {...dialogProps}
-        triggerClassName={join(
-          "invisible",
-          visibleTagCount < childrenArray.length && "visible",
+      {expanded
+        ? children
+        : childArray.slice(0, visibleTagCount).map((tag, index) =>
+            isValidElement(tag)
+              ? cloneElement(tag, {
+                  // @ts-expect-error 解決方法が分からないが一旦これで凌ぐ
+                  ref: (el: HTMLSpanElement) => (tagRefs.current[index] = el),
+                  key: index,
+                })
+              : null,
+          )}
+      <button
+        type="button"
+        className={join(
+          "h-6 cursor-pointer rounded-full px-1.5",
+          "hover:bg-gray-light active:bg-gray-light transition-colors",
+          visibleTagCount < childArray.length ? "visible" : "invisible",
         )}
-      />
+        aria-label={expanded ? "タグの表示を減らす" : "タグの表示を増やす"}
+        ref={ellipsisRef}
+        onClick={handleToggleClick}
+      >
+        {expanded ? (
+          <X
+            size={16}
+            className="pointer-events-none"
+            aria-hidden="true"
+            color="var(--color-gray-darkest)"
+          />
+        ) : (
+          <Ellipsis
+            className="pointer-events-none"
+            aria-hidden="true"
+            color="var(--color-gray-darkest)"
+          />
+        )}
+      </button>
     </div>
   );
 }
@@ -175,32 +196,18 @@ export function WorkCard(props: WorkCardProps) {
         key={innerWidth}
       >
         {isNonEmptyArray(categoryTagLinks) && (
-          <TagContainer
-            dialogProps={{
-              dialogTitle: "CATEGORY",
-              siteName: title,
-              companyName,
-              categoryTagLinks,
-            }}
-          >
-            {categoryTagLinks.map(({ href, label }, index) => (
-              <TagLink as={Link} key={index} href={href} variant="category">
+          <TagContainer columnGap="0.625rem" /* 10px */>
+            {categoryTagLinks.map(({ href, label }) => (
+              <TagLink key={href} href={href} variant="category">
                 {label}
               </TagLink>
             ))}
           </TagContainer>
         )}
         {isNonEmptyArray(keywordTagLinks) && (
-          <TagContainer
-            dialogProps={{
-              dialogTitle: "KEYWORD",
-              siteName: title,
-              companyName,
-              keywordTagLinks,
-            }}
-          >
-            {keywordTagLinks.map(({ href, label }, index) => (
-              <TagLink as={Link} key={index} href={href} variant="keyword">
+          <TagContainer columnGap="0.625rem" /* 10px */>
+            {keywordTagLinks.map(({ href, label }) => (
+              <TagLink key={href} href={href} variant="keyword">
                 {label}
               </TagLink>
             ))}

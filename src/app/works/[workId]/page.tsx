@@ -1,5 +1,4 @@
 import { type Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getWork, getWorks } from "@/api-client/endpoints/work";
@@ -101,7 +100,6 @@ export default async function Page({ params }: Props) {
           >
             {work.categories.map((category) => (
               <TagLink
-                as={Link}
                 href={`/works?category=${category.id}`}
                 key={category.id}
                 variant="category"
@@ -116,7 +114,6 @@ export default async function Page({ params }: Props) {
           >
             {work.keywords.map((keyword) => (
               <TagLink
-                as={Link}
                 href={`/works?keyword=${keyword.id}`}
                 key={keyword.id}
                 variant="keyword"

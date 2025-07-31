@@ -15,9 +15,10 @@ export function WorkCardScrollView({
   return (
     <HideScrollbarOnTouchable
       className={cn(
-        "flex space-x-3 overflow-x-auto pb-3 *:w-[85%] *:shrink-0 md:*:w-[60%]",
+        "grid",
+        "gap-x-3 lg:gap-x-4",
         "-mx-(--side-space) px-(--side-space) md:mx-0 md:px-0",
-        "lg:grid lg:w-auto lg:grid-cols-3 lg:gap-x-4 lg:space-x-0 lg:gap-y-12 lg:overflow-x-visible lg:*:w-auto",
+        "grid-cols-[repeat(3,_85%)] overflow-x-auto md:grid-cols-[repeat(3,_60%)] lg:grid-cols-3 lg:overflow-x-visible",
         className,
       )}
     >
@@ -25,7 +26,7 @@ export function WorkCardScrollView({
         <WorkCard
           key={id}
           {...props}
-          className="flex flex-col [&>a]:grow"
+          className="row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-0"
           imageSizes={createImgSizes({
             minWidthSizes: {
               "64rem": `${100 / 3}vw`, // width >= theme(--breakpoint-lg)

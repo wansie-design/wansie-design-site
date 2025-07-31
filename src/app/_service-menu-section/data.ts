@@ -2,23 +2,19 @@ import { type ServiceCardItem } from "./service-card";
 
 export const serviceItems = [
   {
-    title: "SERVICE",
+    title: "Branding",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
     listItems: ["BRAND LOGO", "Photo Shoot", "IT Consulting"],
-    titleFontSize: "large",
-    titleTracking: "loose",
   },
   {
-    title: "DESIGN",
+    title: "Design",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
     listItems: ["Illustration", "Branding Site", "Service LP"],
-    titleFontSize: "large",
-    titleTracking: "loose",
   },
   {
-    title: "EC PLATFORM",
+    title: "EC Platform",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
     listItems: [
@@ -29,31 +25,23 @@ export const serviceItems = [
       "Q10モール",
       "Amazon",
     ],
-    titleFontSize: "large",
-    titleTracking: "normal",
   },
   {
     title: "CMS",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
     listItems: ["STUDIO", "Wordpress", "microCMS"],
-    titleFontSize: "large",
-    titleTracking: "loose",
   },
   {
-    title: "Development Language",
+    title: "Development",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
     listItems: ["React / Next.js", "Branding Site", "Service LP"],
-    titleFontSize: "medium",
-    titleTracking: "normal",
   },
   {
     title: "Web Communication",
     description:
       "ブランドプロダクト開発のサンプリづくり支援をいたします。ブランドプロダクト開発のサンプリづくり支援をいたします。",
     listItems: ["Mail Magazine", "SNS運用代行", "SEO"],
-    titleFontSize: "medium",
-    titleTracking: "normal",
   },
 ] as const satisfies ServiceCardItem[];

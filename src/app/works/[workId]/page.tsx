@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { getWork, getWorks } from "@/api-client/endpoints/work";
 import { ContactBanner } from "@/features/contact-banner";
+import { TagGroup } from "@/features/works/tag-group";
 import { TagGroupsAlign } from "@/features/works/tag-groups-align";
 import { TagLink } from "@/features/works/tag-link";
 import { Container } from "@/shared/design-system/container";
@@ -12,7 +13,6 @@ import { OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 import { Credit } from "./_credit";
 import { RelatedWorks } from "./_related-works";
-import { TagLinkGrid } from "./_ui/tag-link-grid";
 
 function truncate(text: string, maxLength: number) {
   if (text.length <= maxLength) return text;
@@ -114,9 +114,9 @@ export default async function Page({ params }: Props) {
         <div className="mt-10 flex flex-col gap-y-10 md:mt-20">
           <TagGroupsAlign className="border-t pt-6 md:pt-10">
             {work.categories.length > 0 && (
-              <TagLinkGrid
+              <TagGroup
                 label="CATEGORY"
-                scrollContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
+                tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
               >
                 {work.categories.map((category) => (
                   <TagLink
@@ -127,12 +127,12 @@ export default async function Page({ params }: Props) {
                     {category.name}
                   </TagLink>
                 ))}
-              </TagLinkGrid>
+              </TagGroup>
             )}
             {work.keywords.length > 0 && (
-              <TagLinkGrid
+              <TagGroup
                 label="KEYWORD"
-                scrollContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
+                tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
               >
                 {work.keywords.map((keyword) => (
                   <TagLink
@@ -143,7 +143,7 @@ export default async function Page({ params }: Props) {
                     {keyword.name}
                   </TagLink>
                 ))}
-              </TagLinkGrid>
+              </TagGroup>
             )}
           </TagGroupsAlign>
 

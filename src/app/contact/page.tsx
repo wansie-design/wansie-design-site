@@ -3,10 +3,10 @@ import { type Metadata } from "next";
 import { BackButton } from "@/shared/design-system/back-button";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
+import { TextLink } from "@/shared/design-system/text-link";
 import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 import { ContactForm } from "./_contact-form";
-import { TextAnchor } from "./_ui/text-anchor";
 
 export const metadata: Metadata = {
   title: "CONTACT | WANSIE DESIGN",
@@ -30,17 +30,17 @@ export default function Page() {
             Designへのお問い合わせは、必要事項を入力の上、下記フォームよりお願いいたします。
           </p>
           <p className="typography-body-md md:indent-[0.1em]">
-            <TextAnchor
-              external
+            <TextLink
+              externalIcon
               target="_blank"
               href="https://wansie.tokyo/uniform/"
             >
               Wansie Uniform
-            </TextAnchor>
+            </TextLink>
             や、
-            <TextAnchor external target="_blank" href="https://mid-group.co/">
+            <TextLink externalIcon target="_blank" href="https://mid-group.co/">
               株式会社mid
-            </TextAnchor>
+            </TextLink>
             へのお問い合わせは、お手数ですが各サイトよりお願いいたします。
           </p>
         </div>

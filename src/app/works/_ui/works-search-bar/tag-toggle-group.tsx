@@ -1,7 +1,7 @@
 import { type ReactNode, type RefObject, useId } from "react";
 
 import { HideScrollbarOnTouchable } from "@/shared/design-system/hide-scrollbar-on-touchable";
-import { cn } from "@/shared/design-system/lib/cn";
+import { cn, join } from "@/shared/design-system/lib/cn";
 
 export interface TagToggleGroupProps {
   label: string;
@@ -29,7 +29,10 @@ export function TagToggleGroup({
     >
       <label
         id={id}
-        className="sr-only inline-block shrink-0 basis-[100px] -translate-y-px font-bold sm:not-sr-only"
+        className={join(
+          "inline-block shrink-0 basis-28 -translate-y-px font-bold",
+          "sr-only sm:not-sr-only",
+        )}
       >
         {label}
       </label>

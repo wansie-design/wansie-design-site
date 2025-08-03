@@ -8,8 +8,8 @@ import { type SubmitHandler, useForm } from "react-hook-form";
 import { mockSendContact } from "@/api-client/_mock";
 import { Button } from "@/shared/design-system/button";
 import { cn } from "@/shared/design-system/lib/cn";
+import { TextLink } from "@/shared/design-system/text-link";
 
-import { TextAnchor } from "../_ui/text-anchor";
 import { ErrorAlert } from "./error-alert";
 import {
   FieldDescription,
@@ -252,9 +252,9 @@ export function ContactForm({ className }: { className?: string }) {
         </div>
 
         <p className="typography-body-md mt-8 md:mt-12 md:text-center md:indent-[0.1em]">
-          <TextAnchor href="/privacy-policy" target="_blank">
+          <TextLink href="/privacy-policy" target="_blank">
             プライバシーポリシー
-          </TextAnchor>
+          </TextLink>
           に同意したものとみなされます。
         </p>
 

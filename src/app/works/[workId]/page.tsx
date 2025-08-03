@@ -77,6 +77,7 @@ export default async function Page({ params }: Props) {
       <Container>
         {work.thumbnail && (
           <Image
+            priority
             className="mt-7 block md:mt-14"
             src={work.thumbnail.url}
             alt={`${work.companyName}のサムネイル`}

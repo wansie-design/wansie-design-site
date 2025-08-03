@@ -4,13 +4,13 @@ import { notFound } from "next/navigation";
 
 import { getWork, getWorks } from "@/api-client/endpoints/work";
 import { ContactBanner } from "@/features/contact-banner";
+import { TagGroup } from "@/features/works/tag-group";
 import { TagGroupsAlign } from "@/features/works/tag-groups-align";
 import { TagLink } from "@/features/works/tag-link";
 import { Container } from "@/shared/design-system/container";
 import { TextLink } from "@/shared/design-system/text-link";
 import { OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
-import { TagGroup } from "../_ui/works-search-bar/tag-group";
 import { Credit } from "./_credit";
 import { RelatedWorks } from "./_related-works";
 

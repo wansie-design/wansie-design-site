@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import { TagGroup, type TagGroupProps } from "./tag-group";
+import { TagGroup, type TagGroupProps } from "@/features/works/tag-group";
 
 export type TagToggleGroupProps = Pick<
   TagGroupProps,

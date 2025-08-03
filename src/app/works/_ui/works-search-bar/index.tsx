@@ -58,7 +58,7 @@ export function WorksSearchBar({
 
   // クエリで選択されたカテゴリタグが見えていなければ、
   // それが見える位置までスクロールする
-  const categoryScrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const categoryTagGridRef = useRef<HTMLDivElement | null>(null);
   const categoryTagRefs = useRef<Array<HTMLButtonElement | null>>([]);
   useEffect(() => {
     const selectedCategoryTagEl = categoryTagRefs.current.find(
@@ -66,7 +66,7 @@ export function WorksSearchBar({
     );
 
     scrollIntoViewIfInvisible(
-      categoryScrollContainerRef.current,
+      categoryTagGridRef.current,
       selectedCategoryTagEl,
       remToPx(parseFloat(getCSSVariable("--spacing"))) * 5,
     );
@@ -74,7 +74,7 @@ export function WorksSearchBar({
 
   // クエリで選択されたキーワードタグが見えていなければ、
   // それが見える位置までスクロールする
-  const keywordScrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const keywordTagGridRef = useRef<HTMLDivElement | null>(null);
   const keywordTagRefs = useRef<Array<HTMLButtonElement | null>>([]);
   useEffect(() => {
     const selectedKeywordTagEl = keywordTagRefs.current.find(
@@ -82,7 +82,7 @@ export function WorksSearchBar({
     );
 
     scrollIntoViewIfInvisible(
-      keywordScrollContainerRef.current,
+      keywordTagGridRef.current,
       selectedKeywordTagEl,
       remToPx(parseFloat(getCSSVariable("--spacing"))) * 5,
     );
@@ -95,7 +95,7 @@ export function WorksSearchBar({
           <TagToggleGroup
             label="CATEGORY"
             tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
-            tagGridRef={categoryScrollContainerRef}
+            tagGridRef={categoryTagGridRef}
           >
             {createCategoryOptions(categories).map((option, index) => (
               <TagToggle
@@ -114,7 +114,7 @@ export function WorksSearchBar({
           <TagToggleGroup
             label="KEYWORD"
             tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
-            tagGridRef={keywordScrollContainerRef}
+            tagGridRef={keywordTagGridRef}
           >
             {createKeywordOptions(keywords).map((option, index) => (
               <TagToggle

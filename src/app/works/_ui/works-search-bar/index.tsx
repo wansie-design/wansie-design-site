@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { type Category } from "@/api-client/models/category";
 import { type Keyword } from "@/api-client/models/keyword";
 import { scrollIntoViewIfInvisible } from "@/app/works/_ui/works-search-bar/scroll-into-view-if-invisible";
+import { TagGroupsAlign } from "@/features/works/tag-groups-align";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 import { getCSSVariable, remToPx } from "@/shared/design-system/lib/utils";
@@ -90,12 +91,7 @@ export function WorksSearchBar({
   return (
     <div className={cn("bg-white pt-3 sm:pt-6", className)}>
       <Container>
-        <div
-          className={cn(
-            "space-y-1 sm:space-y-2.5",
-            "border-b-foreground border-b pb-3 sm:pb-6",
-          )}
-        >
+        <TagGroupsAlign className="border-b-foreground border-b pb-3 sm:pb-6">
           <TagToggleGroup
             label="CATEGORY"
             scrollContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
@@ -134,7 +130,7 @@ export function WorksSearchBar({
               </TagToggle>
             ))}
           </TagToggleGroup>
-        </div>
+        </TagGroupsAlign>
       </Container>
     </div>
   );

@@ -94,8 +94,8 @@ export function WorksSearchBar({
         <TagGroupsAlign className="border-b-foreground border-b pb-3 sm:pb-6">
           <TagToggleGroup
             label="CATEGORY"
-            scrollContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
-            scrollContainerRef={categoryScrollContainerRef}
+            tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
+            tagGridRef={categoryScrollContainerRef}
           >
             {createCategoryOptions(categories).map((option, index) => (
               <TagToggle
@@ -113,8 +113,8 @@ export function WorksSearchBar({
           </TagToggleGroup>
           <TagToggleGroup
             label="KEYWORD"
-            scrollContainerClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
-            scrollContainerRef={keywordScrollContainerRef}
+            tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
+            tagGridRef={keywordScrollContainerRef}
           >
             {createKeywordOptions(keywords).map((option, index) => (
               <TagToggle

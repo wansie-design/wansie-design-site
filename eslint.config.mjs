@@ -95,6 +95,8 @@ const reactConfig = {
   files: ["src/**/*.{ts,tsx}"],
   ...reactPlugin.configs.flat["jsx-runtime"], // Add this if you are using React 17+
   rules: {
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/hook-use-state.md
+    "react/hook-use-state": "error",
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/button-has-type.md
     "react/button-has-type": "error",
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-no-useless-fragment.md

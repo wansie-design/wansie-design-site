@@ -15,8 +15,8 @@ export default async function Home() {
       <HeroSection />
       <Container
         className={join(
-          "pt-10 pb-20 md:pt-20 md:pb-40",
-          "space-y-12 md:space-y-28",
+          "flex flex-col pt-10 pb-20 md:pt-20 md:pb-40",
+          "gap-y-12 md:gap-y-28",
         )}
       >
         <AboutUsSection />
@@ -24,7 +24,9 @@ export default async function Home() {
         <ServiceMenuSection />
         <ClientSection />
         <NewsSection />
-        <ContactBanner className="mx-auto" />
+        <div className="flex justify-center">
+          <ContactBanner className="grow" />
+        </div>
       </Container>
     </>
   );

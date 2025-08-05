@@ -78,7 +78,7 @@ export async function WorksSection() {
     <section>
       <HeadingLv1 variant="bordered">WORKS</HeadingLv1>
 
-      <div className="mt-5 space-y-8 md:mt-6 md:space-y-10">
+      <div className="mt-5 flex flex-col gap-y-8 md:mt-6 md:gap-y-10">
         {brandingDesignWorksResponse.totalCount > 0 && (
           <section>
             <CategoryHeading

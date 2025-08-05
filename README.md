@@ -4,7 +4,12 @@ WANSIE DESIGN Webサイトのフロントエンドを担当するリポジトリ
 
 ## パッケージのインストール
 
-リポジトリをクローンしたら、ディレクトリに移動して`npm install`を実行してください。
+リポジトリをクローンしたら、ディレクトリに移動して`pnpm install`を実行してください。
+
+注）
+
+- `pnpm`コマンドがインストールされた状態で実行してください。
+- コマンドのインストール方法は多数あるため、ここでは省略します。
 
 ## Visual Studio Codeのセットアップ
 
@@ -52,17 +57,15 @@ namespace NodeJS {
 
 ## 開発をはじめる
 
-**npm scripts**
-
-- `npm run dev`
+- `pnpm dev`
   - ローカル環境で起動します。
   - ターミナルの記載の通り`http://localhost:3000`にアクセスすると確認できます。
-- `npm run lint:fix`
+- `pnpm lint:fix`
   - ESLintを実行してコードチェックを行います。
   - 自動修正（Autofix）に対応します。
-- `npm run format`
+- `pnpm format`
   - Prettierを実行してコードフォーマットを行います。
-- `npm run storybook`
+- `pnpm storybook`
   - Storybookで作られたコンポーネントカタログを起動します。
 
 **その他のコマンド**

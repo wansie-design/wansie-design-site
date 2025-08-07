@@ -31,6 +31,7 @@
   "devDependencies": {
     "@chromatic-com/storybook": "^4.0.0",
     "@eslint/eslintrc": "^3",
+    "@next/eslint-plugin-next": "^15.4.6",
     "@storybook/addon-a11y": "^9.0.9",
     "@storybook/addon-docs": "^9.0.9",
     "@storybook/addon-onboarding": "^9.0.9",
@@ -48,6 +49,7 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-no-barrel-files": "^1.2.1",
     "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "eslint-plugin-storybook": "^9.0.9",
     "eslint-plugin-unused-imports": "^4.1.4",

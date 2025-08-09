@@ -2,8 +2,8 @@
 
 import { CircleAlert } from "lucide-react";
 
+import { BackToTop } from "@/shared/design-system/back-to-top";
 import { Container } from "@/shared/design-system/container";
-import { OutlinedButton } from "@/shared/design-system/outlined-button";
 
 export default function Error() {
   return (
@@ -22,15 +22,7 @@ export default function Error() {
           </p>
         </div>
         <div className="mt-8 flex items-center">
-          <OutlinedButton
-            alignType="center"
-            as="a"
-            className="w-40"
-            href="/"
-            rightIcon="arrow-right"
-          >
-            トップページへ
-          </OutlinedButton>
+          <BackToTop as="a" />
         </div>
       </div>
     </Container>

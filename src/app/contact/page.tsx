@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 
-import { BackButton } from "@/shared/design-system/back-button";
+import { Back } from "@/shared/design-system/back";
 import { Container } from "@/shared/design-system/container";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
 import { TextLink } from "@/shared/design-system/text-link";
@@ -46,7 +46,7 @@ export default function Page() {
         </div>
         <ContactForm className="mt-14 md:mt-16" />
         <div className="mt-14 flex justify-center md:mt-28">
-          <BackButton />
+          <Back />
         </div>
       </Container>
     </>

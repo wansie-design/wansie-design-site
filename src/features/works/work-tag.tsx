@@ -1,4 +1,4 @@
-import { Hash as HashIcon, Tag as TagIcon } from "lucide-react";
+import { Hash, Tag } from "lucide-react";
 import { type ElementType, type FC } from "react";
 
 import { type ComponentPropsWithAs } from "@/shared/design-system/lib/as-prop";
@@ -7,8 +7,8 @@ import { cn } from "@/shared/design-system/lib/cn";
 type Variant = "keyword" | "category";
 
 const Icons = {
-  category: TagIcon,
-  keyword: HashIcon,
+  category: Tag,
+  keyword: Hash,
 } as const satisfies Record<Variant, FC>;
 
 export type WorkTagProps<T extends ElementType> = ComponentPropsWithAs<

@@ -16,7 +16,7 @@ import {
 import { cn, join } from "@/shared/design-system/lib/cn";
 import { remToPx } from "@/shared/design-system/lib/utils";
 
-import { TagLink } from "../tag-link";
+import { WorkTag } from "../work-tag";
 import { useInnerWidth } from "./use-inner-width";
 
 function isNonEmptyArray<T>(array: T[] | undefined): array is [T, ...T[]] {
@@ -198,18 +198,18 @@ export function WorkCard(props: WorkCardProps) {
         {isNonEmptyArray(categoryTagLinks) && (
           <TagContainer columnGap="0.625rem" /* 10px */>
             {categoryTagLinks.map(({ href, label }) => (
-              <TagLink key={href} href={href} variant="category">
+              <WorkTag key={href} href={href} variant="category">
                 {label}
-              </TagLink>
+              </WorkTag>
             ))}
           </TagContainer>
         )}
         {isNonEmptyArray(keywordTagLinks) && (
           <TagContainer columnGap="0.625rem" /* 10px */>
             {keywordTagLinks.map(({ href, label }) => (
-              <TagLink key={href} href={href} variant="keyword">
+              <WorkTag key={href} href={href} variant="keyword">
                 {label}
-              </TagLink>
+              </WorkTag>
             ))}
           </TagContainer>
         )}

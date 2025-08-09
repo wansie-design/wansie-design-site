@@ -2,7 +2,7 @@ import { type ComponentPropsWithRef } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
 
-export function TagGroupsAlign({
+export function WorkTagGroupsAlign({
   className,
   ...props
 }: ComponentPropsWithRef<"div">) {

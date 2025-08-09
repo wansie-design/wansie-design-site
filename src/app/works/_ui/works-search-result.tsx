@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 
 import { type GetWorksResponse } from "@/api-client/models/work";
-import { ViewMoreButton } from "@/features/works/view-more-button";
+import { ViewMore } from "@/features/works/view-more";
 import { WorkCardGrid } from "@/features/works/work-card-grid";
 import { WorkCardGridItem } from "@/features/works/work-card-grid-item";
 import { createQueryString } from "@/shared/create-query-string";
@@ -80,11 +80,7 @@ export function WorksSearchResult({
 
       {hasNextPage && (
         <div className="mt-20 flex justify-center">
-          <ViewMoreButton
-            type="button"
-            rightIcon="arrow-down"
-            onClick={handleViewMoreClick}
-          />
+          <ViewMore type="button" arrow="down" onClick={handleViewMoreClick} />
         </div>
       )}
     </>

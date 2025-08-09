@@ -1,7 +1,7 @@
 import { format, parseISO } from "date-fns";
 
 import { type getNewsRSSItems } from "@/api-client/endpoints/news";
-import { ViewMoreButton } from "@/features/works/view-more-button";
+import { ViewMore } from "@/features/works/view-more";
 import { cn, join } from "@/shared/design-system/lib/cn";
 
 type SomeRequired<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>;
@@ -65,12 +65,12 @@ export function TopNewsListView({
           ))}
       </ul>
       <div className="mt-6 flex justify-end">
-        <ViewMoreButton
+        <ViewMore
           as="a"
           href={viewMoreHref}
           target="_blank"
           rel="noopener noreferrer"
-          rightIcon="arrow-right"
+          arrow="right"
         />
       </div>
     </div>

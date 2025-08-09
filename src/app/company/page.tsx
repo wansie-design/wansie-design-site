@@ -1,7 +1,7 @@
 import { type Metadata } from "next";
 
 import { ContactBanner } from "@/features/contact-banner";
-import { BackButton } from "@/shared/design-system/back-button";
+import { Back } from "@/shared/design-system/back";
 import { Container } from "@/shared/design-system/container";
 import { cn, join } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
@@ -93,7 +93,7 @@ export default function Page() {
           />
         </div>
         <div className="mt-14 flex justify-center md:mt-28">
-          <BackButton />
+          <Back />
         </div>
         <ContactBanner className="mx-auto mt-20 md:mt-36" />
       </Container>

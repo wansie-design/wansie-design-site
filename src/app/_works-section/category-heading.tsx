@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { type ComponentPropsWithRef, type ReactNode } from "react";
 
-import { ViewMoreButton } from "@/features/works/view-more-button";
+import { ViewMore } from "@/features/works/view-more";
 
 export interface CategoryHeadingProps extends ComponentPropsWithRef<"h3"> {
   description: ReactNode;
@@ -18,8 +18,8 @@ export function CategoryHeading(props: CategoryHeadingProps) {
           <div className="text-xl font-bold sm:text-[1.875rem] md:text-[2.5rem]">
             {children}
           </div>
-          <ViewMoreButton
-            rightIcon="arrow-right"
+          <ViewMore
+            arrow="right"
             as={Link}
             href={viewMoreHref}
             className="sm:hidden"
@@ -30,8 +30,8 @@ export function CategoryHeading(props: CategoryHeadingProps) {
         <p className="typography-body-md sm:max-w-[70%] lg:max-w-full">
           {description}
         </p>
-        <ViewMoreButton
-          rightIcon="arrow-right"
+        <ViewMore
+          arrow="right"
           as={Link}
           href={viewMoreHref}
           className="hidden sm:inline-flex"

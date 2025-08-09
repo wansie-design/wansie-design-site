@@ -2,8 +2,8 @@ import { CircleAlert } from "lucide-react";
 import { type Metadata } from "next";
 import Link from "next/link";
 
+import { BackToTop } from "@/shared/design-system/back-to-top";
 import { Container } from "@/shared/design-system/container";
-import { OutlinedButton } from "@/shared/design-system/outlined-button";
 import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 export const metadata: Metadata = {
@@ -39,15 +39,7 @@ export default function NotFound() {
           </p>
         </div>
         <div className="mt-8 flex items-center">
-          <OutlinedButton
-            as={Link}
-            href="/"
-            alignType="center"
-            className="w-40"
-            rightIcon="arrow-right"
-          >
-            トップページへ
-          </OutlinedButton>
+          <BackToTop as={Link} />
         </div>
       </div>
     </Container>

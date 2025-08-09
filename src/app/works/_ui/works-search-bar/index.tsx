@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { type Category } from "@/api-client/models/category";
 import { type Keyword } from "@/api-client/models/keyword";
 import { scrollIntoViewIfInvisible } from "@/app/works/_ui/works-search-bar/scroll-into-view-if-invisible";
-import { TagGroupsAlign } from "@/features/works/tag-groups-align";
+import { WorkTagGroupsAlign } from "@/features/works/work-tag-groups-align";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 import { getCSSVariable, remToPx } from "@/shared/design-system/lib/utils";
@@ -17,8 +17,8 @@ import {
   createKeywordOptions,
   type WorksSearchBarValues,
 } from "./schema";
-import { TagToggle } from "./tag-toggle";
-import { TagToggleGroup } from "./tag-toggle-group";
+import { WorkTagToggle } from "./work-tag-toggle";
+import { WorkTagToggleGroup } from "./work-tag-toggle-group";
 
 export interface WorksSearchBarProps {
   className?: string;
@@ -91,15 +91,16 @@ export function WorksSearchBar({
   return (
     <div className={cn("bg-white pt-3 sm:pt-6", className)}>
       <Container>
-        <TagGroupsAlign className="border-b-foreground border-b pb-3 sm:pb-6">
-          <TagToggleGroup
+        <WorkTagGroupsAlign className="border-b-foreground border-b pb-3 sm:pb-6">
+          <WorkTagToggleGroup
             label="CATEGORY"
             tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
             tagGridRef={categoryTagGridRef}
           >
             {createCategoryOptions(categories).map((option, index) => (
-              <TagToggle
+              <WorkTagToggle
                 key={option.value}
+                variant="category"
                 onClick={() => handleCategoryTagClick(option.value)}
                 checked={option.value === values.category}
                 data-value={option.value}
@@ -108,17 +109,18 @@ export function WorksSearchBar({
                 }}
               >
                 {option.label}
-              </TagToggle>
+              </WorkTagToggle>
             ))}
-          </TagToggleGroup>
-          <TagToggleGroup
+          </WorkTagToggleGroup>
+          <WorkTagToggleGroup
             label="KEYWORD"
             tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
             tagGridRef={keywordTagGridRef}
           >
             {createKeywordOptions(keywords).map((option, index) => (
-              <TagToggle
+              <WorkTagToggle
                 key={option.value}
+                variant="keyword"
                 onClick={() => handleKeywordTagClick(option.value)}
                 checked={option.value === values.keyword}
                 data-value={option.value}
@@ -127,10 +129,10 @@ export function WorksSearchBar({
                 }}
               >
                 {option.label}
-              </TagToggle>
+              </WorkTagToggle>
             ))}
-          </TagToggleGroup>
-        </TagGroupsAlign>
+          </WorkTagToggleGroup>
+        </WorkTagGroupsAlign>
       </Container>
     </div>
   );

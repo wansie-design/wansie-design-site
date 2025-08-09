@@ -7,7 +7,7 @@ import {
 import { HideScrollbarOnTouchable } from "@/shared/design-system/hide-scrollbar-on-touchable";
 import { cn, join } from "@/shared/design-system/lib/cn";
 
-export interface TagGroupProps extends ComponentPropsWithRef<"div"> {
+export interface WorkTagGroupProps extends ComponentPropsWithRef<"div"> {
   /**
    * @default "div"
    */
@@ -18,7 +18,7 @@ export interface TagGroupProps extends ComponentPropsWithRef<"div"> {
   tagGridRef?: RefObject<HTMLDivElement | null>;
 }
 
-export function TagGroup(props: TagGroupProps) {
+export function WorkTagGroup(props: WorkTagGroupProps) {
   const {
     labelAs: LabelComp = "div",
     labelId,

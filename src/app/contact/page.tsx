@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PagePrimaryHeading>CONTACT</PagePrimaryHeading>
+      <PagePrimaryHeading>Contact</PagePrimaryHeading>
       <Container className="pt-12 pb-24 md:pt-24 md:pb-48">
         <div className="space-y-2 md:space-y-0 md:text-center">
           <p className="typography-body-md md:indent-[0.1em]">

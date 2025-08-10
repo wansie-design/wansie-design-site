@@ -24,7 +24,7 @@ export function PagePrimaryHeading(props: PagePrimaryHeadingProps) {
       }
       className={cn(
         backgroundImgUrls && "relative",
-        "flex h-32 items-center justify-center indent-[0.04em] text-4xl font-bold tracking-[0.04em] text-white md:h-[250px] md:text-[3.25rem]",
+        "flex h-32 items-center justify-center indent-[0.04em] text-4xl font-bold tracking-[0.04em] text-white uppercase md:h-[250px] md:text-[3.25rem]",
         backgroundImgUrls
           ? join("bg-cover bg-center bg-no-repeat", styles.bgImage)
           : "bg-foreground",

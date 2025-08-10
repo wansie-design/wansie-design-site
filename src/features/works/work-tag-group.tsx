@@ -35,7 +35,7 @@ export function WorkTagGroup(props: WorkTagGroupProps) {
       <LabelComp
         id={labelId}
         className={join(
-          "inline-block shrink-0 basis-28 -translate-y-px font-bold",
+          "inline-block shrink-0 basis-28 -translate-y-px font-bold uppercase",
           "sr-only sm:not-sr-only",
         )}
       >

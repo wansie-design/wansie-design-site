@@ -4,7 +4,9 @@ import { BrandLogo } from "./brand-logo";
 export function AboutUsSection() {
   return (
     <section>
-      <HeadingLv1 variant="bordered">ABOUT US</HeadingLv1>
+      <HeadingLv1 variant="bordered" className="uppercase">
+        About us
+      </HeadingLv1>
       <div className="mt-10 flex flex-col items-center lg:mt-2.5 lg:flex-row lg:justify-between lg:gap-x-0">
         <BrandLogo
           aria-hidden="true"

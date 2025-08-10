@@ -26,7 +26,7 @@ export function Header() {
                   <Link
                     href={href}
                     className={join(
-                      "py-2.5 text-sm font-bold tracking-[0.05em] transition-colors",
+                      "py-2.5 text-sm font-bold tracking-[0.05em] uppercase transition-colors",
                       "hover:text-foreground/70 active:text-foreground/70",
                     )}
                   >

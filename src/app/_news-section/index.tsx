@@ -8,8 +8,11 @@ export function NewsSection() {
   return (
     <section className="lg:flex lg:justify-between">
       <AnchorLinkOffsetWrap id={IDS.news}>
-        <HeadingLv1 variant="normal" className="text-center lg:text-left">
-          NEWS
+        <HeadingLv1
+          variant="normal"
+          className="text-center uppercase lg:text-left"
+        >
+          News
         </HeadingLv1>
       </AnchorLinkOffsetWrap>
       {/* HACK: lg:mt-6 はタイトルと水平位置を合わせるため */}

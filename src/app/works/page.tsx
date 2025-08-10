@@ -77,7 +77,7 @@ export default async function Page({
           "@2x": "/images/heading-bg-human-and-clothes@2x.png",
         }}
       >
-        WORKS
+        Works
       </PagePrimaryHeading>
 
       <div className="pt-4 sm:pt-14">

@@ -116,7 +116,7 @@ export default async function Page({ params }: Props) {
           <WorkTagGroupsAlign className="border-t pt-6 md:pt-10">
             {work.categories.length > 0 && (
               <WorkTagGroup
-                label="CATEGORY"
+                label="Category"
                 tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
               >
                 {work.categories.map((category) => (
@@ -132,7 +132,7 @@ export default async function Page({ params }: Props) {
             )}
             {work.keywords.length > 0 && (
               <WorkTagGroup
-                label="KEYWORD"
+                label="Keyword"
                 tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
               >
                 {work.keywords.map((keyword) => (

@@ -35,7 +35,7 @@ export function WorkTag<T extends ElementType>(props: WorkTagProps<T>) {
     <Comp
       data-checked={checked}
       className={cn(
-        "border-foreground inline-flex h-6 min-w-auto cursor-pointer items-center gap-x-1.5 rounded-full border bg-white px-2 text-[0.625rem] font-bold tracking-[0.1em] transition-colors",
+        "border-foreground inline-flex h-6 min-w-auto cursor-pointer items-center gap-x-1.5 rounded-full border bg-white px-2 text-[0.625rem] font-bold tracking-[0.1em] uppercase transition-colors",
         "hover:bg-gray-light active:bg-gray-light",
         "data-[checked=true]:bg-foreground data-[checked=true]:text-white",
         className,

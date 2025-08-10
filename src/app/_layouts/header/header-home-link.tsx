@@ -21,7 +21,9 @@ export function HeaderHomeLink() {
           aria-hidden="true"
           className="[&>g>path]:fill-foreground size-[30px] sm:size-[42px]"
         />
-        <span className="text-xl font-bold sm:text-3xl">WANSIE DESIGN</span>
+        <span className="text-xl font-bold uppercase sm:text-3xl">
+          Wansie design
+        </span>
       </Link>
     </Component>
   );

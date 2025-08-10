@@ -20,7 +20,9 @@ export function RelatedWorks({
       )}
     >
       <Container>
-        <h2 className="typography-headline-2 text-center">RELATED WORKS</h2>
+        <h2 className="typography-headline-2 text-center uppercase">
+          Related works
+        </h2>
         <WorkCardGrid className="mt-8">
           {relatedWorks.map((relatedWork) => (
             <RelatedWorkItem key={relatedWork.id} work={relatedWork} />

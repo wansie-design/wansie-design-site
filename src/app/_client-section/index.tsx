@@ -14,8 +14,11 @@ const clients = [
 export function ClientSection() {
   return (
     <section>
-      <HeadingLv1 variant="normal" className="text-center indent-[0.04em]">
-        CLIENT
+      <HeadingLv1
+        variant="normal"
+        className="text-center indent-[0.04em] uppercase"
+      >
+        Client
       </HeadingLv1>
       <div className="mt-5 grid grid-cols-4 gap-x-5 lg:grid-cols-8">
         {clients.map((client) => (

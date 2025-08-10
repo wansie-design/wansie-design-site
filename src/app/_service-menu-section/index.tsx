@@ -9,7 +9,9 @@ export function ServiceMenuSection() {
   return (
     <section>
       <AnchorLinkOffsetWrap id={IDS.serviceMenu}>
-        <HeadingLv1 variant="bordered">SERVICE MENU</HeadingLv1>
+        <HeadingLv1 variant="bordered" className="uppercase">
+          Service menu
+        </HeadingLv1>
       </AnchorLinkOffsetWrap>
 
       <p className="typography-body-md mt-5">

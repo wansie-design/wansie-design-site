@@ -4,10 +4,10 @@ import { Container } from "@/shared/design-system/container";
 import { IDS } from "@/shared/id";
 
 const primaryNavItems = [
-  { href: "/works", label: "WORKS" },
-  { href: `/#${IDS.serviceMenu}`, label: "SERVICE MENU" },
-  { href: `/#${IDS.news}`, label: "NEWS" },
-  { href: "/contact", label: "CONTACT" },
+  { href: "/works", label: "Works" },
+  { href: `/#${IDS.serviceMenu}`, label: "Service menu" },
+  { href: `/#${IDS.news}`, label: "News" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 const secondaryNavItems = [
@@ -18,8 +18,7 @@ const secondaryNavItems = [
 function PrimaryNavLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
-      className="inline-flex h-8 items-center text-sm font-bold tracking-[0.05em] text-white outline-current transition-colors hover:text-white/70 active:text-white/70"
-      // className="inline-flex h-6 items-center text-sm font-bold tracking-[0.05em] text-white underline-offset-4 outline-current hover:underline"
+      className="inline-flex h-8 items-center text-sm font-bold tracking-[0.05em] text-white uppercase outline-current transition-colors hover:text-white/70 active:text-white/70"
       href={href}
     >
       {label}
@@ -48,7 +47,9 @@ export function Footer() {
             href="/"
             className="text-white outline-current transition-colors hover:text-white/80 active:text-white/80"
           >
-            <p className="text-2xl font-bold md:text-3xl">WANSIE DESIGN</p>
+            <p className="text-2xl font-bold uppercase md:text-3xl">
+              Wansie design
+            </p>
             <p className="mt-1 text-sm">bring power to your brands.</p>
           </Link>
           <div className="mt-8 flex gap-x-10 sm:mt-0 lg:hidden">

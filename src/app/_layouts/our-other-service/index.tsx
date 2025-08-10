@@ -72,8 +72,8 @@ export function OurOtherService() {
   return (
     <div className="bg-foreground py-12 md:py-28">
       <Container>
-        <h2 className="typography-headline-2 text-center text-white">
-          OUR OTHER SERVICE
+        <h2 className="typography-headline-2 text-center text-white uppercase">
+          Our other service
         </h2>
         <div
           className={join(

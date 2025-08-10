@@ -61,7 +61,7 @@ export function MobileDrawer({
                 <li key={href}>
                   <Link
                     href={href}
-                    className="active:bg-gray-natural flex h-12 items-center px-12 text-sm font-bold tracking-[0.05em] transition-colors"
+                    className="active:bg-gray-natural flex h-12 items-center px-12 text-sm font-bold tracking-[0.05em] uppercase transition-colors"
                     onClick={handleLinkClick}
                   >
                     {label}

@@ -69,7 +69,7 @@ export default function Page() {
           "@2x": "/images/heading-bg-foot@2x.png",
         }}
       >
-        COMPANY
+        Company
       </PagePrimaryHeading>
       <Container className="pt-14 pb-20 md:pt-28 md:pb-40">
         <CompanyInfoList records={companyRecords} className="md:hidden" />

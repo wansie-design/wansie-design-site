@@ -93,7 +93,7 @@ export function WorksSearchBar({
       <Container>
         <WorkTagGroupsAlign className="border-b-foreground border-b pb-3 sm:pb-6">
           <WorkTagToggleGroup
-            label="CATEGORY"
+            label="Category"
             tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
             tagGridRef={categoryTagGridRef}
           >
@@ -113,7 +113,7 @@ export function WorksSearchBar({
             ))}
           </WorkTagToggleGroup>
           <WorkTagToggleGroup
-            label="KEYWORD"
+            label="Keyword"
             tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"
             tagGridRef={keywordTagGridRef}
           >

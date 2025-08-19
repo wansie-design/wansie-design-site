@@ -47,8 +47,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export async function generateStaticParams() {
+export async function generateStaticParams(): Promise<
+  Array<{ workId: string }>
+> {
   const worksResponse = await getWorks();
+  if (!worksResponse) return [];
 
   return worksResponse?.contents.map((work) => ({
     workId: work.id,

@@ -46,8 +46,10 @@ export function ContactBanner({
           ブランド構築・WEBサイト制作 <br />
           費用：50万〜 / 1ヶ月〜6ヶ月
         </p>
-
-        <Button as={Link} href="/contact" className="mt-10 w-[280px]">
+        {/* HubSpot疎通確認用の暫定ページに飛ばす */}
+        {/* https://github.com/wansie-design/wansie-design-site/issues/233#issue-3322542093 */}
+        {/* TODO: あとで "/contact" に戻す */}
+        <Button as={Link} href="/contact-test" className="mt-10 w-[280px]">
           ご相談・問い合わせ
         </Button>
       </div>

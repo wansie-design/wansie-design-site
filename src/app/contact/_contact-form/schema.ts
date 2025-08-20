@@ -1,21 +1,30 @@
 import z from "zod/v4";
 
-import { type MockSendContactRequest } from "@/api-client/_mock";
-
 import { type RadioOption } from "./fields";
 
-export const subjectOptions = [
-  { value: "website", label: "WEBサイト制作のご相談" },
-  { value: "renewal", label: "リニューアルのご相談" },
-  { value: "partner", label: "パートナー・業務提携のご相談" },
-  { value: "other", label: "その他のお問い合わせ" },
-] as const satisfies Array<RadioOption<MockSendContactRequest["subject"]>>;
+const REQUIREMENTS_VALUES = ["website", "renewal", "partner", "other"] as const;
+
+type RequirementsValue = (typeof REQUIREMENTS_VALUES)[number];
+
+const REQUIREMENTS_LABELS = {
+  website: "WEBサイト制作のご相談",
+  renewal: "リニューアルのご相談",
+  partner: "パートナー・業務提携のご相談",
+  other: "その他のお問い合わせ",
+} as const satisfies Record<RequirementsValue, string>;
+
+export const REQUIREMENTS_OPTIONS = REQUIREMENTS_VALUES.map((value) => {
+  return {
+    value,
+    label: REQUIREMENTS_LABELS[value],
+  } as const satisfies RadioOption<RequirementsValue>;
+});
 
 export const contactFormSchema = z.object({
   /**
    * 企業・団体名
    */
-  organizationName: z
+  company: z
     .string()
     .trim()
     .min(1, { error: "企業・団体名を入力してください。" })
@@ -23,7 +32,7 @@ export const contactFormSchema = z.object({
   /**
    * 氏名
    */
-  fullName: z
+  firstname: z
     .string()
     .trim()
     .min(1, { error: "氏名を入力してください。" })
@@ -51,7 +60,7 @@ export const contactFormSchema = z.object({
   /**
    * 電話番号
    */
-  tel: z
+  phone: z
     .string()
     .trim()
     .min(1, { error: "電話番号を入力してください。" })
@@ -67,14 +76,13 @@ export const contactFormSchema = z.object({
   /**
    * ご要件
    */
-  subject: z.enum(
-    subjectOptions.map(({ value }) => value),
-    { error: "ご要件を選択してください。" },
-  ),
+  requirements: z.enum(REQUIREMENTS_VALUES, {
+    error: "ご要件を選択してください。",
+  }),
   /**
    * お問い合わせ内容
    */
-  description: z
+  message: z
     .string()
     .trim()
     .min(1, { error: "お問い合わせ内容を入力してください。" })

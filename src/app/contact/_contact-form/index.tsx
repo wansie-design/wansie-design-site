@@ -2,14 +2,18 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { type ComponentPropsWithRef, useState } from "react";
-import { type SubmitHandler, useForm } from "react-hook-form";
+import {
+  type ComponentPropsWithRef,
+  startTransition,
+  useActionState,
+} from "react";
+import { Form as RHFForm, useForm } from "react-hook-form";
 
-import { mockSendContact } from "@/api-client/_mock";
 import { Button } from "@/shared/design-system/button";
 import { cn } from "@/shared/design-system/lib/cn";
 import { TextLink } from "@/shared/design-system/text-link";
 
+import { type FormState, sendContactAction } from "./action";
 import { ErrorAlert } from "./error-alert";
 import {
   FieldDescription,
@@ -22,7 +26,7 @@ import {
 import {
   contactFormSchema,
   type ContactFormValues,
-  subjectOptions,
+  REQUIREMENTS_OPTIONS,
 } from "./schema";
 import {
   Form,
@@ -51,41 +55,43 @@ export function ContactForm({ className }: { className?: string }) {
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
-      organizationName: "",
-      fullName: "",
+      company: "",
+      firstname: "",
       email: "",
-      tel: "",
-      subject: undefined,
-      description: "",
+      phone: "",
+      requirements: undefined,
+      message: "",
     },
   });
 
-  const [submitFailure, setSubmitFailure] = useState(false);
+  const [state, formAction, isPending] = useActionState(
+    async (_: FormState, formData: FormData) => {
+      const state = await sendContactAction(_, formData);
 
-  const onSubmit: SubmitHandler<ContactFormValues> = async (values) => {
-    const result = await mockSendContact(values);
+      if (state === "success") {
+        router.push("/contact/thank-you");
+      }
 
-    if (!result.success) {
-      setSubmitFailure(true);
-      return;
-    }
-
-    router.push("/contact/thank-you");
-  };
+      return state;
+    },
+    "idle",
+  );
 
   return (
     <Form {...form}>
-      <form
+      <RHFForm
         className={className}
-        // TODO: Server Actionsによる送信に変更する
-        // RHFのbeta版 or 自前によるFormDataの紐付け
-        onSubmit={form.handleSubmit(onSubmit)}
+        onSubmit={({ formData }) => {
+          startTransition(() => {
+            formAction(formData);
+          });
+        }}
         noValidate
       >
         <div className="flex flex-col items-center gap-y-8 md:gap-y-12">
           <FormField
             control={form.control}
-            name="organizationName"
+            name="company"
             render={({ field }) => (
               <FormItem className="w-full md:w-auto">
                 <FieldRow>
@@ -111,7 +117,7 @@ export function ContactForm({ className }: { className?: string }) {
 
           <FormField
             control={form.control}
-            name="fullName"
+            name="firstname"
             render={({ field }) => (
               <FormItem className="w-full md:w-auto">
                 <FieldRow>
@@ -163,7 +169,7 @@ export function ContactForm({ className }: { className?: string }) {
 
           <FormField
             control={form.control}
-            name="tel"
+            name="phone"
             render={({ field }) => (
               <FormItem className="w-full md:w-auto">
                 <FieldRow>
@@ -195,7 +201,7 @@ export function ContactForm({ className }: { className?: string }) {
 
           <FormField
             control={form.control}
-            name="subject"
+            name="requirements"
             render={({ field }) => (
               <FormItem className="w-full md:w-auto">
                 <FieldRow className="md:items-start" role="radiogroup">
@@ -205,7 +211,7 @@ export function ContactForm({ className }: { className?: string }) {
                   <FormControl>
                     <RadioGroup
                       className="mt-4 flex flex-col gap-y-3 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-1 md:mt-0 md:w-[520px]"
-                      options={subjectOptions}
+                      options={REQUIREMENTS_OPTIONS}
                       {...field}
                     />
                   </FormControl>
@@ -220,7 +226,7 @@ export function ContactForm({ className }: { className?: string }) {
 
           <FormField
             control={form.control}
-            name="description"
+            name="message"
             render={({ field }) => (
               <FormItem className="w-full md:w-auto">
                 <FieldRow className="md:items-start">
@@ -258,7 +264,7 @@ export function ContactForm({ className }: { className?: string }) {
           に同意したものとみなされます。
         </p>
 
-        {submitFailure && (
+        {state === "error" && (
           <div className="mt-20 flex justify-center">
             <ErrorAlert />
           </div>
@@ -268,12 +274,12 @@ export function ContactForm({ className }: { className?: string }) {
           <Button
             type="submit"
             className="w-full md:w-[360px]"
-            disabled={form.formState.isSubmitting}
+            disabled={isPending}
           >
             送　信
           </Button>
         </div>
-      </form>
+      </RHFForm>
     </Form>
   );
 }

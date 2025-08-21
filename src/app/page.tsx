@@ -9,7 +9,7 @@ import { NewsSection } from "./_news-section";
 import { ServiceMenuSection } from "./_service-menu-section";
 import { WorksSection } from "./_works-section";
 
-export default async function Home() {
+export default function Home() {
   return (
     <>
       <HeroSection />

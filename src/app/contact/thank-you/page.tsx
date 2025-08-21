@@ -1,5 +1,6 @@
 import { MailCheck } from "lucide-react";
 import { type Metadata } from "next";
+import Link from "next/link";
 
 import { BackToTop } from "@/shared/design-system/back-to-top";
 import { Container } from "@/shared/design-system/container";
@@ -35,7 +36,7 @@ export default function Page() {
           </p>
         </div>
         <div className="mt-8 flex items-center">
-          <BackToTop as="a" />
+          <BackToTop as={Link} />
         </div>
       </div>
     </Container>

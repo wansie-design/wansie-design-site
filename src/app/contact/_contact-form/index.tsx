@@ -258,10 +258,10 @@ export function ContactForm({ className }: { className?: string }) {
         </div>
 
         <p className="typography-body-md mt-8 md:mt-12 md:text-center md:indent-[0.1em]">
-          <TextLink href="/privacy-policy" target="_blank">
-            プライバシーポリシー
+          <TextLink href="https://mid-group.jp/news/handling" target="_blank">
+            個人情報の取扱い
           </TextLink>
-          に同意したものとみなされます。
+          に同意する。
         </p>
 
         {state === "error" && (

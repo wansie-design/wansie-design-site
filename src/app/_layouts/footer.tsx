@@ -12,7 +12,7 @@ const primaryNavItems = [
 
 const secondaryNavItems = [
   { href: "/company", label: "会社概要" },
-  { href: "/privacy-policy", label: "プライバシーポリシー" },
+  { href: "https://mid-group.jp/news/privacy", label: "プライバシーポリシー" },
 ] as const;
 
 function PrimaryNavLink({ href, label }: { href: string; label: string }) {

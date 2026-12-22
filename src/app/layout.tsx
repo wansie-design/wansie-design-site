@@ -12,6 +12,7 @@ import {
 import { SmoothScroll } from "@/shared/motion/smooth-scroll";
 
 import { Footer } from "./_layouts/footer";
+import { FooterReveal } from "./_layouts/footer-reveal";
 import { Header } from "./_layouts/header";
 import { MetaViewportSetter } from "./_layouts/meta-viewport-setter";
 
@@ -57,7 +58,9 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <div className="mt-auto">
-          <Footer />
+          <FooterReveal>
+            <Footer />
+          </FooterReveal>
         </div>
       </body>
     </html>

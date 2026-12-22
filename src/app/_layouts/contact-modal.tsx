@@ -7,8 +7,9 @@ import { useEffect, useState } from "react";
 import { CloseIcon } from "@/assets/close-icon";
 
 import { ContactForm } from "../contact/_contact-form";
+import styles from "./contact-modal.module.css";
 
-// 「お問い合わせ」へのリンクを押すと、ページを移動せずに、右からフォームが現れる。
+// 「お問い合わせ」へのリンクを押すと、ページを移動せずに、画面の中央にフォームがパッと浮かんで現れる。
 // リンク（/contact）はそのまま残してあるので、JavaScriptが動かないときや、新しいタブで開くとき、URLを直接開くときは、従来のページが開く。
 export function ContactModal() {
   const pathname = usePathname();
@@ -56,11 +57,11 @@ export function ContactModal() {
         <Dialog.Content
           aria-describedby={undefined}
           data-lenis-prevent
-          className="data-[state=open]:animate-slide-in-from-right fixed top-0 right-0 z-(--z-dialog-content) h-full w-full overflow-y-auto overscroll-contain bg-white md:w-[min(46rem,92vw)]"
+          className={`${styles.panel} fixed top-1/2 left-1/2 z-(--z-dialog-content) max-h-[calc(100svh-1.5rem)] w-[min(46rem,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain bg-white shadow-[0_24px_80px_rgba(0,0,0,0.35)]`}
         >
-          <div className="px-6 pt-5 pb-16 md:px-12 md:pt-8 md:pb-24">
+          <div className="px-6 pt-5 pb-10 md:px-12 md:pt-8 md:pb-14">
             <div className="flex items-start justify-between">
-              <Dialog.Title className="text-5xl leading-none font-medium tracking-[-0.04em] md:text-7xl">
+              <Dialog.Title className="text-4xl leading-none font-medium tracking-[-0.04em] md:text-6xl">
                 Contact
               </Dialog.Title>
               <Dialog.Close

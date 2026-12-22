@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "bradlc.vscode-tailwindcss",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "leizongmin.node-module-intellisense",
+    "wayou.vscode-todo-highlight",
+    "eamodio.gitlens"
+  ]
+}

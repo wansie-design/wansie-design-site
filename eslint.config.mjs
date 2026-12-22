@@ -1,6 +1,13 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
+import prettierConfig from "eslint-config-prettier";
+import noBarrelFiles from "eslint-plugin-no-barrel-files";
+import reactPlugin from "eslint-plugin-react";
+import simpleImportSort from "eslint-plugin-simple-import-sort";
+import storybook from "eslint-plugin-storybook";
+import unusedImports from "eslint-plugin-unused-imports";
+import { dirname } from "path";
+import tseslint from "typescript-eslint";
+import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -9,8 +16,114 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-const eslintConfig = [
+/** @type {import('eslint').Linter.Config[]} */
+const nextConfigs = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
 
-export default eslintConfig;
+/** @type {import('eslint').Linter.Config} */
+const baseConfig = {
+  plugins: {
+    "simple-import-sort": simpleImportSort,
+    "unused-imports": unusedImports,
+  },
+  rules: {
+    // https://eslint.org/docs/latest/rules/dot-notation
+    "dot-notation": "error",
+    // https://eslint.org/docs/latest/rules/prefer-object-has-own
+    "prefer-object-has-own": "error",
+    // https://eslint.org/docs/latest/rules/no-useless-rename
+    "no-useless-rename": "error",
+    // https://eslint.org/docs/latest/rules/no-console
+    "no-console": "warn",
+    // https://github.com/lydell/eslint-plugin-simple-import-sort/?tab=readme-ov-file#usage
+    "simple-import-sort/imports": "error",
+  },
+};
+
+const noBarrelConfig = noBarrelFiles.flat;
+
+/** @type {import('eslint').Linter.Config} */
+const typescriptConfig = {
+  rules: {
+    // https://typescript-eslint.io/rules/array-type/
+    "@typescript-eslint/array-type": ["error", { default: "array-simple" }],
+    // https://typescript-eslint.io/rules/consistent-indexed-object-style
+    "@typescript-eslint/consistent-indexed-object-style": "error",
+    // https://typescript-eslint.io/rules/consistent-type-definitions/
+    "@typescript-eslint/consistent-type-definitions": "error",
+    // https://typescript-eslint.io/rules/consistent-type-imports/
+    "@typescript-eslint/consistent-type-imports": [
+      "error",
+      { fixStyle: "inline-type-imports", prefer: "type-imports" },
+    ],
+    // https://typescript-eslint.io/rules/no-inferrable-types
+    "@typescript-eslint/no-inferrable-types": "error",
+    // https://typescript-eslint.io/rules/no-non-null-assertion/
+    "@typescript-eslint/no-non-null-assertion": "error",
+    // https://github.com/sweepline/eslint-plugin-unused-imports
+    "@typescript-eslint/no-unused-vars": "off",
+    "unused-imports/no-unused-imports": "error",
+    "unused-imports/no-unused-vars": [
+      "warn",
+      {
+        vars: "all",
+        varsIgnorePattern: "^_",
+        args: "after-used",
+        argsIgnorePattern: "^_",
+      },
+    ],
+  },
+};
+
+// https://github.com/import-js/eslint-plugin-import/tree/01c9eb04331d2efa8d63f2d7f4bfec3bc44c94f3?tab=readme-ov-file#config---flat-eslintconfigjs
+/** @type {import('eslint').Linter.Config} */
+const importPluginConfig = {
+  files: ["**/*.{ts,tsx}"],
+  rules: {
+    // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/newline-after-import.md
+    "import/newline-after-import": ["error", { count: 1 }],
+    // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-cycle.md
+    "import/no-cycle": "error",
+    // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-duplicates.md
+    "import/no-duplicates": "error",
+  },
+};
+
+/** @type {import('eslint').Linter.Config} */
+const reactConfig = {
+  files: ["src/**/*.{ts,tsx}"],
+  ...reactPlugin.configs.flat["jsx-runtime"], // Add this if you are using React 17+
+  rules: {
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/button-has-type.md
+    "react/button-has-type": "error",
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-no-useless-fragment.md
+    "react/jsx-no-useless-fragment": ["error", { allowExpressions: true }],
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-curly-brace-presence.md
+    "react/jsx-curly-brace-presence": "error",
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-boolean-value.md
+    "react/jsx-boolean-value": "error",
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/destructuring-assignment.md
+    "react/destructuring-assignment": ["error", "always"],
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-fragments.md
+    "react/jsx-fragments": "error",
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/self-closing-comp.md
+    "react/self-closing-comp": "error",
+    // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/function-component-definition.md
+    "react/function-component-definition": "error",
+  },
+};
+
+// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+const storybookConfig = storybook.configs["flat/recommended"];
+
+export default tseslint.config(
+  ...nextConfigs,
+  prettierConfig,
+  baseConfig,
+  noBarrelConfig,
+  typescriptConfig,
+  importPluginConfig,
+  reactConfig,
+  storybookConfig,
+);

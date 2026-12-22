@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# wansie-design-site
 
-## Getting Started
+WANSIE DESIGN Webサイトのフロントエンドを担当するリポジトリです。
 
-First, run the development server:
+## パッケージのインストール
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+リポジトリをクローンしたら、ディレクトリに移動して`pnpm install`を実行してください。
+
+注）
+
+- `pnpm`コマンドがインストールされた状態で実行してください。
+- コマンドのインストール方法は多数あるため、ここでは省略します。
+
+## Visual Studio Codeのセットアップ
+
+エディタはVisual Studio Codeを推奨します。  
+https://code.visualstudio.com/ からダウンロードしてください。
+
+インストールが完了したら推奨する拡張機能がポップアップされるので、インストールをお願いします。  
+特に重要度が高いのはESLint・Prettier・Tailwind CSSです。
+
+## 環境変数
+
+- 1. `cp .env.example .env.development.local`を実行する
+- 2. 作成された`.env.development.local`の値を埋める
+  - 具体的な値は担当者に確認してください
+
+### 新規追加時にやること
+
+カスタムの環境変数は型ヒントが出ないため、本プロジェクトではグローバルの型定義(`globals.d.ts`)に追加する策を取っています。  
+変数を新しく追加したときは、`globals.d.ts`にも型定義を同様に追加してください。
+
+**.env.example**
+
+```diff
+FOO=
++BAR=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**.env.development.local**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```diff
+FOO=foo
++BAR=bar
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**globals.d.ts**
 
-## Learn More
+```diff
+namespace NodeJS {
+  interface ProcessEnv {
+    FOO: string | undefined;
++    BAR: string | undefined;
+  }
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 開発をはじめる
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `pnpm dev`
+  - ローカル環境で起動します。
+  - ターミナルの記載の通り`http://localhost:3000`にアクセスすると確認できます。
+- `pnpm lint:fix`
+  - ESLintを実行してコードチェックを行います。
+  - 自動修正（Autofix）に対応します。
+- `pnpm format`
+  - Prettierを実行してコードフォーマットを行います。
+- `pnpm storybook`
+  - Storybookで作られたコンポーネントカタログを起動します。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**その他のコマンド**
 
-## Deploy on Vercel
+- `npx tsc --noEmit`
+  - TypeScriptの型チェックを行います。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ドキュメント全般
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[このリポジトリの`docs`ディレクトリ](https://github.com/hasedev0001/wansie-design-site/tree/develop/docs)を参照してください。
+
+## GitHubの設定について
+
+Issue, プルリクエストに関わる設定値は次のようにしています。
+
+- プルリクエストのマージオプション: 3つとも有効（既定）。どれを選んでもOKです。
+- プルリクエストをマージした後の、自動ブランチ削除: ON
+- プルリクエストをマージした後の、関連Issueの自動クローズ: OFF

@@ -1,8 +1,37 @@
+import "../shared/design-system/styles/globals.css";
+
 import type { Metadata } from "next";
-import "./globals.css";
+import { DM_Serif_Text, Noto_Sans_JP } from "next/font/google";
+
+import { join } from "@/shared/design-system/lib/cn";
+import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
+
+import { Footer } from "./_layouts/footer";
+import { Header } from "./_layouts/header";
+import { MetaViewportSetter } from "./_layouts/meta-viewport-setter";
+import { OurOtherService } from "./_layouts/our-other-service";
+
+const notoSansJp = Noto_Sans_JP({
+  variable: "--font-noto-sans-jp",
+  subsets: ["latin"],
+});
+
+const dmSerifText = DM_Serif_Text({
+  variable: "--font-dm-serif-text",
+  weight: "400",
+  subsets: ["latin"],
+  fallback: ["serif"],
+});
 
 export const metadata: Metadata = {
   title: "WANSIE DESIGN",
+  description: DESCRIPTIONS.base,
+  openGraph: {
+    type: "website",
+    title: "WANSIE DESIGN",
+    description: DESCRIPTIONS.base,
+    images: OGP_IMAGE_PATH,
+  },
 };
 
 export default function RootLayout({
@@ -12,7 +41,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body>{children}</body>
+      <body
+        className={join(
+          "flex min-h-dvh flex-col",
+          `${notoSansJp.variable} ${dmSerifText.variable} font-sans`,
+        )}
+      >
+        <MetaViewportSetter />
+        <Header />
+        <main>{children}</main>
+        <div className="mt-auto">
+          <OurOtherService />
+          <Footer />
+        </div>
+      </body>
     </html>
   );
 }

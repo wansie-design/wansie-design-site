@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+:root {
+  --line-height: 1.6;
+}
+
+@theme inline {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem; /* 640px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
+
+  --color-foreground: #333333;
+  --color-gray-darkest: #808080;
+  --color-gray-dark: #b6b6b6;
+  --color-gray-natural: #d9d9d9;
+  --color-gray-light: #f4f4f4;
+  --color-background: #ffffff;
+  --color-error-foreground: #e7000b; /* default red/600 */
+  --color-error-background: #fef2f2; /* default red/50 */
+
+  --font-sans:
+    "Helvetica Neue", Arial, var(--font-noto-sans-jp),
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "sans-serif";
+  --font-dm-serif-text: var(--font-dm-serif-text);
+
+  /* line-heightはすべて1.6に上書き */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: var(--line-height);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: var(--line-height);
+  --text-base: 1rem;
+  --text-base--line-height: var(--line-height);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: var(--line-height);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: var(--line-height);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: var(--line-height);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: var(--line-height);
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: var(--line-height);
+  --text-5xl: 3rem;
+  --text-5xl--line-height: var(--line-height);
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: var(--line-height);
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: var(--line-height);
+  --text-8xl: 6rem;
+  --text-8xl--line-height: var(--line-height);
+  --text-9xl: 8rem;
+  --text-9xl--line-height: var(--line-height);
+
+  --z-header: 10;
+  --z-dialog-content: 50;
+
+  --side-space: calc(var(--spacing) * 4);
+
+  /* 参考: MUI */
+  --animate-slide-in-from-right: slide-in-from-right 225ms
+    cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  @keyframes slide-in-from-right {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  /* 参考: MUI */
+  --animate-slide-out-from-left: slide-out-from-left 195ms
+    cubic-bezier(0, 0, 0.2, 1) forwards;
+  @keyframes slide-out-from-left {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  --animate-fade-in: fade-in 150ms ease-in-out forwards;
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  --animate-fade-out: fade-out 150ms ease-in-out forwards;
+  @keyframes fade-out {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  --animate-zoom-in-95: zoom-in-95 150ms ease-in-out forwards;
+  @keyframes zoom-in-95 {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  --animate-zoom-out-95: zoom-out-95 150ms ease-in-out forwards;
+  @keyframes zoom-out-95 {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+  }
+}
+
+/* レスポンシブでCSS変数を定義するとき、@theme構文では認識されないので */
+/* 通常のCSSの:root構文で記述する。 */
+:root {
+  --height-header: calc(var(--spacing) * 15);
+}
+@media (width >= theme(--breakpoint-sm)) {
+  :root {
+    --height-header: calc(var(--spacing) * 20);
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  line-height: var(--line-height);
+}
+
+@layer base {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus,
+  textarea:focus {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+}
+
+@utility typography-headline-1 {
+  font-size: 1.875rem /* 30px */;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+
+  @media (width >= theme(--breakpoint-sm)) {
+    font-size: 2.25rem /* 36px */;
+  }
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 3.25rem /* 52px */;
+  }
+}
+
+@utility typography-headline-2 {
+  font-size: 1.5rem; /* 24px */
+  font-weight: bold;
+
+  @media (width >= theme(--breakpoint-sm)) {
+    font-size: 1.875rem; /* 30px */
+  }
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 2.5rem; /* 40px */
+  }
+}
+
+@utility typography-body-lg {
+  font-size: 1rem; /* 16px */
+  letter-spacing: 0.1em;
+}
+
+@utility typography-body-md {
+  font-size: 0.875rem; /* 14px */
+  letter-spacing: 0.1em;
+}
+
+@utility typography-body-sm {
+  font-size: 0.75rem; /* 12px */
+  letter-spacing: 0.1em;
+}
+
+@utility palt {
+  font-feature-settings: "palt" 1;
+}
+
+@utility scroll-hidden {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+}

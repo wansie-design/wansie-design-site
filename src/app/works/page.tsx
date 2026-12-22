@@ -9,7 +9,7 @@ import { ContactBanner } from "@/features/contact-banner";
 import { buildFilters } from "@/lib/microcms";
 import { type SearchParamsProp } from "@/lib/next-js";
 import { Container } from "@/shared/design-system/container";
-import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
+import { GridBackdrop } from "@/shared/design-system/grid-backdrop";
 import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 import { defaultQuery, parseQuery } from "./_query/query-schema";
@@ -70,17 +70,20 @@ export default async function Page({
   const hasNextPage = PER_PAGE * page < worksResponse.totalCount;
 
   return (
-    <>
-      <PagePrimaryHeading
-        backgroundImgUrls={{
-          "@1x": "/images/heading-bg-human-and-clothes.png",
-          "@2x": "/images/heading-bg-human-and-clothes@2x.png",
-        }}
-      >
-        Works
-      </PagePrimaryHeading>
+    <div className="relative bg-white">
+      <GridBackdrop />
+      <Container wide className="relative pt-10 md:pt-16">
+        <div className="border-t-foreground border-t pt-3 md:pt-4">
+          <h1 className="m-rise text-[clamp(3.5rem,14vw,14rem)] leading-[0.88] font-medium tracking-[-0.055em]">
+            Works
+          </h1>
+        </div>
+        <p className="typography-body-md mt-6 max-w-[34rem] md:mt-8">
+          ブランドやサービスの立ち上げ・発信を支えた、制作実績の一部です。
+        </p>
+      </Container>
 
-      <div className="pt-4 sm:pt-14">
+      <div className="relative">
         <Suspense>
           <WorksSearchBar
             categories={categoriesResponse.contents}
@@ -97,9 +100,9 @@ export default async function Page({
         />
       </div>
 
-      <Container className="pt-20 pb-20 md:pb-40">
-        <ContactBanner className="mx-auto mt-10 md:mt-20" />
+      <Container wide className="relative pt-24 pb-20 md:pt-40 md:pb-32">
+        <ContactBanner />
       </Container>
-    </>
+    </div>
   );
 }

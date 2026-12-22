@@ -8,51 +8,92 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   fill: currentColor;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 主な線：ふだんは細く、触れると濃くなる */
+/* 主な線：ふだんは細く、触れると太くなる */
 .main {
   stroke-width: 1;
   transition: stroke-width 0.3s ease;
 }
 
-.node:hover .main {
-  stroke-width: 2;
-}
-
-.node rect:first-of-type {
-  transition: transform 0.3s ease;
+.square {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   transform-box: fill-box;
   transform-origin: center;
 }
 
-.node:hover rect:first-of-type {
-  transform: scale(1.6);
+/* 輪の上の目印：ふだんは見えない。触れると、中央から外へ順に灯る */
+.dot {
+  opacity: 0;
+  transition: opacity 0.3s ease calc(var(--i) * 90ms);
 }
 
-.fan {
-  transform-box: view-box;
-  transform-origin: 300px 230px;
+.ring {
+  transition:
+    stroke-opacity 0.4s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.node,
+.core {
+  cursor: default;
+}
+
+.node {
+  transition: opacity 0.35s ease;
+}
+
+/* 主なノードに触れたとき */
+.node:hover .main {
+  stroke-width: 2.2;
+}
+
+.node:hover .square {
+  transform: scale(1.8);
+}
+
+.node:hover .dot {
+  opacity: 1;
+}
+
+.node:hover .label {
+  transform: translateX(4px);
+}
+
+.node:has(text[text-anchor="end"]):hover .label {
+  transform: translateX(-4px);
+}
+
+/* ほかの2本は、すこし引く */
+.map:has(.node:hover) .node:not(:hover) {
+  opacity: 0.3;
+}
+
+.map:has(.node:hover) .ring {
+  stroke-opacity: 0.35;
+}
+
+/* 中央に触れたとき：輪が、外へ順に広がる。主な3本は、そろって太くなる */
+.map:has(.core:hover) .ring {
+  transform: scale(1.06);
+  stroke-opacity: 0.4;
+}
+
+.map:has(.core:hover) .main {
+  stroke-width: 1.6;
+}
+
+.map:has(.core:hover) .dot {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* ゆっくり、ほんの少し揺れる */
-  .fan {
-    animation: sway 14s ease-in-out infinite alternate;
-  }
-
-  @keyframes sway {
-    from {
-      transform: rotate(-2.5deg);
-    }
-    to {
-      transform: rotate(2.5deg);
-    }
-  }
-
-  /* 画面に入ると、中央から線が伸びる（対応ブラウザのみ） */
+  /* 画面に入ると、輪と線が描かれる（対応ブラウザのみ） */
   @supports (animation-timeline: view()) {
-    .draw line,
+    .ring,
     .main {
       stroke-dasharray: 1;
       animation: extend linear both;

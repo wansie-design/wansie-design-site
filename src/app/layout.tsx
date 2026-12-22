@@ -11,10 +11,11 @@ import {
 } from "@/shared/metadata/constant";
 import { SmoothScroll } from "@/shared/motion/smooth-scroll";
 
+import { ContactModal } from "./_layouts/contact-modal";
 import { Footer } from "./_layouts/footer";
+import { FooterReveal } from "./_layouts/footer-reveal";
 import { Header } from "./_layouts/header";
 import { MetaViewportSetter } from "./_layouts/meta-viewport-setter";
-import { OurOtherService } from "./_layouts/our-other-service";
 
 const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -56,10 +57,12 @@ export default function RootLayout({
         <MetaViewportSetter />
         <SmoothScroll />
         <Header />
+        <ContactModal />
         <main>{children}</main>
         <div className="mt-auto">
-          <OurOtherService />
-          <Footer />
+          <FooterReveal>
+            <Footer />
+          </FooterReveal>
         </div>
       </body>
     </html>

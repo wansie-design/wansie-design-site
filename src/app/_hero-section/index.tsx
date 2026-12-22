@@ -13,9 +13,9 @@ export function HeroSection() {
   return (
     <div
       className={join(
-        "sticky top-(--height-header) overflow-hidden text-white",
+        "sticky top-0 overflow-hidden text-white",
         "min-h-[26rem]",
-        "h-[calc(100svh_-_var(--height-header))]",
+        "h-svh",
       )}
     >
       <div className={join("absolute inset-0", styles.recede)}>
@@ -47,7 +47,7 @@ export function HeroSection() {
         <div
           aria-hidden
           className={join(
-            "pointer-events-none absolute inset-[clamp(0.6rem,1.4vw,1.4rem)]",
+            "pointer-events-none absolute inset-x-[clamp(0.6rem,1.4vw,1.4rem)] top-[calc(var(--height-header)+0.25rem)] bottom-[clamp(0.6rem,1.4vw,1.4rem)]",
             styles.frame,
           )}
         >

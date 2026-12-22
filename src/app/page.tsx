@@ -1,12 +1,11 @@
 import { getWorks } from "@/api-client/endpoints/work";
 import { ContactBanner } from "@/features/contact-banner";
-import { WorksReel } from "@/features/works-reel";
+import { WorksGallery } from "@/features/works-gallery";
 import { Container } from "@/shared/design-system/container";
 import { GridBackdrop } from "@/shared/design-system/grid-backdrop";
 import { join } from "@/shared/design-system/lib/cn";
 
 import { AboutUsSection } from "./_about-us-section";
-import { ClientSection } from "./_client-section";
 import { HeroSection } from "./_hero-section";
 import { NewsSection } from "./_news-section";
 import { ServiceMenuSection } from "./_service-menu-section";
@@ -47,18 +46,17 @@ export default async function Home() {
           <WorksSection />
           <ServiceMenuSection />
         </Container>
-        {/* 実績のリール：中央の四角（ロゴ入り）が全面に広がり、スクロールで映像が進む */}
-        <WorksReel items={reelItems} />
+        {/* 実績のギャラリー：中央の小さな四角（ロゴ入り）が広がり、スクロールに合わせて実績が横に並んで進む */}
+        <WorksGallery items={reelItems} />
         <Container
           wide
           className={join(
-            "flex flex-col pt-24 pb-24 md:pt-36 md:pb-48",
+            "flex flex-col pt-24 pb-10 md:pt-36 md:pb-16",
             // セクション間は大きく空ける（見出しと中身の間は各セクションで小さく保つ）
             "gap-y-20 md:gap-y-36 lg:gap-y-48",
           )}
         >
           <TrustSection />
-          <ClientSection />
           <NewsSection />
           <div className="flex justify-center">
             <ContactBanner className="grow" />

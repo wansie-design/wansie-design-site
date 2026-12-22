@@ -19,7 +19,7 @@ export function HeaderHomeLink() {
       <Link href="/" className="flex items-center gap-x-2">
         <WansieLogo
           aria-hidden="true"
-          className="[&>g>path]:fill-foreground size-[30px] sm:size-[42px]"
+          className="[&>g>path]:fill-foreground size-[30px] sm:size-[42px] group-data-[hero=true]/header:[&>g>path]:fill-white"
         />
         <span className="text-xl font-bold uppercase sm:text-3xl">
           Wansie design

@@ -1,0 +1,56 @@
+/* 既定（動きを減らす設定）：最初から塗りつぶした状態。なぞる線は出さない */
+.outline {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    /* 全体の始まり（MVの白いベールが引き始めるころ）と、かたまりごとのずれ */
+    --start: 0.8s;
+    --d: calc(var(--start) + var(--i) * 0.14s);
+  }
+
+  /* 鉛筆でなぞる細い線：輪郭を、1本ずつ、少しずらして描く。塗りつぶしが追いついたら消える */
+  .outline {
+    display: block;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation:
+      logoTrace 0.55s cubic-bezier(0.45, 0, 0.25, 1)
+        calc(var(--d) + var(--j) * 0.025s) both,
+      logoOutlineOut 0.4s ease-out calc(var(--d) + 1.1s) forwards;
+  }
+
+  /* 塗りつぶし：なぞり終わるころに、じわっと */
+  .fill {
+    animation: logoFillIn 0.6s ease-out calc(var(--d) + 0.65s) both;
+  }
+}
+
+@keyframes logoTrace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logoFillIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logoOutlineOut {
+  to {
+    opacity: 0;
+  }
+}

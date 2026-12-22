@@ -1,15 +1,9 @@
-import { Hash, Tag } from "lucide-react";
-import { type ElementType, type FC } from "react";
+import { type ElementType } from "react";
 
 import { type ComponentPropsWithAs } from "@/shared/design-system/lib/as-prop";
 import { cn } from "@/shared/design-system/lib/cn";
 
 type Variant = "keyword" | "category";
-
-const Icons = {
-  category: Tag,
-  keyword: Hash,
-} as const satisfies Record<Variant, FC>;
 
 export type WorkTagProps<T extends ElementType> = ComponentPropsWithAs<
   T,
@@ -29,20 +23,18 @@ export function WorkTag<T extends ElementType>(props: WorkTagProps<T>) {
     ...rest
   } = props;
 
-  const Icon = Icons[variant];
-
   return (
     <Comp
+      data-variant={variant}
       data-checked={checked}
       className={cn(
-        "border-foreground inline-flex h-6 min-w-auto cursor-pointer items-center gap-x-1.5 rounded-full border bg-white px-2 text-[0.625rem] font-bold tracking-[0.1em] uppercase transition-colors",
-        "hover:bg-gray-light active:bg-gray-light",
+        "border-foreground/40 inline-flex h-7 min-w-auto cursor-pointer items-center border bg-white px-2.5 text-[0.6875rem] font-bold tracking-[0.1em] uppercase transition-colors",
+        "hover:bg-foreground hover:border-foreground active:bg-foreground hover:text-white active:text-white",
         "data-[checked=true]:bg-foreground data-[checked=true]:text-white",
         className,
       )}
       {...rest}
     >
-      <Icon className="size-3 [&>*]:stroke-current" />
       {children}
     </Comp>
   );

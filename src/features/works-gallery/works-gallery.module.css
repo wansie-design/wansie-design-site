@@ -1,0 +1,146 @@
+/* 既定（動きを減らす設定／スクロール連動なし）：固定せず、横にスワイプして見る並び */
+.gallery {
+  position: relative;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vh, 2rem);
+  padding-block: 4rem;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #fff;
+  /* 実績1枚の幅：画面の幅と高さに収まる大きさ（縦横比 16:10） */
+  --w: min(80vw, calc((100svh - var(--height-header) - 18rem) * 1.6), 60rem);
+  --gap: clamp(0.875rem, 2.4vw, 2.25rem);
+}
+
+.logo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: #0a0a0a;
+  pointer-events: none;
+}
+
+.head,
+.foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.track {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0 max(1.25rem, calc(50% - var(--w) / 2));
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.card {
+  flex: 0 0 var(--w);
+  scroll-snap-align: center;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: rgb(255 255 255 / 0.25);
+}
+
+.barFill {
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 3px;
+  background: #fff;
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* 動きを減らさない設定：ページ上で長く固定し、スクロールで実績が横に進む */
+@media (prefers-reduced-motion: no-preference) {
+  .gallery {
+    min-height: calc(100svh + var(--n) * 55svh);
+  }
+
+  .stage {
+    position: sticky;
+    /* 暗い面をヘッダーの下まで広げる（ヘッダーは透明になって重なる） */
+    top: 0;
+    height: 100svh;
+    min-height: 30rem;
+    padding-block: var(--height-header) 0;
+    transform-origin: 50% 100%;
+    will-change: transform;
+    --sq: clamp(9rem, 24vw, 18rem);
+  }
+
+  /* 四角が広がる動きは、スクロール連動に対応しているブラウザだけ（非対応は最初から全面） */
+  @supports (animation-timeline: view()) {
+    .gallery {
+      view-timeline: --gallery block;
+    }
+
+    .stage {
+      animation: galleryExpand cubic-bezier(0.65, 0, 0.35, 1) both;
+      animation-timeline: --gallery;
+      animation-range: contain 0% contain 14%;
+    }
+
+    .logo {
+      display: flex;
+      animation: galleryLogo linear both;
+      animation-timeline: --gallery;
+      animation-range: contain 0% contain 10%;
+    }
+  }
+
+  .track {
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: 0 0 0 calc(50% - var(--w) / 2);
+    will-change: transform;
+  }
+
+  .card {
+    will-change: transform, opacity;
+  }
+
+  .barFill {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes galleryExpand {
+  from {
+    clip-path: inset(calc(50% - var(--sq) / 2) calc(50% - var(--sq) / 2));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes galleryLogo {
+  0%,
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}

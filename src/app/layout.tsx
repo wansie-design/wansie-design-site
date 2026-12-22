@@ -4,7 +4,11 @@ import type { Metadata } from "next";
 import { DM_Serif_Text, Noto_Sans_JP } from "next/font/google";
 
 import { join } from "@/shared/design-system/lib/cn";
-import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
+import {
+  DESCRIPTIONS,
+  OGP_IMAGE_PATH,
+  SITE_URL,
+} from "@/shared/metadata/constant";
 
 import { Footer } from "./_layouts/footer";
 import { Header } from "./_layouts/header";
@@ -24,6 +28,7 @@ const dmSerifText = DM_Serif_Text({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "WANSIE DESIGN",
   description: DESCRIPTIONS.base,
   openGraph: {

@@ -115,6 +115,7 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
 
   return (
     <section
+      data-header-dark
       ref={sectionRef}
       className={styles.gallery}
       style={{ "--n": items.length } as CSSProperties}

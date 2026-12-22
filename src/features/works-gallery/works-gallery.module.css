@@ -78,10 +78,11 @@
 
   .stage {
     position: sticky;
-    top: var(--height-header);
-    height: calc(100svh - var(--height-header));
+    /* 暗い面をヘッダーの下まで広げる（ヘッダーは透明になって重なる） */
+    top: 0;
+    height: 100svh;
     min-height: 30rem;
-    padding-block: 0;
+    padding-block: var(--height-header) 0;
     transform-origin: 50% 100%;
     will-change: transform;
     --sq: clamp(9rem, 24vw, 18rem);

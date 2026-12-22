@@ -4,7 +4,7 @@ export function ErrorAlert() {
   return (
     <div
       role="alert"
-      className="border-l-error-foreground bg-error-background flex w-(--breakpoint-md) items-center gap-x-5 rounded-md border-l-[6px] px-6 py-4"
+      className="border-l-error-foreground bg-error-background flex w-full items-center gap-x-5 border-l-[6px] px-6 py-4"
     >
       <CircleAlert className="text-error-foreground size-7" />
       <p className="typography-body-md text-sm">

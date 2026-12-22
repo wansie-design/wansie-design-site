@@ -68,7 +68,7 @@ export function Footer() {
           className="mt-16 block text-white outline-current transition-colors hover:text-white/80 md:mt-28"
         >
           {/* ヘッダーと同じロゴ（丸いマーク＋WANSIE DESIGN）を大きく */}
-          <p className="flex items-center gap-x-[0.18em] text-[clamp(2.25rem,9vw,11rem)] leading-none font-bold tracking-[-0.03em] uppercase">
+          <p className="flex items-center gap-x-[0.18em] text-[clamp(2rem,10vw,14rem)] leading-none font-bold tracking-[-0.03em] uppercase">
             <WansieLogo
               aria-hidden="true"
               className="size-[0.9em] shrink-0 [&>g>path]:fill-white"
@@ -80,7 +80,7 @@ export function Footer() {
           </p>
         </Link>
 
-        <div className="mt-16 flex items-center gap-x-8 gap-y-5 max-sm:flex-col max-sm:items-start sm:gap-x-12 md:mt-20">
+        <div className="mt-14 flex items-center gap-x-6 gap-y-4 max-sm:flex-col max-sm:items-start sm:gap-x-8 md:mt-16">
           <a
             href="https://studio.design/ja/experts/experts/mid-group"
             target="_blank"
@@ -93,10 +93,10 @@ export function Footer() {
               alt="Studio Experts"
               width={2048}
               height={400}
-              className="h-9 w-auto md:h-10"
+              className="h-6 w-auto md:h-7"
             />
           </a>
-          <div className="relative size-24 shrink-0 overflow-hidden rounded bg-white">
+          <div className="relative size-16 shrink-0 overflow-hidden rounded bg-white">
             <Image
               src="/images/footer/privacy-mark.webp"
               alt="プライバシーマーク（登録番号 10825309）"

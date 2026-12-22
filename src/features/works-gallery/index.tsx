@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, useEffect, useRef } from "react";
 
+import { WansieLogo } from "@/app/_layouts/header/wansie-logo";
 import { Container } from "@/shared/design-system/container";
 
 import styles from "./works-gallery.module.css";
@@ -18,13 +19,15 @@ export interface WorksGalleryItem {
 const pad = (n: number) => String(n).padStart(2, "0");
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
-// 最初と最後に、少し止まる（スクロール全体に対する割合）
+// 最初の小さな四角が広がる区間（スクロール全体に対する割合。CSS の animation-range と揃える）
+const EXPAND_END = 0.14;
+// 広がったあと・最後に、少し止まる
 const HOLD = 0.06;
 // 抜けるとき、画面が小さくなる量（1 → 1 - SHRINK）と、角の丸み(px)
 const SHRINK = 0.08;
 const RADIUS = 28;
 
-// 実績のギャラリー：リールのすぐ後ろで画面に固定され、スクロールで実績が横に進む。
+// 実績のギャラリー：最初は画面中央の小さな四角（ロゴ入り）。広がると画面に固定され、スクロールで実績が横に進む。
 // 中央の実績ほど大きく明るく、両脇は小さく暗く。最後は、画面が少し小さくなりながら次の面へ抜ける。
 // 動きを減らす設定のときは、固定せず、横にスワイプして見る並びにする。
 export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
@@ -57,7 +60,8 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
       const rect = section.getBoundingClientRect();
       const stuckTop = parseFloat(getComputedStyle(stage).top) || 0;
       const travel = rect.height - stage.offsetHeight;
-      target = travel > 0 ? clamp((stuckTop - rect.top) / travel) : 0;
+      const whole = travel > 0 ? clamp((stuckTop - rect.top) / travel) : 0;
+      target = clamp((whole - EXPAND_END) / (1 - EXPAND_END));
       // 固定が終わり、次の面へ抜けていくあいだ（section の下端が画面の下から上がる間）
       const vh = window.innerHeight;
       exit = clamp((vh - rect.bottom) / (vh * 0.6));
@@ -118,6 +122,17 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
       style={{ "--n": items.length } as CSSProperties}
     >
       <div ref={stageRef} className={styles.stage}>
+        {/* 最初に、中央の四角の中にいるロゴ。四角が広がるあいだに消える */}
+        <div aria-hidden className={styles.logo}>
+          <WansieLogo
+            aria-hidden="true"
+            className="size-[clamp(2.25rem,5vw,3.5rem)] [&>g>path]:fill-white"
+          />
+          <span className="text-[clamp(0.9rem,2vw,1.4rem)] font-bold tracking-[0.02em] whitespace-nowrap uppercase">
+            Wansie design
+          </span>
+        </div>
+
         <Container wide className={styles.head}>
           <h2 className="text-2xl font-medium tracking-[0.04em] md:text-3xl">
             Works

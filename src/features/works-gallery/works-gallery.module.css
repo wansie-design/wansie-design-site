@@ -18,6 +18,19 @@
   --gap: clamp(0.875rem, 2.4vw, 2.25rem);
 }
 
+.logo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: #0a0a0a;
+  pointer-events: none;
+}
+
 .head,
 .foot {
   display: flex;
@@ -71,6 +84,27 @@
     padding-block: 0;
     transform-origin: 50% 100%;
     will-change: transform;
+    --sq: clamp(9rem, 24vw, 18rem);
+  }
+
+  /* 四角が広がる動きは、スクロール連動に対応しているブラウザだけ（非対応は最初から全面） */
+  @supports (animation-timeline: view()) {
+    .gallery {
+      view-timeline: --gallery block;
+    }
+
+    .stage {
+      animation: galleryExpand cubic-bezier(0.65, 0, 0.35, 1) both;
+      animation-timeline: --gallery;
+      animation-range: contain 0% contain 14%;
+    }
+
+    .logo {
+      display: flex;
+      animation: galleryLogo linear both;
+      animation-timeline: --gallery;
+      animation-range: contain 0% contain 10%;
+    }
   }
 
   .track {
@@ -86,5 +120,26 @@
 
   .barFill {
     transform: scaleX(0);
+  }
+}
+
+@keyframes galleryExpand {
+  from {
+    clip-path: inset(calc(50% - var(--sq) / 2) calc(50% - var(--sq) / 2));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes galleryLogo {
+  0%,
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
   }
 }

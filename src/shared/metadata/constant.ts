@@ -6,4 +6,4 @@ export const DESCRIPTIONS = {
 
 export const SITE_URL = "https://www.mid-group.design";
 
-export const OGP_IMAGE_PATH = "/public/images/ogp/wansie-design.jpg";
+export const OGP_IMAGE_PATH = "/images/ogp/wansie-design.jpg";

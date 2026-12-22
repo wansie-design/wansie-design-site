@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/shared/design-system/container";
@@ -80,34 +79,7 @@ export function Footer() {
           </p>
         </Link>
 
-        <div className="mt-14 flex items-center gap-x-6 gap-y-4 max-sm:flex-col max-sm:items-start sm:gap-x-8 md:mt-16">
-          <a
-            href="https://studio.design/ja/experts/experts/mid-group"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Studio Experts（外部サイト）"
-            className="block outline-current transition-opacity hover:opacity-70 active:opacity-70"
-          >
-            <Image
-              src="/images/footer/studio-experts-dark.webp"
-              alt="Studio Experts"
-              width={2048}
-              height={400}
-              className="h-6 w-auto md:h-7"
-            />
-          </a>
-          <div className="relative size-16 shrink-0 overflow-hidden rounded bg-white">
-            <Image
-              src="/images/footer/privacy-mark.webp"
-              alt="プライバシーマーク（登録番号 10825309）"
-              width={1200}
-              height={630}
-              className="absolute max-w-none"
-              style={{ width: "230.77%", left: "-65.38%", top: "-11.54%" }}
-            />
-          </div>
-        </div>
-        <p className="mt-10 text-xs text-white/70 md:mt-14">
+        <p className="mt-16 text-xs text-white/70 md:mt-24">
           &copy; mid inc. All rights reserved.
         </p>
       </Container>

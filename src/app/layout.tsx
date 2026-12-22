@@ -9,6 +9,7 @@ import {
   OGP_IMAGE_PATH,
   SITE_URL,
 } from "@/shared/metadata/constant";
+import { SmoothScroll } from "@/shared/motion/smooth-scroll";
 
 import { Footer } from "./_layouts/footer";
 import { Header } from "./_layouts/header";
@@ -53,6 +54,7 @@ export default function RootLayout({
         )}
       >
         <MetaViewportSetter />
+        <SmoothScroll />
         <Header />
         <main>{children}</main>
         <div className="mt-auto">

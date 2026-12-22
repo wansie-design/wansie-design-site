@@ -1,0 +1,72 @@
+.map {
+  overflow: visible;
+  color: #111;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: currentColor;
+}
+
+/* 主な線：ふだんは細く、触れると濃くなる */
+.main {
+  stroke-width: 1;
+  transition: stroke-width 0.3s ease;
+}
+
+.node:hover .main {
+  stroke-width: 2;
+}
+
+.node rect:first-of-type {
+  transition: transform 0.3s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.node:hover rect:first-of-type {
+  transform: scale(1.6);
+}
+
+.fan {
+  transform-box: view-box;
+  transform-origin: 300px 230px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ゆっくり、ほんの少し揺れる */
+  .fan {
+    animation: sway 14s ease-in-out infinite alternate;
+  }
+
+  @keyframes sway {
+    from {
+      transform: rotate(-2.5deg);
+    }
+    to {
+      transform: rotate(2.5deg);
+    }
+  }
+
+  /* 画面に入ると、中央から線が伸びる（対応ブラウザのみ） */
+  @supports (animation-timeline: view()) {
+    .draw line,
+    .main {
+      stroke-dasharray: 1;
+      animation: extend linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+
+    @keyframes extend {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+}

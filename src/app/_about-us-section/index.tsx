@@ -1,19 +1,17 @@
 import { HeadingLv1 } from "../_ui/heading";
-import { BrandLogo } from "./brand-logo";
+import { BrandMap } from "./brand-map";
 
 export function AboutUsSection() {
   return (
     <section>
-      <HeadingLv1 variant="bordered" className="uppercase">
-        About us
-      </HeadingLv1>
+      <HeadingLv1 variant="bordered">About us</HeadingLv1>
       <div className="mt-10 flex flex-col items-center lg:mt-2.5 lg:flex-row lg:justify-between lg:gap-x-0">
-        <BrandLogo
+        <BrandMap
           aria-hidden="true"
-          className="max-w-[460px] lg:order-2 lg:shrink-0"
+          className="w-full max-w-[560px] lg:order-2 lg:shrink-0"
         />
-        <div className="lg:order-1">
-          <p className="mt-7 text-center text-xl tracking-[0.1em] sm:text-2xl lg:mt-0 lg:text-left lg:text-3xl">
+        <div className="m-rise lg:order-1">
+          <p className="mt-7 text-center text-3xl leading-[1.35] font-medium tracking-[0.02em] sm:text-4xl lg:mt-0 lg:text-left lg:text-[2.75rem]">
             ブランドの“らしさ”を届ける、
             <br />
             ワンストップ支援。

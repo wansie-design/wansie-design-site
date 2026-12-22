@@ -2,7 +2,6 @@ import { format, parseISO } from "date-fns";
 
 import { type getNewsRSSItems } from "@/api-client/endpoints/news";
 import { ViewMore } from "@/features/works/view-more";
-import { cn, join } from "@/shared/design-system/lib/cn";
 
 type SomeRequired<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>;
 
@@ -38,33 +37,38 @@ export function TopNewsListView({
   ) as Array<SomeRequired<NewsRSSItem, "guid" | "link" | "isoDate">>;
 
   return (
-    <div className={cn("lg:w-[740px]", className)}>
-      <ul className="divide-foreground border-t-foreground border-b-foreground divide-y border-t border-b">
+    <div className={className}>
+      <ul className="border-t-foreground border-t">
         {validNewsRSSItems
           .slice(0, limit)
           .map(({ guid, link, isoDate, title }) => (
-            <li key={guid}>
+            <li key={guid} className="border-b-foreground/25 border-b">
               <a
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={join(
-                  "flex flex-col gap-y-0.5 py-6",
-                  "sm:hover:bg-gray-light sm:flex-row sm:items-center sm:gap-x-5 sm:gap-y-0 sm:px-5 sm:transition-colors",
-                )}
+                className="group flex flex-col gap-y-1 py-6 outline-current sm:grid sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-x-6 md:py-8 lg:grid-cols-[12rem_1fr_auto]"
               >
                 <time
-                  className="text-sm"
+                  className="text-foreground/60 text-xs tracking-[0.08em] tabular-nums"
                   dateTime={dateFormat(isoDate, "yyyy-MM-dd")}
                 >
                   {dateFormat(isoDate, "yyyy.MM.dd")}
                 </time>
-                <div>{title ?? "-"}</div>
+                <div className="transition-transform duration-500 ease-out group-hover:translate-x-1.5 md:text-lg">
+                  {title ?? "-"}
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="text-foreground/40 group-hover:text-foreground hidden text-sm transition-colors sm:inline"
+                >
+                  ↗
+                </span>
               </a>
             </li>
           ))}
       </ul>
-      <div className="mt-6 flex justify-end">
+      <div className="mt-8 flex justify-end">
         <ViewMore
           as="a"
           href={viewMoreHref}

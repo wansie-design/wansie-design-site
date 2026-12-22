@@ -13,7 +13,7 @@ export function TopNewsList({ className }: { className?: string }) {
     return (
       <div
         className={cn(
-          "typography-body-md border-t-foreground h-60 w-full border-t pt-10 lg:w-[740px]",
+          "typography-body-md border-t-foreground h-60 w-full border-t pt-10",
           className,
         )}
       >
@@ -26,7 +26,7 @@ export function TopNewsList({ className }: { className?: string }) {
     return (
       <div
         className={cn(
-          "typography-body-md border-t-foreground h-60 w-full border-t pt-10 lg:w-[740px]",
+          "typography-body-md border-t-foreground h-60 w-full border-t pt-10",
           className,
         )}
       >

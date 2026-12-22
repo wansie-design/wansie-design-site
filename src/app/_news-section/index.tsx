@@ -6,17 +6,11 @@ import { TopNewsList } from "./top-news-list";
 
 export function NewsSection() {
   return (
-    <section className="lg:flex lg:justify-between">
+    <section>
       <AnchorLinkOffsetWrap id={IDS.news}>
-        <HeadingLv1
-          variant="normal"
-          className="text-center uppercase lg:text-left"
-        >
-          News
-        </HeadingLv1>
+        <HeadingLv1 variant="bordered">News</HeadingLv1>
       </AnchorLinkOffsetWrap>
-      {/* HACK: lg:mt-6 はタイトルと水平位置を合わせるため */}
-      <TopNewsList className="mt-4 sm:mt-6 lg:mt-6 lg:max-w-[740px]" />
+      <TopNewsList className="mt-10 md:mt-16" />
     </section>
   );
 }

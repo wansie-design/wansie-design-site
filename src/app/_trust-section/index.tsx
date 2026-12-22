@@ -1,0 +1,105 @@
+import Image from "next/image";
+import { type ReactNode } from "react";
+
+import { HeadingLv1 } from "../_ui/heading";
+
+const EXPERTS_URL = "https://studio.design/ja/experts/experts/mid-group";
+
+interface TrustItemProps {
+  index: string;
+  caption: string;
+  visual: ReactNode;
+  title: string;
+  children: ReactNode;
+  href?: string;
+  linkLabel?: string;
+}
+
+// 罫線で区切った1列。番号と英語の小見出し → 図 → 見出し → 説明 の順に、静かに並べる。
+function TrustItem({
+  index,
+  caption,
+  visual,
+  title,
+  children,
+  href,
+  linkLabel,
+}: TrustItemProps) {
+  return (
+    <li className="m-rise border-t-foreground border-t pt-4 md:pr-8 lg:pr-12">
+      <div className="flex items-baseline gap-x-3 text-xs tracking-[0.12em] uppercase">
+        <span className="tabular-nums">{index}</span>
+        <span className="text-foreground/60">{caption}</span>
+      </div>
+      <div className="mt-8 flex h-28 items-center md:mt-12 md:h-32">
+        {visual}
+      </div>
+      <h3 className="mt-8 text-xl leading-snug font-medium tracking-[0.02em] md:text-2xl">
+        {title}
+      </h3>
+      <p className="typography-body-md mt-3 max-w-[26rem]">{children}</p>
+      {href && linkLabel ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border-b-foreground mt-6 inline-flex items-center gap-x-2 border-b pb-1 text-sm font-bold tracking-[0.05em] outline-current transition-opacity hover:opacity-60 active:opacity-60"
+        >
+          {linkLabel}
+          <span aria-hidden>↗</span>
+        </a>
+      ) : null}
+    </li>
+  );
+}
+
+// 取得しているマーク・認定・実績を、フッターの小さなロゴとは別に、トップでもきちんと伝える。
+export function TrustSection() {
+  return (
+    <section>
+      <HeadingLv1 variant="bordered">Trust</HeadingLv1>
+      <ul className="mt-10 grid gap-y-14 md:mt-16 md:grid-cols-2 md:gap-x-0">
+        <TrustItem
+          index="01"
+          caption="Partner"
+          visual={
+            <Image
+              src="/images/footer/studio-experts-light.webp"
+              alt="Studio Experts"
+              width={2048}
+              height={400}
+              className="h-auto w-64 max-w-full md:w-72"
+            />
+          }
+          title="Studio 公式の制作パートナー"
+          href={EXPERTS_URL}
+          linkLabel="プロフィールを見る"
+        >
+          ノーコードツール「Studio」の制作パートナー「Studio
+          Experts」に、2026年11月に認定されました。
+        </TrustItem>
+        <TrustItem
+          index="02"
+          caption="Privacy"
+          visual={
+            // 元の画像は余白が広いので、表示のときだけマークの部分を見せる（画像ファイルは加工しない）
+            <div className="relative size-28 shrink-0 overflow-hidden md:size-32">
+              <Image
+                src="/images/footer/privacy-mark.webp"
+                alt="プライバシーマーク（登録番号 10825309）"
+                width={1200}
+                height={630}
+                className="absolute max-w-none"
+                style={{ width: "230.77%", left: "-65.38%", top: "-11.54%" }}
+              />
+            </div>
+          }
+          title="プライバシーマーク取得"
+        >
+          個人情報を適切に取り扱う事業者として、プライバシーマークの付与を受けています。登録番号
+          10825309。
+        </TrustItem>
+      </ul>
+    </section>
+  );
+}

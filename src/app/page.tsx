@@ -8,6 +8,7 @@ import { ClientSection } from "./_client-section";
 import { HeroSection } from "./_hero-section";
 import { NewsSection } from "./_news-section";
 import { ServiceMenuSection } from "./_service-menu-section";
+import { TrustSection } from "./_trust-section";
 import { WorksSection } from "./_works-section";
 
 export default function Home() {
@@ -21,12 +22,23 @@ export default function Home() {
           wide
           className={join(
             "flex flex-col pt-14 pb-24 md:pt-28 md:pb-36",
+            // セクション間は大きく空ける（見出しと中身の間は各セクションで小さく保つ）
             "gap-y-20 md:gap-y-36 lg:gap-y-48",
           )}
         >
           <AboutUsSection />
           <WorksSection />
           <ServiceMenuSection />
+        </Container>
+        <Container
+          wide
+          className={join(
+            "flex flex-col pt-24 pb-24 md:pt-36 md:pb-48",
+            // セクション間は大きく空ける（見出しと中身の間は各セクションで小さく保つ）
+            "gap-y-20 md:gap-y-36 lg:gap-y-48",
+          )}
+        >
+          <TrustSection />
           <ClientSection />
           <NewsSection />
           <div className="flex justify-center">

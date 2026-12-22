@@ -2,6 +2,7 @@ import Image from "next/image";
 import { type ReactNode } from "react";
 
 import { HeadingLv1 } from "../_ui/heading";
+import { CLIENTS } from "./clients";
 
 const EXPERTS_URL = "https://studio.design/ja/experts/experts/mid-group";
 
@@ -33,10 +34,8 @@ function TrustItem({
         <span className="tabular-nums">{index}</span>
         <span className="text-foreground/60">{caption}</span>
       </div>
-      <div className="mt-8 flex h-28 items-center md:mt-12 md:h-32">
-        {visual}
-      </div>
-      <h3 className="mt-8 text-xl leading-snug font-medium tracking-[0.02em] md:text-2xl">
+      <div className="mt-6 flex h-24 items-center md:mt-8">{visual}</div>
+      <h3 className="mt-6 text-lg leading-snug font-medium tracking-[0.02em] md:text-xl">
         {title}
       </h3>
       <p className="typography-body-md mt-3 max-w-[26rem]">{children}</p>
@@ -56,15 +55,12 @@ function TrustItem({
   );
 }
 
-// 取得しているマーク・認定を、トップで簡潔に伝える。
+// 信頼の裏づけを1つにまとめる：取得している認定・マークと、お取引先。
 export function TrustSection() {
   return (
     <section>
       <HeadingLv1 variant="bordered">Trust</HeadingLv1>
-      <p className="typography-body-md mt-6 max-w-[34rem] md:mt-8">
-        安心してご依頼いただくための、2つの裏づけです。
-      </p>
-      <ul className="mt-10 grid gap-y-14 md:mt-16 md:grid-cols-2 md:gap-x-0">
+      <ul className="mt-10 grid gap-y-12 md:mt-14 md:grid-cols-2 md:gap-x-0">
         <TrustItem
           index="01"
           caption="Partner"
@@ -74,7 +70,7 @@ export function TrustSection() {
               alt="Studio Experts"
               width={2048}
               height={400}
-              className="h-auto w-64 max-w-full md:w-72"
+              className="h-auto w-56 max-w-full"
             />
           }
           title="Studio 公式の制作パートナー"
@@ -89,7 +85,7 @@ export function TrustSection() {
           caption="Privacy"
           visual={
             // 元の画像は余白が広いので、表示のときだけマークの部分を見せる（画像ファイルは加工しない）
-            <div className="relative size-28 shrink-0 overflow-hidden md:size-32">
+            <div className="relative size-24 shrink-0 overflow-hidden">
               <Image
                 src="/images/footer/privacy-mark.webp"
                 alt="プライバシーマーク（登録番号 10825309）"
@@ -108,6 +104,26 @@ export function TrustSection() {
           個人情報を適切に取り扱う事業者として、プライバシーマークの付与を受けています。
         </TrustItem>
       </ul>
+
+      {/* お取引先：リンク先がないので、動きは付けず、静かに並べるだけ */}
+      <div className="m-rise border-t-foreground/25 mt-14 border-t pt-4 md:mt-20">
+        <p className="text-foreground/60 text-xs tracking-[0.12em] uppercase">
+          Clients
+        </p>
+        <ul className="mt-6 grid grid-cols-4 gap-x-6 gap-y-5 md:grid-cols-8">
+          {CLIENTS.map((client) => (
+            <li key={client.src}>
+              {/* GIFにImageは使えない */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={client.src}
+                alt={client.alt}
+                className="block w-full object-contain opacity-70 grayscale"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

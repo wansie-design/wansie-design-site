@@ -12,7 +12,7 @@ export function ContactBanner({
   return (
     <div
       className={cn(
-        "m-rise bg-foreground p-6 text-white md:p-12 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:p-16",
+        "m-rise bg-[#050505] p-6 text-white md:p-12 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:p-16",
         className,
       )}
       {...rest}

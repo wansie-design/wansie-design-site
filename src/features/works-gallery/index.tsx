@@ -25,7 +25,6 @@ const EXPAND_END = 0.14;
 const HOLD = 0.06;
 // 抜けるとき、画面が小さくなる量（1 → 1 - SHRINK）と、角の丸み(px)
 const SHRINK = 0.08;
-const RADIUS = 28;
 
 // 実績のギャラリー：最初は画面中央の小さな四角（ロゴ入り）。広がると画面に固定され、スクロールで実績が横に進む。
 // 中央の実績ほど大きく明るく、両脇は小さく暗く。最後は、画面が少し小さくなりながら次の面へ抜ける。
@@ -88,7 +87,6 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
       if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
 
       stage.style.transform = exit > 0 ? `scale(${1 - SHRINK * exit})` : "";
-      stage.style.borderRadius = exit > 0 ? `${exit * RADIUS}px` : "";
 
       raf = visible ? requestAnimationFrame(draw) : 0;
     };

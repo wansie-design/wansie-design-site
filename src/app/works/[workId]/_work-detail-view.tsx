@@ -157,7 +157,7 @@ export function WorkDetailView({ work }: { work: Work }) {
         />
       )}
 
-      <Container wide className="pt-24 pb-20 md:pt-40 md:pb-32">
+      <Container wide className="pt-24 pb-10 md:pt-40 md:pb-16">
         <ContactBanner />
       </Container>
     </div>

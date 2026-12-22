@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Container } from "@/shared/design-system/container";
 import { IDS } from "@/shared/id";
 
+import { WansieLogo } from "./header/wansie-logo";
+
 const primaryNavItems = [
   { href: "/works", label: "Works" },
   { href: `/#${IDS.serviceMenu}`, label: "Service menu" },
@@ -16,10 +18,22 @@ const secondaryNavItems = [
   { href: "https://mid-group.jp/news/privacy", label: "プライバシーポリシー" },
 ] as const;
 
-function PrimaryNavLink({ href, label }: { href: string; label: string }) {
+function NavLink({
+  href,
+  label,
+  secondary,
+}: {
+  href: string;
+  label: string;
+  secondary?: boolean;
+}) {
   return (
     <Link
-      className="inline-flex h-8 items-center text-sm font-bold tracking-[0.05em] text-white uppercase outline-current transition-colors hover:text-white/70 active:text-white/70"
+      className={
+        secondary
+          ? "inline-flex h-8 items-center text-xs font-medium text-white/60 outline-current transition-colors hover:text-white"
+          : "inline-flex h-8 items-center text-xs font-bold tracking-[0.12em] text-white uppercase outline-current transition-colors hover:text-white/60"
+      }
       href={href}
     >
       {label}
@@ -27,62 +41,46 @@ function PrimaryNavLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-function SecondaryNavLink({ href, label }: { href: string; label: string }) {
-  return (
-    <Link
-      className="text-gray-natural hover:text-gray-natural/70 active:text-gray-natural/70 inline-flex h-8 items-center text-xs font-medium outline-current transition-colors"
-      // className="text-gray-natural inline-flex h-6 items-center text-xs font-medium underline-offset-4 outline-current hover:underline"
-      href={href}
-    >
-      {label}
-    </Link>
-  );
-}
-
+// フッター：黒い面に、罫線・小さなナビ・巨大なワードマーク（A24・burocratik を参考にした構成）
 export function Footer() {
   return (
-    <div className="bg-[#676565] pt-8 pb-7 md:pt-[4.5rem]">
-      <Container>
-        <div className="sm:flex sm:justify-between lg:items-center">
-          <Link
-            href="/"
-            className="text-white outline-current transition-colors hover:text-white/80 active:text-white/80"
-          >
-            <p className="text-2xl font-bold uppercase md:text-3xl">
-              Wansie design
-            </p>
-            <p className="mt-1 text-sm">bring power to your brands.</p>
-          </Link>
-          <div className="mt-8 flex gap-x-10 sm:mt-0 lg:hidden">
-            <ul className="flex flex-col gap-y-1.5">
-              {primaryNavItems.map(({ href, label }) => (
-                <li key={href}>
-                  <PrimaryNavLink href={href} label={label} />
-                </li>
-              ))}
-            </ul>
-            <ul className="flex flex-col gap-y-1.5">
-              {secondaryNavItems.map(({ href, label }) => (
-                <li key={href}>
-                  <SecondaryNavLink href={href} label={label} />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ul className="hidden lg:flex lg:items-center lg:gap-x-7">
+    <div className="bg-[#111] pt-16 pb-6 text-white md:pt-24">
+      <Container wide>
+        <div className="m-plus flex flex-col gap-y-2 border-t border-t-white/50 pt-3 sm:flex-row sm:justify-between">
+          <ul className="flex flex-wrap gap-x-6">
             {primaryNavItems.map(({ href, label }) => (
               <li key={href}>
-                <PrimaryNavLink href={href} label={label} />
+                <NavLink href={href} label={label} />
               </li>
             ))}
+          </ul>
+          <ul className="flex flex-wrap gap-x-6">
             {secondaryNavItems.map(({ href, label }) => (
               <li key={href}>
-                <SecondaryNavLink href={href} label={label} />
+                <NavLink href={href} label={label} secondary />
               </li>
             ))}
           </ul>
         </div>
-        <div className="mt-11 flex items-center justify-center gap-x-8 gap-y-5 max-sm:flex-col sm:gap-x-12">
+
+        <Link
+          href="/"
+          className="mt-16 block text-white outline-current transition-colors hover:text-white/80 md:mt-28"
+        >
+          {/* ヘッダーと同じロゴ（丸いマーク＋WANSIE DESIGN）を大きく */}
+          <p className="flex items-center gap-x-[0.18em] text-[clamp(2.25rem,9vw,11rem)] leading-none font-bold tracking-[-0.03em] uppercase">
+            <WansieLogo
+              aria-hidden="true"
+              className="size-[0.9em] shrink-0 [&>g>path]:fill-white"
+            />
+            <span>Wansie design</span>
+          </p>
+          <p className="mt-4 text-sm md:text-base">
+            bring power to your brands.
+          </p>
+        </Link>
+
+        <div className="mt-16 flex items-center gap-x-8 gap-y-5 max-sm:flex-col max-sm:items-start sm:gap-x-12 md:mt-20">
           <a
             href="https://studio.design/ja/experts/experts/mid-group"
             target="_blank"
@@ -109,7 +107,7 @@ export function Footer() {
             />
           </div>
         </div>
-        <p className="mt-8 text-center text-xs text-white">
+        <p className="mt-10 text-xs text-white/70 md:mt-14">
           &copy; mid inc. All rights reserved.
         </p>
       </Container>

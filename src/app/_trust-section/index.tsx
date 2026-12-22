@@ -11,8 +11,10 @@ interface TrustItemProps {
   visual: ReactNode;
   title: string;
   children: ReactNode;
+  points?: string[];
   href?: string;
   linkLabel?: string;
+  linkExternal?: boolean;
 }
 
 // 罫線で区切った1列。番号と英語の小見出し → 図 → 見出し → 説明 の順に、静かに並べる。
@@ -22,8 +24,10 @@ function TrustItem({
   visual,
   title,
   children,
+  points,
   href,
   linkLabel,
+  linkExternal = true,
 }: TrustItemProps) {
   return (
     <li className="m-rise border-t-foreground border-t pt-4 md:pr-8 lg:pr-12">
@@ -38,11 +42,27 @@ function TrustItem({
         {title}
       </h3>
       <p className="typography-body-md mt-3 max-w-[26rem]">{children}</p>
+      {points && points.length > 0 ? (
+        <ul className="border-t-foreground/25 mt-6 max-w-[26rem] border-t text-sm">
+          {points.map((point) => (
+            <li
+              key={point}
+              className="border-b-foreground/25 flex gap-x-3 border-b py-3"
+            >
+              <span aria-hidden className="text-foreground/40">
+                —
+              </span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {href && linkLabel ? (
         <a
           href={href}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(linkExternal
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           className="border-b-foreground mt-6 inline-flex items-center gap-x-2 border-b pb-1 text-sm font-bold tracking-[0.05em] outline-current transition-opacity hover:opacity-60 active:opacity-60"
         >
           {linkLabel}
@@ -58,6 +78,9 @@ export function TrustSection() {
   return (
     <section>
       <HeadingLv1 variant="bordered">Trust</HeadingLv1>
+      <p className="typography-body-md mt-6 max-w-[34rem] md:mt-8">
+        安心してご依頼いただくための、2つの裏づけです。フッターのロゴは、それぞれ次の内容を表しています。
+      </p>
       <ul className="mt-10 grid gap-y-14 md:mt-16 md:grid-cols-2 md:gap-x-0">
         <TrustItem
           index="01"
@@ -72,11 +95,17 @@ export function TrustSection() {
             />
           }
           title="Studio 公式の制作パートナー"
+          points={[
+            "コーディング不要の Studio で、素早く制作",
+            "公開後も、お客様自身で更新しやすい作り",
+            "デザインから公開まで、一貫して対応",
+          ]}
           href={EXPERTS_URL}
           linkLabel="プロフィールを見る"
         >
           ノーコードツール「Studio」の制作パートナー「Studio
-          Experts」に、2026年11月に認定されました。
+          Experts」に、2026年11月に認定されました。Studio
+          を使ったサイトを、デザインから公開まで、安心してお任せいただけます。
         </TrustItem>
         <TrustItem
           index="02"
@@ -95,6 +124,13 @@ export function TrustSection() {
             </div>
           }
           title="プライバシーマーク取得"
+          points={[
+            "お問い合わせでお預かりする個人情報を、適切に管理",
+            "取得した目的の範囲でのみ利用",
+          ]}
+          href="https://mid-group.jp/news/privacy"
+          linkLabel="プライバシーポリシーを見る"
+          linkExternal
         >
           個人情報を適切に取り扱う事業者として、プライバシーマークの付与を受けています。登録番号
           10825309。

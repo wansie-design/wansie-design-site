@@ -84,7 +84,9 @@
     padding-block: 0;
     transform-origin: 50% 100%;
     will-change: transform;
-    --sq: clamp(9rem, 24vw, 18rem);
+    /* 最初の、広がる前の形：横長の楕円 */
+    --sq-x: clamp(14rem, 34vw, 30rem);
+    --sq-y: clamp(8rem, 19vw, 17rem);
   }
 
   /* 四角が広がる動きは、スクロール連動に対応しているブラウザだけ（非対応は最初から全面） */
@@ -125,10 +127,12 @@
 
 @keyframes galleryExpand {
   from {
-    clip-path: inset(calc(50% - var(--sq) / 2) calc(50% - var(--sq) / 2));
+    clip-path: inset(
+      calc(50% - var(--sq-y) / 2) calc(50% - var(--sq-x) / 2) round 999px
+    );
   }
   to {
-    clip-path: inset(0);
+    clip-path: inset(0 round 0);
   }
 }
 

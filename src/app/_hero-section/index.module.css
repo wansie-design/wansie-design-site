@@ -1,15 +1,285 @@
-.bgImage {
-  background-image: url(/images/main-visual-sp.png);
-  background-image: image-set(
-    url(/images/main-visual-sp.png) 1x,
-    url(/images/main-visual-sp@2x.png) 2x
-  );
+/* ---- ローカル確認用（未公開） ---- */
 
-  @media (width >= 40rem /* 640px (--breakpoint-sm) */) {
-    background-image: url(/images/main-visual.png);
-    background-image: image-set(
-      url(/images/main-visual.png) 1x,
-      url(/images/main-visual@2x.png) 2x
-    );
+/* 導入：白い画面に枠線が1辺ずつ描かれ、枠線から内側へ向かって写真に色が広がる。
+   スクロールすると、枠線は描かれた順の逆に、中へ引き込まれるように消える。 */
+.frame {
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.frame i {
+  position: absolute;
+  background: #333;
+}
+
+.frame i:nth-child(1) {
+  inset: 0 0 auto 0;
+  height: 1px;
+  transform-origin: left;
+  animation:
+    drawX 0.5s var(--ease) 0.05s both,
+    lineTone 0.8s ease 0.9s forwards;
+}
+
+.frame i:nth-child(2) {
+  inset: 0 0 0 auto;
+  width: 1px;
+  transform-origin: top;
+  animation:
+    drawY 0.5s var(--ease) 0.25s both,
+    lineTone 0.8s ease 0.9s forwards;
+}
+
+.frame i:nth-child(3) {
+  inset: auto 0 0 0;
+  height: 1px;
+  transform-origin: right;
+  animation:
+    drawX 0.5s var(--ease) 0.45s both,
+    lineTone 0.8s ease 0.9s forwards;
+}
+
+.frame i:nth-child(4) {
+  inset: 0 auto 0 0;
+  width: 1px;
+  transform-origin: bottom;
+  animation:
+    drawY 0.5s var(--ease) 0.65s both,
+    lineTone 0.8s ease 0.9s forwards;
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(#fff, #fff) center / 1px 100% no-repeat,
+    linear-gradient(#fff, #fff) center / 100% 1px no-repeat;
+  animation: fadeIn 0.5s ease-out 1.5s both;
+}
+
+.frame::before {
+  top: -5px;
+  left: -5px;
+}
+
+.frame::after {
+  right: -5px;
+  bottom: -5px;
+}
+
+/* 白いベール：最初は画面全体が白。写真が、白からじわっと色づいていく */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: veilFade 1.1s ease-out 0.7s forwards;
+}
+
+/* 文字・ボタンは、色が広がってから現れる（白い文字が白い背景で見えないため） */
+.content {
+  animation: fadeIn 0.6s ease-out 1.3s both;
+}
+
+/* 分身の枠線：最初は本物の枠にぴったり重なっていて、スクロールで順にずれていく */
+.echoes i {
+  position: absolute;
+  inset: clamp(0.6rem, 1.4vw, 1.4rem);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  animation: fadeIn 0.5s ease-out 1.5s both;
+}
+
+/* スクロールで、枠線が何重にも重なって、順に内側へ小さくなる。早く始まり、ゆっくりなめらかに動く */
+@supports (animation-timeline: scroll()) {
+  .frame,
+  .echoes i {
+    --accel: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+
+  .frame {
+    animation: frameClose var(--accel) forwards;
+    animation-timeline: scroll(root);
+    animation-range: 0 85svh;
+  }
+
+  .echoes i:nth-child(1) {
+    --s: 0.8;
+    animation:
+      fadeIn 0.5s ease-out 1.5s both,
+      echo var(--accel) forwards;
+    animation-timeline: auto, scroll(root);
+    animation-range:
+      normal,
+      0svh 85svh;
+  }
+
+  .echoes i:nth-child(2) {
+    --s: 0.7;
+    animation:
+      fadeIn 0.5s ease-out 1.5s both,
+      echo var(--accel) forwards;
+    animation-timeline: auto, scroll(root);
+    animation-range:
+      normal,
+      5svh 85svh;
+  }
+
+  .echoes i:nth-child(3) {
+    --s: 0.6;
+    animation:
+      fadeIn 0.5s ease-out 1.5s both,
+      echo var(--accel) forwards;
+    animation-timeline: auto, scroll(root);
+    animation-range:
+      normal,
+      10svh 85svh;
+  }
+
+  .echoes i:nth-child(4) {
+    --s: 0.5;
+    animation:
+      fadeIn 0.5s ease-out 1.5s both,
+      echo var(--accel) forwards;
+    animation-timeline: auto, scroll(root);
+    animation-range:
+      normal,
+      15svh 85svh;
+  }
+
+  .echoes i:nth-child(5) {
+    --s: 0.4;
+    animation:
+      fadeIn 0.5s ease-out 1.5s both,
+      echo var(--accel) forwards;
+    animation-timeline: auto, scroll(root);
+    animation-range:
+      normal,
+      20svh 85svh;
+  }
+}
+
+@keyframes echo {
+  to {
+    transform: scale(var(--s));
+  }
+}
+
+/* 写真：枠線に合わせて、枠の中でほんの少し、ゆっくり引いていく（MV自体は縮めず、ヘッダーや端にくっついたまま） */
+@supports (animation-timeline: scroll()) {
+  .drift {
+    transform-origin: 50% 0;
+    animation: drift cubic-bezier(0.45, 0, 0.3, 1) both;
+    animation-timeline: scroll(root);
+    animation-range: 0 85svh;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes frameClose {
+  to {
+    transform: scale(0.88);
+  }
+}
+
+@keyframes lineTone {
+  to {
+    background: rgba(255, 255, 255, 0.6);
+  }
+}
+
+@keyframes veilFade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes drawX {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes drawY {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 背景：少し寄った状態から引いて登場するだけ（ずっと動き続けない） */
+.bgMotion {
+  will-change: transform, filter;
+  transform-origin: 50% 0; /* 上端を基準に拡大して、人物の顔を切らない */
+  animation: bgIntro 1.3s cubic-bezier(0.22, 0.7, 0.2, 1) 0.7s both;
+}
+
+@keyframes bgIntro {
+  from {
+    transform: scale(1.08);
+    filter: blur(22px);
+  }
+  to {
+    transform: scale(1.02);
+    filter: blur(0);
+  }
+}
+
+/* スクロールすると、MVはその場にとどまって少し暗くなり、次のセクションが上に重なってくる。
+   縮めない（ヘッダーや左右の端から離れて見えないように）。対応ブラウザのみ。 */
+@supports (animation-timeline: scroll()) {
+  .recede {
+    animation: recede linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+}
+
+@keyframes recede {
+  to {
+    filter: brightness(0.5);
+  }
+}
+
+/* 動きが苦手な人向けの設定を尊重する */
+@media (prefers-reduced-motion: reduce) {
+  .bgMotion,
+  .recede,
+  .drift,
+  .frame,
+  .frame i,
+  .echoes i,
+  .content,
+  .frame::before,
+  .frame::after {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veil {
+    display: none;
+  }
+
+  .frame i {
+    background: rgba(255, 255, 255, 0.6);
   }
 }

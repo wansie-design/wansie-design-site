@@ -4,6 +4,33 @@ import { type ReactNode } from "react";
 import { HeadingLv1 } from "../_ui/heading";
 import { CLIENTS } from "./clients";
 
+interface OtherService {
+  index: string;
+  name: string;
+  href: string;
+  imgSrc: string;
+  description: string;
+}
+
+const SERVICES: OtherService[] = [
+  {
+    index: "01",
+    name: "Wansie",
+    href: "https://store.wansie.tokyo/",
+    imgSrc: "/images/wansie-link-thumbnail@2x.png",
+    description:
+      "ワークウェアやユニフォームの機能性・耐久性・仕立ての技術をベースに、日本ならではの丁寧なものづくり（クラフトマンシップ）を掛け合わせたアパレルブランドです。",
+  },
+  {
+    index: "02",
+    name: "Wansie Uniform",
+    href: "https://wansie.tokyo/uniform/",
+    imgSrc: "/images/wansie-uniform-link-thumbnail@2x.png",
+    description:
+      "チームのアイデンティティを可視化する、オリジナルユニフォーム制作サービス。ファッション性と機能性を両立し、現場の士気を高める「着るブランディング」を実現します。",
+  },
+];
+
 const EXPERTS_URL = "https://studio.design/ja/experts/experts/mid-group";
 
 interface TrustItemProps {
@@ -118,8 +145,54 @@ export function TrustSection() {
               <img
                 src={client.src}
                 alt={client.alt}
-                className="block w-full object-contain opacity-70 grayscale"
+                className="block w-full object-contain"
               />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* 同じ会社が運営する、ほかのサービス */}
+      <div className="border-t-foreground/25 mt-14 border-t pt-4 md:mt-20">
+        <p className="text-foreground/60 text-xs tracking-[0.12em] uppercase">
+          Our other service
+        </p>
+        <ul className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+          {SERVICES.map((service) => (
+            <li key={service.name}>
+              <a
+                href={service.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex gap-x-5 outline-current"
+              >
+                <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden sm:w-40 md:w-44">
+                  <Image
+                    src={service.imgSrc}
+                    alt=""
+                    fill
+                    sizes="12rem"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="flex items-baseline gap-x-2 text-base font-medium tracking-[0.02em] md:text-lg">
+                    <span className="text-foreground/60 text-xs tabular-nums">
+                      {service.index}
+                    </span>
+                    {service.name}
+                    <span
+                      aria-hidden
+                      className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    >
+                      ↗
+                    </span>
+                  </p>
+                  <p className="text-foreground/80 mt-2 max-w-[28rem] text-xs leading-relaxed md:text-sm">
+                    {service.description}
+                  </p>
+                </div>
+              </a>
             </li>
           ))}
         </ul>

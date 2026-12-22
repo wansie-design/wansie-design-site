@@ -14,7 +14,6 @@ import { SmoothScroll } from "@/shared/motion/smooth-scroll";
 import { Footer } from "./_layouts/footer";
 import { Header } from "./_layouts/header";
 import { MetaViewportSetter } from "./_layouts/meta-viewport-setter";
-import { OurOtherService } from "./_layouts/our-other-service";
 
 const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -58,7 +57,6 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <div className="mt-auto">
-          <OurOtherService />
           <Footer />
         </div>
       </body>

@@ -13,6 +13,7 @@ interface TrustItemProps {
   children: ReactNode;
   href?: string;
   linkLabel?: string;
+  linkExternal?: boolean;
 }
 
 // 罫線で区切った1列。番号と英語の小見出し → 図 → 見出し → 説明 の順に、静かに並べる。
@@ -24,6 +25,7 @@ function TrustItem({
   children,
   href,
   linkLabel,
+  linkExternal = true,
 }: TrustItemProps) {
   return (
     <li className="m-rise border-t-foreground border-t pt-4 md:pr-8 lg:pr-12">
@@ -41,8 +43,9 @@ function TrustItem({
       {href && linkLabel ? (
         <a
           href={href}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(linkExternal
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           className="border-b-foreground mt-6 inline-flex items-center gap-x-2 border-b pb-1 text-sm font-bold tracking-[0.05em] outline-current transition-opacity hover:opacity-60 active:opacity-60"
         >
           {linkLabel}
@@ -53,11 +56,14 @@ function TrustItem({
   );
 }
 
-// 取得しているマーク・認定・実績を、フッターの小さなロゴとは別に、トップでもきちんと伝える。
+// 取得しているマーク・認定を、トップで簡潔に伝える。
 export function TrustSection() {
   return (
     <section>
       <HeadingLv1 variant="bordered">Trust</HeadingLv1>
+      <p className="typography-body-md mt-6 max-w-[34rem] md:mt-8">
+        安心してご依頼いただくための、2つの裏づけです。
+      </p>
       <ul className="mt-10 grid gap-y-14 md:mt-16 md:grid-cols-2 md:gap-x-0">
         <TrustItem
           index="01"
@@ -95,9 +101,11 @@ export function TrustSection() {
             </div>
           }
           title="プライバシーマーク取得"
+          href="https://mid-group.jp/news/privacy"
+          linkLabel="プライバシーポリシーを見る"
+          linkExternal
         >
-          個人情報を適切に取り扱う事業者として、プライバシーマークの付与を受けています。登録番号
-          10825309。
+          個人情報を適切に取り扱う事業者として、プライバシーマークの付与を受けています。
         </TrustItem>
       </ul>
     </section>

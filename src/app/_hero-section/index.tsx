@@ -13,9 +13,9 @@ export function HeroSection() {
   return (
     <div
       className={join(
-        "sticky top-(--height-header) overflow-hidden text-white",
+        "sticky top-0 overflow-hidden text-white",
         "min-h-[26rem]",
-        "h-[calc(100svh_-_var(--height-header))]",
+        "h-svh",
       )}
     >
       <div className={join("absolute inset-0", styles.recede)}>

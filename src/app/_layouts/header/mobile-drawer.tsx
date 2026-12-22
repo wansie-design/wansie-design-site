@@ -34,7 +34,7 @@ export function MobileDrawer({
       >
         <HamburgerIcon
           aria-hidden="true"
-          className="[&>rect]:fill-foreground pointer-events-none"
+          className="[&>rect]:fill-foreground pointer-events-none group-data-[hero=true]/header:[&>rect]:fill-white"
         />
       </Dialog.Trigger>
       <Dialog.Portal>

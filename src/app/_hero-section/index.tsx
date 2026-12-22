@@ -1,39 +1,98 @@
+import Image from "next/image";
+import Link from "next/link";
+
 import { Container } from "@/shared/design-system/container";
 import { join } from "@/shared/design-system/lib/cn";
 
 import { BringPowerToYourBrandsLogo } from "./bring-power-to-your-brands-logo";
 import styles from "./index.module.css";
 
+// MV：写真を画面いっぱいに見せ、巨大な見出しを写真の下端に重ねる（A24・burocratik を参考にした構成）。
+// 小さな説明文と、細い枠線の相談ボタンを右下に添える。見出しは実際の文字（h1）なので、検索にも読み上げにも伝わる。
 export function HeroSection() {
   return (
     <div
       className={join(
-        "relative flex items-center",
-        "bg-cover bg-center bg-no-repeat",
+        "sticky top-(--height-header) overflow-hidden text-white",
+        "min-h-[26rem]",
         "h-[calc(100svh_-_var(--height-header))]",
-        "sm:aspect-[2480/1120] sm:h-auto sm:w-full",
-        styles.bgImage,
       )}
     >
-      <Container>
-        <div className="mr-auto ml-auto space-y-4 sm:w-fit sm:space-y-6 lg:mr-0">
-          <BringPowerToYourBrandsLogo />
-          <div className="space-y-1.5 text-center indent-[0.1em] tracking-[0.1em] text-white *:inline-block *:bg-[#111] *:px-4 *:py-1 sm:hidden">
-            <p>
-              ブランドの“らしさ”を届ける<span className="palt">、</span>
-            </p>
-            <br />
-            <p>
-              ワンストップ支援<span className="palt">。</span>
-            </p>
+      <div className={join("absolute inset-0", styles.recede)}>
+        {/* 背景写真 */}
+        <div aria-hidden className="absolute inset-0">
+          {/* next/image：表示サイズに合わせた軽い画像（AVIF/WebP）を配信し、最初に先読みする */}
+          <div className={join("absolute inset-0", styles.drift)}>
+            <Image
+              src="/images/main-visual-new.jpg"
+              alt=""
+              fill
+              priority
+              fetchPriority="high"
+              quality={70}
+              sizes="100vw"
+              className={join(
+                "object-cover object-[50%_0%] sm:object-[50%_24%]",
+                styles.bgMotion,
+              )}
+            />
           </div>
-
-          <p className="ml-14 hidden bg-[#111] px-3 py-1.5 text-left text-lg tracking-[0.1em] text-white sm:block md:text-xl">
-            ブランドの“らしさ”を届ける、ワンストップ支援
-            <span className="palt">。</span>
-          </p>
+          {/* 文字が読みやすいよう、下だけ少し暗くする */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-transparent" />
+          {/* 最初は白い画面。写真が、白からじわっと色づいていく */}
+          <div className={styles.veil} />
         </div>
-      </Container>
+
+        {/* 設計図のような細い枠線。最初に1辺ずつ描かれる */}
+        <div
+          aria-hidden
+          className={join(
+            "pointer-events-none absolute inset-[clamp(0.6rem,1.4vw,1.4rem)]",
+            styles.frame,
+          )}
+        >
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        {/* 枠線の分身。スクロールすると、何重にも重なって、順に内側へ小さくなっていく */}
+        <div aria-hidden className={styles.echoes}>
+          {Array.from({ length: 5 }, (_, i) => (
+            <i key={i} />
+          ))}
+        </div>
+        <Container
+          wide
+          className={join(
+            "relative flex h-full flex-col justify-end pb-[clamp(1rem,2.2vw,2.25rem)]",
+            styles.content,
+          )}
+        >
+          <div className="flex flex-col gap-y-6 sm:flex-row sm:items-end sm:justify-between sm:gap-x-10">
+            {/* 元のロゴ。同じ内容の文字を、読み上げ・検索用に添える（h1は、ヘッダーのロゴがすでに担っている） */}
+            <div className="w-[82vw] sm:w-[min(62vw,1040px)]">
+              <span className="sr-only">Bring Power to your Brands.</span>
+              <BringPowerToYourBrandsLogo
+                aria-hidden
+                className="block h-auto w-full"
+              />
+            </div>
+
+            <div className="flex flex-col items-start gap-y-4 sm:items-end sm:pb-[0.4vw]">
+              <p className="text-sm tracking-[0.08em] sm:text-base">
+                ブランドの“らしさ”を届ける、ワンストップ支援。
+              </p>
+              <Link
+                href="/contact"
+                className="border border-white px-3.5 py-2 text-xs font-bold tracking-[0.12em] uppercase transition-colors duration-300 hover:bg-white hover:text-[#111] focus-visible:bg-white focus-visible:text-[#111]"
+              >
+                相談する →
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </div>
     </div>
   );
 }

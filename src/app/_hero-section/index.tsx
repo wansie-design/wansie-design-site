@@ -47,7 +47,7 @@ export function HeroSection() {
         <div
           aria-hidden
           className={join(
-            "pointer-events-none absolute inset-[clamp(0.6rem,1.4vw,1.4rem)]",
+            "pointer-events-none absolute inset-x-[clamp(0.6rem,1.4vw,1.4rem)] top-[calc(var(--height-header)+0.25rem)] bottom-[clamp(0.6rem,1.4vw,1.4rem)]",
             styles.frame,
           )}
         >

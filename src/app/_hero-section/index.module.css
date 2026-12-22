@@ -85,7 +85,9 @@
 /* 分身の枠線：最初は本物の枠にぴったり重なっていて、スクロールで順にずれていく */
 .echoes i {
   position: absolute;
-  inset: clamp(0.6rem, 1.4vw, 1.4rem);
+  /* 上は、浮かぶヘッダーの下から始める */
+  inset: calc(var(--height-header) + 0.25rem) clamp(0.6rem, 1.4vw, 1.4rem)
+    clamp(0.6rem, 1.4vw, 1.4rem);
   border: 1px solid rgba(255, 255, 255, 0.5);
   pointer-events: none;
   animation: fadeIn 0.5s ease-out 1.5s both;

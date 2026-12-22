@@ -26,7 +26,7 @@ export function WorkCardScrollView({
         <WorkCard
           key={id}
           {...props}
-          className="row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-0"
+          className="m-mask row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-0"
           imageSizes={createImgSizes({
             minWidthSizes: {
               "64rem": `${100 / 3}vw`, // width >= theme(--breakpoint-lg)

@@ -31,7 +31,7 @@ export function ServiceCardGrid({ className, items }: ServiceCardGridProps) {
       {items.map(({ title, description, listItems }, index) => (
         <div
           key={title}
-          className="bg-[#F1F0EA] px-4 pt-4 pb-8 sm:px-7 sm:pt-7 sm:pb-14"
+          className="m-card m-rise bg-[#F1F0EA] px-4 pt-4 pb-8 sm:px-7 sm:pt-7 sm:pb-14"
         >
           <div className="flex h-8 items-center">
             <hr className="flex-auto" />

@@ -1,0 +1,33 @@
+/* パッと浮かぶ：少し小さい状態から、すばやく（0.18秒）元の大きさへ。閉じるときはさらに速く */
+.panel[data-state="open"] {
+  animation: contactPopIn 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.panel[data-state="closed"] {
+  animation: contactPopOut 0.12s ease-in forwards;
+}
+
+@keyframes contactPopIn {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes contactPopOut {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel[data-state="open"],
+  .panel[data-state="closed"] {
+    animation: none;
+  }
+}

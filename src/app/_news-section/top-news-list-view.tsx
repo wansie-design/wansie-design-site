@@ -66,7 +66,7 @@ export function TopNewsListView({
         {/* ホバー中の記事のサムネイル。行の高さに合わせて、上下になめらかに動く */}
         <div
           aria-hidden
-          className="pointer-events-none absolute right-0 z-10 hidden aspect-[16/10] w-[min(34vw,30rem)] -translate-y-1/2 overflow-hidden transition-[top,opacity] duration-500 ease-out [@media(hover:hover)_and_(min-width:64rem)]:block"
+          className="pointer-events-none absolute right-0 z-10 hidden aspect-[16/10] w-[min(24vw,22rem)] -translate-y-1/2 overflow-hidden transition-[top,opacity] duration-500 ease-out [@media(hover:hover)_and_(min-width:64rem)]:block"
           style={{ top, opacity: active === null ? 0 : 1 }}
         >
           {items.map((item, i) => {
@@ -98,7 +98,7 @@ export function TopNewsListView({
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col gap-y-1 py-6 outline-current sm:grid sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-x-6 md:py-8 lg:grid-cols-[12rem_1fr_auto] lg:[@media(hover:hover)]:pr-[calc(min(34vw,30rem)+2.5rem)]"
+              className="group flex flex-col gap-y-1 py-6 outline-current sm:grid sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-x-6 md:py-8 lg:grid-cols-[12rem_1fr_auto] lg:[@media(hover:hover)]:pr-[calc(min(24vw,22rem)+2.5rem)]"
             >
               <time
                 className="text-foreground/60 text-xs tracking-[0.08em] tabular-nums"

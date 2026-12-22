@@ -13,6 +13,7 @@ import { SmoothScroll } from "@/shared/motion/smooth-scroll";
 
 import { ContactModal } from "./_layouts/contact-modal";
 import { Footer } from "./_layouts/footer";
+import { FooterReveal } from "./_layouts/footer-reveal";
 import { Header } from "./_layouts/header";
 import { MetaViewportSetter } from "./_layouts/meta-viewport-setter";
 
@@ -59,7 +60,9 @@ export default function RootLayout({
         <ContactModal />
         <main>{children}</main>
         <div className="mt-auto">
-          <Footer />
+          <FooterReveal>
+            <Footer />
+          </FooterReveal>
         </div>
       </body>
     </html>

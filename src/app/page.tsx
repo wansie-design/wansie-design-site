@@ -51,7 +51,7 @@ export default async function Home() {
         <Container
           wide
           className={join(
-            "flex flex-col pt-24 pb-24 md:pt-36 md:pb-48",
+            "flex flex-col pt-24 pb-10 md:pt-36 md:pb-16",
             // セクション間は大きく空ける（見出しと中身の間は各セクションで小さく保つ）
             "gap-y-20 md:gap-y-36 lg:gap-y-48",
           )}

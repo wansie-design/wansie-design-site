@@ -5,8 +5,8 @@ import { type ReactNode, useEffect, useState } from "react";
 
 import { cn } from "@/shared/design-system/lib/cn";
 
-// トップページのMVの間だけ、ヘッダーを透明にして白い文字で見せる。MVを抜けたら、すりガラスのカプセルに切り替わる。
-// 他のページでは、最初からすりガラスのまま。
+// トップページのMVの間だけ、ヘッダーを透明にして白い文字で見せる。MVを抜けたら、白い帯に切り替わる。
+// 他のページでは、最初から白い帯。
 export function HeaderShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isTop = pathname === "/";
@@ -30,10 +30,12 @@ export function HeaderShell({ children }: { children: ReactNode }) {
     <header
       data-hero={overHero}
       className={cn(
-        "group/header pointer-events-none sticky top-0 z-(--z-header) transition-colors duration-500",
+        "group/header sticky top-0 z-(--z-header) border-b transition-colors duration-500",
         // トップでは、MVをヘッダーの下まで潜り込ませる
         isTop && "-mb-(--height-header)",
-        overHero && "text-white",
+        overHero
+          ? "border-b-transparent bg-transparent text-white"
+          : "border-b-foreground/15 bg-white",
       )}
     >
       {children}

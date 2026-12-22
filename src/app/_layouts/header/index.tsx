@@ -6,36 +6,58 @@ import { NAV_ITEMS } from "./constants";
 import { HeaderHomeLink } from "./header-home-link";
 import { MobileDrawer } from "./mobile-drawer";
 
+// すりガラス風の丸いカプセル。ページの上に浮かんで、スクロールしても常に見える。
+const capsuleClassName =
+  "pointer-events-auto rounded-full border border-foreground/10 bg-white/80 backdrop-blur-md";
+
 export function Header() {
+  const navItems = NAV_ITEMS.filter(
+    ({ href }) => href !== "/" && href !== "/contact",
+  );
+
   return (
-    <header className="border-b-foreground/15 sticky top-0 z-(--z-header) border-b bg-white">
+    // 帯そのものは透明。カプセルの部分だけ触れる
+    <header className="pointer-events-none sticky top-0 z-(--z-header)">
       <Container
         wide
-        className="flex h-(--height-header) items-center justify-between"
+        className="flex h-(--height-header) items-center justify-between gap-x-3"
       >
-        <div className="flex items-center gap-x-3">
+        <div
+          className={`${capsuleClassName} flex items-center gap-x-3 py-1.5 pr-4 pl-3 sm:pr-5`}
+        >
           <HeaderHomeLink />
           <p className="hidden pt-3 text-sm font-semibold lg:inline">
             bring power to your brands.
           </p>
         </div>
-        <MobileDrawer triggerClassName="md:hidden" />
-        <nav aria-label="グローバルナビゲーション" className="hidden md:block">
-          <ul className="flex gap-x-4">
-            {NAV_ITEMS.filter(({ href }) => href !== "/").map(
-              ({ href, label }) => (
+
+        <div className="flex items-center gap-x-2">
+          <nav
+            aria-label="グローバルナビゲーション"
+            className={`${capsuleClassName} hidden p-1 md:block`}
+          >
+            <ul className="flex gap-x-1">
+              {navItems.map(({ href, label }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="group block py-2.5 text-sm font-bold tracking-[0.05em] uppercase"
+                    className="hover:bg-foreground focus-visible:bg-foreground block rounded-full px-4 py-2 text-xs font-bold tracking-[0.08em] uppercase transition-colors duration-300 hover:text-white focus-visible:text-white"
                   >
                     {label}
                   </Link>
                 </li>
-              ),
-            )}
-          </ul>
-        </nav>
+              ))}
+            </ul>
+          </nav>
+          <Link
+            href="/contact"
+            className="bg-foreground pointer-events-auto hidden h-11 items-center gap-x-2 rounded-full px-5 text-xs font-bold tracking-[0.08em] text-white uppercase transition-opacity duration-300 hover:opacity-75 focus-visible:opacity-75 md:inline-flex"
+          >
+            Contact
+            <span aria-hidden>→</span>
+          </Link>
+          <MobileDrawer triggerClassName={`${capsuleClassName} md:hidden`} />
+        </div>
       </Container>
     </header>
   );

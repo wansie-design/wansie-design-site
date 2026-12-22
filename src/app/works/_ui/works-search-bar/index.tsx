@@ -89,9 +89,9 @@ export function WorksSearchBar({
   }, [searchParams]);
 
   return (
-    <div className={cn("bg-white pt-3 sm:pt-6", className)}>
-      <Container>
-        <WorkTagGroupsAlign className="border-b-foreground border-b pb-3 sm:pb-6">
+    <div className={cn("pt-10 md:pt-14", className)}>
+      <Container wide>
+        <WorkTagGroupsAlign className="border-t-foreground border-t pt-5 sm:pt-6">
           <WorkTagToggleGroup
             label="Category"
             tagGridClassName="-mx-(--side-space) px-(--side-space) sm:mx-0 sm:px-0"

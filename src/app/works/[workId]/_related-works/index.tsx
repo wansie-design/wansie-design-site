@@ -1,5 +1,5 @@
 import { type RelatedWork } from "@/api-client/models/work";
-import { WorkCardGrid } from "@/features/works/work-card-grid";
+import { WorkTileGrid } from "@/features/works/work-tile";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 
@@ -13,21 +13,16 @@ export function RelatedWorks({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "border-t-foreground border-b-foreground border-t border-b pt-12 pb-14",
-        className,
-      )}
-    >
-      <Container>
-        <h2 className="typography-headline-2 text-center uppercase">
+    <div className={cn("pt-0 pb-0", className)}>
+      <Container wide>
+        <h2 className="border-t-foreground border-t pt-4 text-[clamp(2rem,4.5vw,4rem)] leading-none font-medium tracking-[-0.04em]">
           Related works
         </h2>
-        <WorkCardGrid className="mt-8">
+        <WorkTileGrid className="mt-10 md:mt-14">
           {relatedWorks.map((relatedWork) => (
             <RelatedWorkItem key={relatedWork.id} work={relatedWork} />
           ))}
-        </WorkCardGrid>
+        </WorkTileGrid>
       </Container>
     </div>
   );

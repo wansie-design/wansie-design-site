@@ -208,3 +208,289 @@ body {
     display: none; /* Chrome, Safari, Opera */
   }
 }
+
+/* ------------------------------------------------------------------
+   ローカル確認用のモーション（未公開）
+   スクロール連動（animation-timeline: view()）が使えるブラウザだけで動く。
+   非対応のブラウザ・「動きを減らす」設定では何も起きず、通常の表示になる。
+------------------------------------------------------------------- */
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes m-line {
+  from {
+    background-size: 0% 1px;
+  }
+  to {
+    background-size: 100% 1px;
+  }
+}
+
+@keyframes m-spin-in {
+  from {
+    opacity: 0;
+    transform: rotate(-24deg) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes m-zoom-out {
+  from {
+    transform: scale(1.25);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes m-mask-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 写真は、現れる間にわずかに引いていく */
+@keyframes m-mask-img {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes m-track-in {
+  from {
+    letter-spacing: 0.34em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* サービスカード：ホバーで少し持ち上がり、色が深くなる（スクロールとは無関係） */
+  .m-card {
+    transition:
+      transform 0.45s cubic-bezier(0.2, 1, 0.3, 1),
+      background-color 0.3s ease;
+  }
+  .m-card:hover {
+    transform: translate3d(0, -8px, 0);
+    background-color: #e7e5d8;
+  }
+
+  /* サブページのタイトル：字間が詰まりながら登場する */
+  .m-title {
+    animation: m-track-in 1.2s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .m-rise {
+      animation: m-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    /* 見出しの罫線が左から伸びる */
+    .m-line {
+      border-top-color: transparent;
+      background: linear-gradient(
+          var(--color-foreground),
+          var(--color-foreground)
+        )
+        top left / 0% 1px no-repeat;
+      background-origin: border-box;
+      animation: m-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    /* 実績カード：ふわっと現れ、写真はわずかに引く。2枚目・3枚目は少し遅れて */
+    .m-mask {
+      animation: m-mask-up cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .m-mask img {
+      animation: m-mask-img cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .m-mask:nth-child(2),
+    .m-mask:nth-child(2) img {
+      animation-range: entry 8% entry 83%;
+    }
+    .m-mask:nth-child(3),
+    .m-mask:nth-child(3) img {
+      animation-range: entry 16% entry 91%;
+    }
+
+    .m-spin {
+      animation: m-spin-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    /* バナー写真：スクロールで寄りから引いていく */
+    .m-zoom {
+      animation: m-zoom-out linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 40%;
+    }
+  }
+}
+
+/* ---- 設計図のような、細い線・枠・グリッド ---- */
+
+/* 背景の列線だけ、ごく薄く（モバイル4列／md以上12列） */
+.m-grid {
+  --grid-line: rgba(0, 0, 0, 0.035);
+  background-image: linear-gradient(
+    to right,
+    var(--grid-line) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 4) 100%;
+  border-right: 1px solid var(--grid-line);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 4%,
+    #000 97%,
+    transparent
+  );
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .m-grid {
+    background-size: calc(100% / 12) 100%;
+  }
+}
+
+/* 罫線の両端に、位置合わせの「＋」の目印 */
+.m-plus {
+  position: relative;
+}
+
+.m-plus::before,
+.m-plus::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+
+.m-plus::before {
+  left: -5px;
+}
+
+.m-plus::after {
+  right: -5px;
+}
+
+/* ---- 開閉する目次リスト（Service menu） ---- */
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+/* 開閉の動き：高さがなめらかに変わる（対応ブラウザのみ。非対応でも開閉はする） */
+.m-acc::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    content-visibility 0.5s allow-discrete;
+}
+
+.m-acc[open]::details-content {
+  block-size: auto;
+}
+
+/* 右端の「＋」：開くと縦線が回って「−」になる */
+.m-acc-icon {
+  position: relative;
+}
+
+.m-acc-icon::before,
+.m-acc-icon::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.m-acc-icon::after {
+  transform: rotate(90deg);
+}
+
+.m-acc[open] .m-acc-icon::after {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-acc::details-content,
+  .m-acc-icon::before,
+  .m-acc-icon::after {
+    transition: none;
+  }
+}
+
+/* ---- 動画の帯：小さな枠から全幅に広がる（Imai の「施設」のような見せ方） ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .m-expand {
+      animation: m-expand linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 100%;
+    }
+
+    .m-expand-text {
+      animation: fadeUp linear both;
+      animation-timeline: view();
+      animation-range: entry 85% cover 30%;
+    }
+  }
+}
+
+@keyframes m-expand {
+  from {
+    clip-path: inset(8svh clamp(2rem, 24vw, 26rem));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

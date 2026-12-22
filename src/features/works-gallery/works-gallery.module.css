@@ -1,0 +1,90 @@
+/* 既定（動きを減らす設定／スクロール連動なし）：固定せず、横にスワイプして見る並び */
+.gallery {
+  position: relative;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vh, 2rem);
+  padding-block: 4rem;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #fff;
+  /* 実績1枚の幅：画面の幅と高さに収まる大きさ（縦横比 16:10） */
+  --w: min(80vw, calc((100svh - var(--height-header) - 18rem) * 1.6), 60rem);
+  --gap: clamp(0.875rem, 2.4vw, 2.25rem);
+}
+
+.head,
+.foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.track {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0 max(1.25rem, calc(50% - var(--w) / 2));
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.card {
+  flex: 0 0 var(--w);
+  scroll-snap-align: center;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: rgb(255 255 255 / 0.25);
+}
+
+.barFill {
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 3px;
+  background: #fff;
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* 動きを減らさない設定：ページ上で長く固定し、スクロールで実績が横に進む */
+@media (prefers-reduced-motion: no-preference) {
+  .gallery {
+    min-height: calc(100svh + var(--n) * 55svh);
+  }
+
+  .stage {
+    position: sticky;
+    top: var(--height-header);
+    height: calc(100svh - var(--height-header));
+    min-height: 30rem;
+    padding-block: 0;
+    transform-origin: 50% 100%;
+    will-change: transform;
+  }
+
+  .track {
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: 0 0 0 calc(50% - var(--w) / 2);
+    will-change: transform;
+  }
+
+  .card {
+    will-change: transform, opacity;
+  }
+
+  .barFill {
+    transform: scaleX(0);
+  }
+}

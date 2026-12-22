@@ -1,5 +1,6 @@
 import { getWorks } from "@/api-client/endpoints/work";
 import { ContactBanner } from "@/features/contact-banner";
+import { WorksGallery } from "@/features/works-gallery";
 import { WorksReel } from "@/features/works-reel";
 import { Container } from "@/shared/design-system/container";
 import { GridBackdrop } from "@/shared/design-system/grid-backdrop";
@@ -49,6 +50,8 @@ export default async function Home() {
         </Container>
         {/* 実績のリール：中央の四角（ロゴ入り）が全面に広がり、スクロールで映像が進む */}
         <WorksReel items={reelItems} />
+        {/* 実績のギャラリー：リールの続きで、スクロールに合わせて実績が横に並んで進む */}
+        <WorksGallery items={reelItems} />
         <Container
           wide
           className={join(

@@ -1,4 +1,6 @@
+import { getWorks } from "@/api-client/endpoints/work";
 import { ContactBanner } from "@/features/contact-banner";
+import { WorksReel } from "@/features/works-reel";
 import { Container } from "@/shared/design-system/container";
 import { GridBackdrop } from "@/shared/design-system/grid-backdrop";
 import { join } from "@/shared/design-system/lib/cn";
@@ -11,7 +13,22 @@ import { ServiceMenuSection } from "./_service-menu-section";
 import { TrustSection } from "./_trust-section";
 import { WorksSection } from "./_works-section";
 
-export default function Home() {
+export default async function Home() {
+  // 実績のリール用に、サムネイルのある実績を新しい順に取得する
+  const worksResponse = await getWorks({ limit: 8 });
+  const reelItems = (worksResponse?.contents ?? []).flatMap((work) =>
+    work.thumbnail
+      ? [
+          {
+            id: work.id,
+            title: work.siteName,
+            companyName: work.companyName,
+            imageSrc: work.thumbnail.url,
+          },
+        ]
+      : [],
+  );
+
   return (
     <>
       <HeroSection />
@@ -30,6 +47,8 @@ export default function Home() {
           <WorksSection />
           <ServiceMenuSection />
         </Container>
+        {/* 実績のリール：中央の四角（ロゴ入り）が全面に広がり、スクロールで映像が進む */}
+        <WorksReel items={reelItems} />
         <Container
           wide
           className={join(

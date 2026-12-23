@@ -24,10 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${work.siteName} | WANSIE DESIGN`;
   const description = work.description
     ? truncate(work.description, 90)
-    : undefined;
+    : `${work.siteName}（${work.companyName}）の制作実績です。`;
   const ogpImagePath = work.thumbnail ? work.thumbnail.url : OGP_IMAGE_PATH;
 
   return {
+    alternates: { canonical: `/works/${workId}` },
     title,
     description,
     openGraph: {

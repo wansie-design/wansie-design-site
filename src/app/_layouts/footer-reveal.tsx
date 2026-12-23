@@ -2,23 +2,24 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-// フッターを、画面の下に固定しておき、ページ本体が上へスクロールで抜けていくにつれて、下から現れるようにする。
-// 動きを減らす設定のとき、フッターが画面より高いとき（小さな画面など）は、ふつうに並べる。
+// フッターを、ページ本体の下に隠しておき、本体が上へスクロールで抜けていくにつれて、下から現れるようにする。
+// 画面下への固定（fixed）ではなく sticky を使う（スマホのツールバーが伸び縮みしても、位置がずれず白が出ない）。
+// 本体（main）は、フッターより手前に、不透明で置くこと。
+// 動きを減らす設定のとき、フッターが画面より高いとき（上が見えなくなるため）は、ふつうに並べる。
 export function FooterReveal({ children }: { children: ReactNode }) {
-  const innerRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState<number | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const [reveal, setReveal] = useState(false);
 
   useEffect(() => {
-    const inner = innerRef.current;
-    if (!inner) return;
+    const el = ref.current;
+    if (!el) return;
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const measure = () => {
-      const h = inner.offsetHeight;
-      setHeight(motion.matches && h <= window.innerHeight * 0.95 ? h : null);
+      setReveal(motion.matches && el.offsetHeight <= window.innerHeight * 0.95);
     };
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(inner);
+    observer.observe(el);
     window.addEventListener("resize", measure);
     motion.addEventListener("change", measure);
     return () => {
@@ -28,19 +29,9 @@ export function FooterReveal({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const reveal = height !== null;
-
   return (
-    <div
-      className={reveal ? "relative" : undefined}
-      style={reveal ? { height, clipPath: "inset(0)" } : undefined}
-    >
-      <div
-        ref={innerRef}
-        className={reveal ? "fixed inset-x-0 bottom-0" : undefined}
-      >
-        {children}
-      </div>
+    <div ref={ref} className={reveal ? "sticky bottom-0 mt-auto" : "mt-auto"}>
+      {children}
     </div>
   );
 }

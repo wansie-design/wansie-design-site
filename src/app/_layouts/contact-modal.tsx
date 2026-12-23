@@ -7,7 +7,9 @@ import { useEffect, useState } from "react";
 import { CloseIcon } from "@/assets/close-icon";
 
 import { ContactForm } from "../contact/_contact-form";
+import { ContactFab } from "./contact-fab";
 import styles from "./contact-modal.module.css";
+import { DialogDim } from "./dialog-dim";
 
 // 「お問い合わせ」へのリンクを押すと、ページを移動せずに、画面の中央にフォームがパッと浮かんで現れる。
 // リンク（/contact）はそのまま残してあるので、JavaScriptが動かないときや、新しいタブで開くとき、URLを直接開くときは、従来のページが開く。
@@ -51,37 +53,55 @@ export function ContactModal() {
   }, []);
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out fixed inset-0 z-(--z-dialog-content) bg-black/60" />
-        <Dialog.Content
-          aria-describedby={undefined}
-          data-lenis-prevent
-          className={`${styles.panel} fixed top-1/2 left-1/2 z-(--z-dialog-content) max-h-[calc(100svh-1.5rem)] w-[min(46rem,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain bg-white shadow-[0_24px_80px_rgba(0,0,0,0.35)]`}
-        >
-          <div className="px-6 pt-5 pb-10 md:px-12 md:pt-8 md:pb-14">
-            <div className="flex items-start justify-between">
-              <Dialog.Title className="text-4xl leading-none font-medium tracking-[-0.04em] md:text-6xl">
-                Contact
-              </Dialog.Title>
-              <Dialog.Close
-                className="inline-flex size-10 cursor-pointer items-center justify-center"
-                aria-label="お問い合わせを閉じる"
-              >
-                <CloseIcon
-                  aria-hidden="true"
-                  className="[&>path]:fill-foreground"
-                />
-              </Dialog.Close>
+    <>
+      <ContactFab open={open} onToggle={() => setOpen((v) => !v)} />
+      <DialogDim open={open} className="bg-black/60" />
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Portal>
+          {/* 透明な面。閉じ始めた瞬間に外れて、スクロールできるようになる */}
+          <Dialog.Overlay
+            data-lenis-prevent
+            className="fixed inset-0 z-(--z-dialog-content)"
+          />
+          <Dialog.Content
+            aria-describedby={undefined}
+            data-lenis-prevent
+            // 丸ボタンを押したときは、ボタン側で閉じる（外側扱いにすると、閉じてすぐ開き直るため）
+            onPointerDownOutside={(event) => {
+              const target = event.detail.originalEvent.target;
+              if (
+                target instanceof Element &&
+                target.closest("[data-contact-fab]")
+              ) {
+                event.preventDefault();
+              }
+            }}
+            className={`${styles.panel} fixed top-[calc(50%-2.75rem)] left-1/2 z-(--z-dialog-content) max-h-[calc(100svh-7rem)] w-[min(46rem,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain bg-white shadow-[0_24px_80px_rgba(0,0,0,0.35)] lg:top-1/2 lg:max-h-[calc(100svh-1.5rem)]`}
+          >
+            <div className="px-6 pt-5 pb-10 md:px-12 md:pt-8 md:pb-14">
+              <div className="flex items-start justify-between">
+                <Dialog.Title className="text-4xl leading-none font-medium tracking-[-0.04em] md:text-6xl">
+                  Contact
+                </Dialog.Title>
+                <Dialog.Close
+                  className="inline-flex size-10 cursor-pointer items-center justify-center"
+                  aria-label="お問い合わせを閉じる"
+                >
+                  <CloseIcon
+                    aria-hidden="true"
+                    className="[&>path]:fill-foreground"
+                  />
+                </Dialog.Close>
+              </div>
+              <p className="typography-body-md mt-8">
+                Wansie
+                Designへのお問い合わせは、必要事項を入力の上、下記フォームよりお願いいたします。
+              </p>
+              <ContactForm className="mt-10" />
             </div>
-            <p className="typography-body-md mt-8">
-              Wansie
-              Designへのお問い合わせは、必要事項を入力の上、下記フォームよりお願いいたします。
-            </p>
-            <ContactForm className="mt-10" />
-          </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </>
   );
 }

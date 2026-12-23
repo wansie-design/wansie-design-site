@@ -7,6 +7,7 @@ import { type CSSProperties, useEffect, useRef } from "react";
 import { WansieLogo } from "@/app/_layouts/header/wansie-logo";
 import { Container } from "@/shared/design-system/container";
 
+import { GridDraw } from "./grid-draw";
 import styles from "./works-gallery.module.css";
 
 export interface WorksGalleryItem {
@@ -14,9 +15,37 @@ export interface WorksGalleryItem {
   title: string;
   companyName: string;
   imageSrc: string;
+  heading?: string;
+  categories: string[];
+  publishedAt: string;
+  credits: {
+    producer?: string;
+    artDirector?: string;
+    designer?: string;
+    engineer?: string;
+  };
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+// 日本時間の「2026.01」の形
+const monthOf = (iso: string) =>
+  new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" })
+    .format(new Date(iso))
+    .slice(0, 7)
+    .replace("-", ".");
+
+// 写真の下に出す情報。入力のない項目は出さない。担当者の名前は、広い画面だけ
+const infoRows = (item: WorksGalleryItem) =>
+  [
+    { label: "Client", value: item.companyName },
+    { label: "Category", value: item.categories.join(" / ") },
+    { label: "Date", value: monthOf(item.publishedAt) },
+    { label: "Producer", value: item.credits.producer, wide: true },
+    { label: "Art Director", value: item.credits.artDirector, wide: true },
+    { label: "Designer", value: item.credits.designer, wide: true },
+    { label: "Engineer", value: item.credits.engineer, wide: true },
+  ].filter((row) => !!row.value);
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
 // 最初の小さな四角が広がる区間（スクロール全体に対する割合。CSS の animation-range と揃える）
@@ -33,8 +62,12 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
-  const numberRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
+  // 写真の下の情報。写真と同じ量だけ横に動かす
+  const infoRefs = useRef<Array<HTMLDivElement | null>>([]);
+  // 中央に来ている実績の番号と、スマホの進み具合の線
+  const numberRef = useRef<HTMLSpanElement>(null);
+  const lineRef = useRef<HTMLSpanElement>(null);
   const cardRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   useEffect(() => {
@@ -78,11 +111,20 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
       track.style.transform = `translate3d(${-pos * step}px,0,0)`;
       cards.forEach((card, i) => {
         const d = Math.min(1, Math.abs(i - pos));
-        card.style.transform = `scale(${1.04 - d * 0.16})`;
+        card.style.transform = `scale(${1 - d * 0.14})`;
         card.style.opacity = String(1 - d * 0.62);
+        const info = infoRefs.current[i];
+        if (info) {
+          info.style.transform = `translate3d(${(i - pos) * step}px,0,0)`;
+          info.style.opacity = String(clamp(1 - Math.abs(i - pos) * 1.3));
+        }
       });
+      const index = Math.round(pos);
       if (numberRef.current) {
-        numberRef.current.textContent = pad(Math.round(pos) + 1);
+        numberRef.current.textContent = pad(index + 1);
+      }
+      if (lineRef.current) {
+        lineRef.current.style.transform = `scaleX(${(index + 1) / cards.length})`;
       }
       if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
 
@@ -109,7 +151,7 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
       window.removeEventListener("resize", measure);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [items]);
 
   if (items.length === 0) return null;
 
@@ -120,6 +162,7 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
       className={styles.gallery}
       style={{ "--n": items.length } as CSSProperties}
     >
+      <GridDraw />
       <div ref={stageRef} className={styles.stage}>
         {/* 最初に、中央の四角の中にいるロゴ。四角が広がるあいだに消える */}
         <div aria-hidden className={styles.logo}>
@@ -132,66 +175,120 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
           </span>
         </div>
 
-        <Container wide className={styles.head}>
-          <h2 className="text-2xl font-medium tracking-[0.04em] md:text-3xl">
-            Works
-          </h2>
-          <p className="text-sm tracking-[0.12em] tabular-nums">
-            <span ref={numberRef} className="text-xl md:text-2xl">
-              01
+        <div className={styles.content}>
+          <Container wide className={styles.head}>
+            <h2 className="text-2xl font-medium tracking-[0.04em] max-sm:motion-safe:text-[length:min(22vw,11svh)] max-sm:motion-safe:leading-[0.82] max-sm:motion-safe:tracking-[-0.05em] md:text-3xl">
+              Works
+            </h2>
+            <p className="text-sm tracking-[0.12em] tabular-nums">
+              <span ref={numberRef} className="text-xl md:text-2xl">
+                01
+              </span>
+              <span className="text-white/50"> / {pad(items.length)}</span>
+            </p>
+            <span className={styles.headLine} aria-hidden="true">
+              <span
+                ref={lineRef}
+                style={{ transform: `scaleX(${1 / items.length})` }}
+              />
             </span>
-            <span className="text-white/50"> / {pad(items.length)}</span>
-          </p>
-        </Container>
+          </Container>
 
-        <ul ref={trackRef} className={styles.track}>
-          {items.map((item, i) => (
-            <li
-              key={item.id}
-              ref={(el) => {
-                cardRefs.current[i] = el;
-              }}
-              className={styles.card}
-            >
-              <Link
-                href={`/works/${item.id}`}
-                className="group block outline-current"
+          <ul ref={trackRef} className={styles.track}>
+            {items.map((item, i) => (
+              <li
+                key={item.id}
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
+                className={styles.card}
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-white/10">
-                  <Image
-                    src={item.imageSrc}
-                    alt={item.title}
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 80vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="mt-3 flex items-baseline justify-between gap-x-4 text-xs tracking-[0.06em] md:text-sm">
-                  <span className="text-white/50 tabular-nums">
-                    {pad(i + 1)}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate">{item.title}</span>
-                  <span className="hidden truncate text-white/50 sm:inline">
-                    {item.companyName}
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                <Link
+                  href={`/works/${item.id}`}
+                  className="group block outline-current"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-white/10">
+                    <Image
+                      src={item.imageSrc}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 1024px) 60vw, 100vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="mt-3 flex items-baseline justify-between gap-x-4 text-xs tracking-[0.06em] motion-safe:sr-only md:text-sm">
+                    <span className="text-white/50 tabular-nums">
+                      {pad(i + 1)}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate">
+                      {item.title}
+                    </span>
+                    <span className="hidden truncate text-white/50 sm:inline">
+                      {item.companyName}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-        <Container wide className={styles.foot}>
-          <span className={styles.bar} aria-hidden="true">
-            <span ref={barRef} className={styles.barFill} />
-          </span>
-          <Link
-            href="/works"
-            className="inline-flex h-12 shrink-0 items-center gap-x-3 border border-white px-6 text-sm font-bold tracking-[0.12em] transition-colors duration-300 hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black"
-          >
-            実績をすべて見る
-            <span aria-hidden>→</span>
-          </Link>
-        </Container>
+          {/* 中央の実績の情報。写真が替わると、ここが切り替わる（読み上げは、各カードの名前を使う） */}
+          <Container wide className={styles.now} aria-hidden="true">
+            <div className="grid">
+              {items.map((item, i) => (
+                <div
+                  key={item.id}
+                  ref={(el) => {
+                    infoRefs.current[i] = el;
+                  }}
+                  // 動かす前の初期表示は、最初の1件だけ
+                  className={`${i === 0 ? "" : "opacity-0"} min-w-0 will-change-transform [grid-area:1/1] lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:content-start lg:gap-x-10`}
+                >
+                  <div className="min-w-0">
+                    <p className="line-clamp-2 text-[length:min(7vw,4.2svh)] leading-[1.25] font-bold tracking-[0.01em] lg:line-clamp-1 lg:text-[length:clamp(1.5rem,2.4vw,2.25rem)]">
+                      {item.title}
+                    </p>
+                    {item.heading && (
+                      <p
+                        className={`${styles.extra} mt-1.5 line-clamp-2 text-[0.8125rem] leading-relaxed text-white/70`}
+                      >
+                        {item.heading}
+                      </p>
+                    )}
+                  </div>
+                  <dl
+                    className={`${styles.extra} mt-3 min-w-0 text-xs lg:mt-0 lg:grid lg:grid-cols-3 lg:content-start lg:gap-x-5 lg:gap-y-2`}
+                  >
+                    {infoRows(item).map(({ label, value, wide }) => (
+                      <div
+                        key={label}
+                        className={`grid grid-cols-[6rem_1fr] border-t border-t-white/20 py-2 lg:block lg:pt-1.5 lg:pb-0 ${wide ? "max-lg:hidden" : ""}`}
+                      >
+                        <dt className="font-bold tracking-[0.1em] text-white/50 uppercase lg:text-[0.625rem]">
+                          {label}
+                        </dt>
+                        <dd className="truncate lg:mt-0.5">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+          </Container>
+
+          <Container wide className={styles.foot}>
+            <span className={styles.bar} aria-hidden="true">
+              <span ref={barRef} className={styles.barFill} />
+            </span>
+            <Link
+              href="/works"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-x-3 border border-white px-6 text-sm font-bold tracking-[0.12em] transition-colors duration-300 hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black max-sm:motion-safe:h-[4.5rem] max-sm:motion-safe:flex-1"
+            >
+              実績をすべて見る
+              <span aria-hidden>→</span>
+            </Link>
+          </Container>
+        </div>
       </div>
     </section>
   );

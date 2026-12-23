@@ -12,6 +12,7 @@ import styles from "./index.module.css";
 export function HeroSection() {
   return (
     <div
+      data-dark
       className={join(
         "sticky top-0 overflow-hidden text-white",
         "min-h-[26rem]",
@@ -79,16 +80,28 @@ export function HeroSection() {
               />
             </div>
 
-            <div className="flex flex-col items-start gap-y-4 sm:items-end sm:pb-[0.4vw]">
-              <p className="text-sm tracking-[0.08em] sm:text-base">
-                ブランドの“らしさ”を届ける、ワンストップ支援。
+            <div className="flex flex-col items-stretch gap-y-4 sm:items-end sm:pb-[0.4vw]">
+              <p className="text-[0.9375rem] leading-relaxed tracking-[0.06em] sm:text-base sm:tracking-[0.08em]">
+                <span className="inline-block">
+                  ブランドの“らしさ”を届ける、
+                </span>
+                <span className="inline-block">ワンストップ支援。</span>
               </p>
-              <Link
-                href="/contact"
-                className="border border-white px-3.5 py-2 text-xs font-bold tracking-[0.12em] uppercase transition-colors duration-300 hover:bg-white hover:text-[#111] focus-visible:bg-white focus-visible:text-[#111]"
-              >
-                相談する →
-              </Link>
+              {/* スマホ：親指で押しやすい大きさのボタンを2つ並べる。PC：相談ボタンだけ */}
+              <div className="grid grid-cols-2 gap-x-2 sm:flex">
+                <Link
+                  href="/contact"
+                  className="flex h-13 items-center justify-center border border-white bg-white px-2 text-[0.8125rem] font-bold tracking-[0.08em] text-[#111] sm:h-auto sm:bg-transparent sm:px-3.5 sm:py-2 sm:text-xs sm:tracking-[0.12em] sm:text-white sm:transition-colors sm:duration-300 sm:hover:bg-white sm:hover:text-[#111] sm:focus-visible:bg-white sm:focus-visible:text-[#111]"
+                >
+                  制作を相談する →
+                </Link>
+                <Link
+                  href="/works"
+                  className="flex h-13 items-center justify-center border border-white/70 px-2 text-[0.8125rem] font-bold tracking-[0.08em] sm:hidden"
+                >
+                  実績を見る →
+                </Link>
+              </div>
             </div>
           </div>
         </Container>

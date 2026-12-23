@@ -1,0 +1,62 @@
+/* microCMS のリッチエディタで書いた本文の見た目 */
+.body {
+  line-height: 2;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.body > * + * {
+  margin-top: 1.5rem;
+}
+
+.body h2 {
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid currentColor;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.body h3 {
+  margin-top: 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.body ul {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.body ol {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+.body a {
+  text-decoration: underline;
+}
+
+.body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.body blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid currentColor;
+}
+
+.body table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.body th,
+.body td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(17 17 17 / 0.2);
+}

@@ -409,21 +409,24 @@ body {
 
 /* ---- 開閉する目次リスト（Service menu） ---- */
 
-:root {
-  interpolate-size: allow-keywords;
-}
-
-/* 開閉の動き：高さがなめらかに変わる（対応ブラウザのみ。非対応でも開閉はする） */
-.m-acc::details-content {
-  block-size: 0;
-  overflow: hidden;
+/* 開閉の動き：行の高さを 0fr → 1fr に変える（iPhoneを含む主なブラウザで滑らかに動く） */
+.m-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
   transition:
-    block-size 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
-    content-visibility 0.5s allow-discrete;
+    grid-template-rows 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+    visibility 0.55s;
 }
 
-.m-acc[open]::details-content {
-  block-size: auto;
+.m-acc-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.m-acc[data-open] > .m-acc-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
 
 /* 右端の「＋」：開くと縦線が回って「−」になる */
@@ -445,15 +448,27 @@ body {
   transform: rotate(90deg);
 }
 
-.m-acc[open] .m-acc-icon::after {
+.m-acc[data-open] .m-acc-icon::after {
   transform: rotate(0deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .m-acc::details-content,
+  .m-acc-panel,
   .m-acc-icon::before,
   .m-acc-icon::after {
     transition: none;
+  }
+}
+
+/* 幅の狭い画面では、最初から開いておく（自分で閉じたものだけ閉じる） */
+@media (max-width: 63.99rem) {
+  .m-acc-wide:not([data-closed]) > .m-acc-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .m-acc-wide:not([data-closed]) .m-acc-icon::after {
+    transform: rotate(0deg);
   }
 }
 
@@ -493,4 +508,70 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ページの切り替わり。終わったら transform を残さない（中の sticky が効かなくなるため） */
+@media (prefers-reduced-motion: no-preference) {
+  .m-page {
+    animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+/* 記事詳細のタグが、下から静かに現れる（順番は --i） */
+@media (prefers-reduced-motion: no-preference) {
+  .m-chip {
+    animation: chipRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 60ms + 120ms);
+  }
+}
+
+@keyframes chipRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* 絞り込みで記事が入れ替わるときの動き（View Transitions） */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 絞り込みのボタンは、黒い面の動きをそのまま見せる */
+::view-transition-old(column-filter) {
+  display: none;
+}
+
+::view-transition-new(column-filter) {
+  animation: none;
+}
+
+/* 動いている記事が、ヘッダーや丸ボタンの上にかぶらないようにする */
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+
+::view-transition-group(contact-fab) {
+  z-index: 11;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* モーダルが閉じている途中でも、ページを操作できるようにする */
+body:has(> [role="dialog"][data-state="closed"]) {
+  pointer-events: auto !important;
 }

@@ -11,6 +11,7 @@ export function ContactBanner({
 }: Omit<ComponentPropsWithRef<"div">, "children">) {
   return (
     <div
+      data-dark
       className={cn(
         "m-rise bg-foreground p-6 text-white md:p-12 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:p-16",
         className,
@@ -26,7 +27,8 @@ export function ContactBanner({
       <div className="mt-10 lg:col-span-5 lg:col-start-8 lg:mt-14 lg:flex lg:items-end">
         <div>
           <p className="tracking-[0.04em]">
-            ブランドやサービスを発信する、 全ての方へ。
+            <span className="inline-block">ブランドやサービスを発信する、</span>
+            <span className="inline-block">全ての方へ。</span>
             <br />
             まずはお気軽にご相談ください。
           </p>

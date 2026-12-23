@@ -211,6 +211,7 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
                   alt=""
                   fill
                   sizes="(min-width: 48rem) 14vw, 30vw"
+                  loading="eager"
                   className="object-cover"
                 />
               </div>

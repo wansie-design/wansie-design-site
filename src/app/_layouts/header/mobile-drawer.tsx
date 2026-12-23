@@ -117,6 +117,15 @@ export function MobileDrawer({
                 Contact
                 <span aria-hidden>→</span>
               </Link>
+              <a
+                href="https://mid-group.jp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex h-10 items-center justify-center gap-x-1.5 text-xs font-bold"
+              >
+                運営会社：株式会社mid
+                <span aria-hidden>↗</span>
+              </a>
             </div>
           </Container>
         </Dialog.Content>

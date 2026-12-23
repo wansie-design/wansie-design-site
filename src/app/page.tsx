@@ -13,7 +13,6 @@ import { FaqSection } from "./_faq-section";
 import { HeroSection } from "./_hero-section";
 import { NewsSection } from "./_news-section";
 import { ServiceMenuSection } from "./_service-menu-section";
-import { SupportSection } from "./_support-section";
 import { TrustSection } from "./_trust-section";
 import { WorksSection } from "./_works-section";
 
@@ -27,6 +26,11 @@ const JSON_LD = {
   url: SITE_URL,
   logo: `${SITE_URL}/wansie-logo.svg`,
   description: DESCRIPTIONS.base,
+  parentOrganization: {
+    "@type": "Organization",
+    name: "株式会社mid",
+    url: "https://mid-group.jp/",
+  },
 };
 
 export default async function Home() {
@@ -69,8 +73,6 @@ export default async function Home() {
         >
           <AboutUsSection />
           <WorksSection />
-          <ServiceMenuSection />
-          <SupportSection />
         </Container>
         {/* 実績のギャラリー：中央の小さな四角（ロゴ入り）が広がり、スクロールに合わせて実績が横に並んで進む */}
         <WorksGallery items={reelItems} />
@@ -82,6 +84,7 @@ export default async function Home() {
             "gap-y-20 md:gap-y-36 lg:gap-y-48",
           )}
         >
+          <ServiceMenuSection />
           <TrustSection />
           <NewsSection />
           <FaqSection />

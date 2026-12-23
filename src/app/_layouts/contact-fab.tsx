@@ -20,7 +20,7 @@ function isOverDark(button: HTMLElement) {
   if (!gallery) return false;
   const box = gallery.getBoundingClientRect();
   const travel = box.height - window.innerHeight;
-  return travel > 0 && -box.top / travel > 0.12;
+  return travel > 0 && -box.top / travel > 0.33;
 }
 
 const faceClassName =

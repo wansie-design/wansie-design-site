@@ -24,7 +24,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
       const rect = gallery.getBoundingClientRect();
       const travel = rect.height - vh;
       const progress = travel > 0 ? -rect.top / travel : 0;
-      setOverGallery(progress > 0.12 && rect.bottom > vh * 0.92);
+      setOverGallery(progress > 0.33 && rect.bottom > vh * 0.92);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

@@ -22,7 +22,7 @@ export const serviceItems = [
       "Shopify",
       "楽天モール",
       "Yahoo ショッピング",
-      "Q10モール",
+      "Qoo10",
       "Amazon",
     ],
   },
@@ -30,7 +30,7 @@ export const serviceItems = [
     title: "CMS",
     description:
       "STUDIO・WordPress・microCMSで、更新しやすい運用体制を構築。公開後に自走できるサイトをお渡しします。",
-    listItems: ["STUDIO", "Wordpress", "microCMS"],
+    listItems: ["STUDIO", "WordPress", "microCMS"],
   },
   {
     title: "Development",

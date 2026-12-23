@@ -40,6 +40,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
   return (
     <header
       data-hero={dark}
+      style={{ viewTransitionName: "site-header" }}
       className={cn(
         "group/header sticky top-0 z-(--z-header) border-b transition-colors duration-500",
         // トップでは、MVをヘッダーの下まで潜り込ませる

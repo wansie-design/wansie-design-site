@@ -1,125 +1,152 @@
-import { type ComponentPropsWithRef, type CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef } from "react";
 
 import styles from "./brand-map.module.css";
 
-// ブランドを中心に、DESIGN / WEB / SNS へ細い線で広がる図。
-const CENTER = { x: 300, y: 230 } as const;
+// ワンストップ支援の図：1本の線が輪になって、ブランド設計から運用までの5つの工程をつなぐ。
+const CENTER = { x: 300, y: 232 } as const;
+const R = 162;
 
-const NODES = [
-  { name: "DESIGN", x: 96, y: 92, anchor: "start" },
-  { name: "SNS", x: 508, y: 112, anchor: "end" },
-  { name: "WEB", x: 214, y: 392, anchor: "start" },
+const STEPS = [
+  {
+    en: "BRANDING",
+    ja: "ブランド設計",
+    angle: -90,
+  },
+  {
+    en: "DESIGN",
+    ja: "デザイン",
+    angle: -18,
+  },
+  { en: "PHOTO", ja: "撮影", angle: 54 },
+  {
+    en: "WEB / EC",
+    ja: "サイト構築",
+    angle: 126,
+  },
+  { en: "SNS", ja: "運用・発信", angle: 198 },
 ] as const;
 
-// 中央のまわりの、細い同心円（設計図の目盛りのような輪）
-const RINGS = [92, 150, 208] as const;
-
-// 主な3本の線が、各輪と交わる位置の目印（触れると、中央から外へ順に灯る）
-const NODE_DOTS = NODES.map((n) => {
-  const dx = n.x - CENTER.x;
-  const dy = n.y - CENTER.y;
-  const length = Math.hypot(dx, dy);
-  // 線の長さより外側の輪には、目印を置かない
-  return RINGS.filter((r) => r < length - 8).map((r) => ({
-    x: Number((CENTER.x + (dx / length) * r).toFixed(1)),
-    y: Number((CENTER.y + (dy / length) * r).toFixed(1)),
-  }));
+const pointAt = (angle: number) => ({
+  x: Number((CENTER.x + R * Math.cos((angle * Math.PI) / 180)).toFixed(1)),
+  y: Number((CENTER.y + R * Math.sin((angle * Math.PI) / 180)).toFixed(1)),
 });
 
-export function BrandMap(
-  props: Omit<ComponentPropsWithRef<"svg">, "children">,
-) {
-  const { className, ...rest } = props;
+export function BrandMap({ className }: { className?: string }) {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  // スクロールに合わせて線が一周し、線が届いた工程から順に灯る
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      return;
+    }
+    const nodes = svg.querySelectorAll("[data-node]");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = svg.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 図の中心が画面の下端に来たら描き始め、真ん中に着く手前（上から65%）で一周し終える
+      const center = rect.top + rect.height / 2;
+      const draw = Math.min(1, Math.max(0, (vh - center) / (vh * 0.35)));
+      svg.style.setProperty("--draw", draw.toFixed(3));
+      // 一周したら「完結」の動き
+      svg.toggleAttribute("data-done", draw >= 1);
+      const isOn = (i: number) => draw > 0 && draw >= i / STEPS.length;
+      nodes.forEach((node, i) => node.toggleAttribute("data-on", isOn(i)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    svg.setAttribute("data-scroll", "");
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      svg.removeAttribute("data-scroll");
+      svg.removeAttribute("data-done");
+    };
+  }, []);
 
   return (
     <svg
+      ref={svgRef}
+      aria-hidden="true"
       viewBox="0 0 600 460"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`${styles.map}${className ? ` ${className}` : ""}`}
-      {...rest}
     >
-      {/* 細い輪：中央を囲む目盛り。画面に入ると描かれる */}
-      <g>
-        {RINGS.map((r, i) => (
-          <circle
-            key={r}
-            className={styles.ring}
-            style={{ "--i": i } as CSSProperties}
-            cx={CENTER.x}
-            cy={CENTER.y}
-            r={r}
-            stroke="currentColor"
-            strokeOpacity="0.2"
-            pathLength="1"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </g>
+      {/* 下書きの輪と、その上をなぞる線 */}
+      <circle
+        cx={CENTER.x}
+        cy={CENTER.y}
+        r={R}
+        stroke="currentColor"
+        strokeOpacity="0.15"
+      />
+      <path
+        className={styles.loop}
+        d={`M ${CENTER.x} ${CENTER.y - R} a ${R} ${R} 0 1 1 -0.01 0`}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        pathLength="1"
+      />
 
-      {/* 主な3本：DESIGN / WEB / SNS */}
-      {NODES.map((n, ni) => (
-        <g key={n.name} className={styles.node}>
-          <line
-            className={styles.main}
-            x1={CENTER.x}
-            y1={CENTER.y}
-            x2={n.x}
-            y2={n.y}
-            stroke="currentColor"
-            pathLength="1"
-            vectorEffect="non-scaling-stroke"
-          />
-          {NODE_DOTS[ni].map((d, di) => (
+      {/* 一周したら、外側に細い線がもう一周する */}
+      <path
+        className={styles.halo}
+        d={`M ${CENTER.x} ${CENTER.y - R - 9} a ${R + 9} ${R + 9} 0 1 1 -0.01 0`}
+        stroke="currentColor"
+        strokeWidth="0.75"
+        pathLength="1"
+      />
+
+      {STEPS.map((step) => {
+        const { x, y } = pointAt(step.angle);
+        const top = step.angle === -90;
+        const right = x > CENTER.x;
+        const textX = top ? x : right ? x + 16 : x - 16;
+        const textY = top ? y - 34 : y - 2;
+        const anchor = top ? "middle" : right ? "start" : "end";
+        return (
+          <g key={step.en} className={styles.node} data-node="">
             <circle
-              key={di}
-              className={styles.dot}
-              style={{ "--i": di } as CSSProperties}
-              cx={d.x}
-              cy={d.y}
-              r="2.2"
+              className={styles.point}
+              cx={x}
+              cy={y}
+              r="6"
               fill="currentColor"
             />
-          ))}
-          <rect
-            className={styles.square}
-            x={n.x - 4}
-            y={n.y - 4}
-            width="8"
-            height="8"
-            fill="currentColor"
-          />
-          <text
-            x={n.anchor === "start" ? n.x + 14 : n.x - 14}
-            y={n.y + 4}
-            textAnchor={n.anchor}
-            className={styles.label}
-          >
-            {n.name}
-          </text>
-          {/* 触れやすいように、見えない当たり判定を広めに */}
-          <rect
-            x={n.anchor === "start" ? n.x - 24 : n.x - 100}
-            y={n.y - 22}
-            width="124"
-            height="44"
-            fill="transparent"
-          />
-        </g>
-      ))}
+            <text
+              x={textX}
+              y={textY}
+              textAnchor={anchor}
+              className={styles.label}
+            >
+              {step.en}
+            </text>
+            <text
+              x={textX}
+              y={textY + 18}
+              textAnchor={anchor}
+              className={styles.sub}
+            >
+              {step.ja}
+            </text>
+          </g>
+        );
+      })}
 
-      {/* 中央：WANSIE のマークと BRAND（触れると、輪が広がる） */}
+      {/* 中央：WANSIE のマークと「ONE STOP」。一周したら、丸い面が広がって白黒が反転する */}
       <g className={styles.core}>
-        <circle cx={CENTER.x} cy={CENTER.y} r="44" fill="#fff" />
-        <circle
-          cx={CENTER.x}
-          cy={CENTER.y}
-          r="44"
-          stroke="currentColor"
-          strokeWidth="1"
-        />
+        <circle cx={CENTER.x} cy={CENTER.y} r="118" fill="#fff" />
         <g
-          transform={`translate(${CENTER.x - 230 * 0.62} ${CENTER.y - 217 * 0.62}) scale(0.62)`}
+          transform={`translate(${CENTER.x - 230 * 0.62} ${CENTER.y - 14 - 217 * 0.62}) scale(0.62)`}
         >
           <path
             d="M264.646 179.612C264.577 179.51 264.486 179.425 264.378 179.36C255.307 171.066 243.232 166 230 166C211.376 166 195.054 176.035 186.154 190.981C186.079 191.061 186.026 191.152 185.993 191.254C181.549 198.815 179 207.613 179 217C179 245.119 201.876 268 230 268C258.124 268 281 245.124 281 217C281 202.247 274.697 188.935 264.652 179.612H264.646ZM198.24 179.205L204.795 194.172L196.398 212.679L187.648 191.602C190.476 186.906 194.063 182.713 198.235 179.2L198.24 179.205ZM263.297 253.451H246.033C245.588 253.451 245.229 253.81 245.229 254.254C245.229 254.698 245.588 255.057 246.033 255.057H261.455C252.908 262.136 241.941 266.394 230.005 266.394C218.069 266.394 207.745 262.377 199.306 255.668H213.892C214.16 255.668 214.412 255.534 214.562 255.309C214.712 255.084 214.739 254.8 214.631 254.554L202.572 226.109H229.502V254.864C229.502 255.309 229.861 255.668 230.305 255.668C230.75 255.668 231.108 255.309 231.108 254.864V225.3C231.108 224.856 230.75 224.497 230.305 224.497C230.3 224.497 230.289 224.497 230.284 224.497H201.362C201.094 224.497 200.843 224.631 200.693 224.856C200.543 225.081 200.516 225.364 200.623 225.611L212.682 254.056H197.389C187.102 245.001 180.606 231.747 180.606 217C180.606 208.443 182.797 200.389 186.641 193.364L195.627 215.008C195.75 215.303 196.034 215.501 196.355 215.501H196.366C196.682 215.501 196.966 215.319 197.1 215.029L205.662 196.153L213.303 213.6C213.432 213.889 213.716 214.076 214.032 214.082C214.348 214.082 214.637 213.9 214.771 213.61L230.08 179.923L247.398 212.47H227.312C226.867 212.47 226.509 212.829 226.509 213.273C226.509 213.717 226.867 214.076 227.312 214.076H248.737C249.021 214.076 249.278 213.926 249.428 213.685C249.572 213.444 249.583 213.144 249.449 212.893L230.728 177.727C230.584 177.459 230.295 177.277 229.995 177.304C229.689 177.315 229.416 177.497 229.288 177.775L214.048 211.308L206.551 194.188L213.694 178.445C213.876 178.043 213.694 177.567 213.293 177.379C212.886 177.197 212.415 177.379 212.227 177.781L205.683 192.212L199.531 178.156C207.927 171.548 218.514 167.606 230 167.606C242.755 167.606 254.402 172.469 263.174 180.437V209.958L246.584 177.738C246.381 177.342 245.899 177.186 245.502 177.39C245.106 177.593 244.951 178.075 245.154 178.472L263.259 213.642C263.398 213.916 263.677 214.076 263.971 214.076C264.036 214.076 264.1 214.071 264.159 214.055C264.518 213.969 264.775 213.642 264.775 213.273V181.963C273.792 190.916 279.388 203.318 279.388 217C279.388 231.421 273.177 244.412 263.291 253.451H263.297Z"
@@ -138,11 +165,17 @@ export function BrandMap(
           x={CENTER.x}
           y={CENTER.y + 66}
           textAnchor="middle"
-          className={styles.label}
+          className={`${styles.label} ${styles.oneStop}`}
         >
-          BRAND
+          ONE STOP
         </text>
-        <circle cx={CENTER.x} cy={CENTER.y} r="76" fill="transparent" />
+        <circle
+          className={styles.invert}
+          cx={CENTER.x}
+          cy={CENTER.y}
+          r="118"
+          fill="#fff"
+        />
       </g>
     </svg>
   );

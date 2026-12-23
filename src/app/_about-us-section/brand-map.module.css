@@ -4,110 +4,104 @@
 }
 
 .label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   fill: currentColor;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 主な線：ふだんは細く、触れると太くなる */
-.main {
-  stroke-width: 1;
-  transition: stroke-width 0.3s ease;
-}
-
-.square {
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* 輪の上の目印：ふだんは見えない。触れると、中央から外へ順に灯る */
-.dot {
-  opacity: 0;
-  transition: opacity 0.3s ease calc(var(--i) * 90ms);
-}
-
-.ring {
-  transition:
-    stroke-opacity 0.4s ease,
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.node,
-.core {
-  cursor: default;
+.sub {
+  font-size: 13px;
+  fill: currentColor;
+  opacity: 0.7;
 }
 
 .node {
-  transition: opacity 0.35s ease;
+  transition: opacity 0.4s ease;
 }
 
-/* 主なノードに触れたとき */
-.node:hover .main {
-  stroke-width: 2.2;
+.point {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.node:hover .square {
-  transform: scale(1.8);
+.node:hover .point {
+  transform: scale(1.6);
 }
 
-.node:hover .dot {
-  opacity: 1;
+/* スクロール連動（--draw は 0〜1）。動きを減らす設定では、はじめから全部見せる */
+.map[data-scroll] .loop {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw, 0));
 }
 
-.node:hover .label {
-  transform: translateX(4px);
+.map[data-scroll] .node:not([data-on]) {
+  opacity: 0.18;
 }
 
-.node:has(text[text-anchor="end"]):hover .label {
-  transform: translateX(-4px);
+.map[data-scroll] .node:not([data-on]) .point {
+  transform: scale(0.6);
 }
 
-/* ほかの2本は、すこし引く */
-.map:has(.node:hover) .node:not(:hover) {
-  opacity: 0.3;
+/* 完結：中央の白黒が反転し、外側の細い線がもう一周して、「ONE STOP」の字間が少しひらく */
+.halo {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.3s ease;
 }
 
-.map:has(.node:hover) .ring {
-  stroke-opacity: 0.35;
+.oneStop {
+  transition: letter-spacing 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 中央に触れたとき：輪が、外へ順に広がる。主な3本は、そろって太くなる */
-.map:has(.core:hover) .ring {
-  transform: scale(1.06);
-  stroke-opacity: 0.4;
+.map[data-done] .halo {
+  opacity: 0.55;
+  stroke-dashoffset: 0;
 }
 
-.map:has(.core:hover) .main {
-  stroke-width: 1.6;
+.map[data-done] .oneStop {
+  letter-spacing: 0.34em;
 }
 
-.map:has(.core:hover) .dot {
-  opacity: 1;
+/* 白い丸を「差の絶対値」で重ねると、重なった部分だけ色が反転する（白→黒、黒→白） */
+.core {
+  isolation: isolate;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* 画面に入ると、輪と線が描かれる（対応ブラウザのみ） */
-  @supports (animation-timeline: view()) {
-    .ring,
-    .main {
-      stroke-dasharray: 1;
-      animation: extend linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 90%;
-    }
+.invert {
+  mix-blend-mode: difference;
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+  pointer-events: none;
+}
 
-    @keyframes extend {
-      from {
-        stroke-dashoffset: 1;
-      }
-      to {
-        stroke-dashoffset: 0;
-      }
-    }
+.map[data-done] .invert {
+  transform: scale(1);
+}
+
+/* スマホは図が小さく表示されるので、文字を大きくする */
+@media (max-width: 39.99rem) {
+  .label {
+    font-size: 21px;
+    letter-spacing: 0.06em;
+  }
+
+  .sub {
+    font-size: 20px;
+    translate: 0 6px;
+  }
+
+  .node text:first-of-type {
+    translate: 0 -2px;
+  }
+
+  .map[data-done] .oneStop {
+    letter-spacing: 0.2em;
   }
 }

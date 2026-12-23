@@ -1,106 +1,37 @@
-import { notFound } from "next/navigation";
-
 import { getWorks } from "@/api-client/endpoints/work";
-import { type GetWorksResponse } from "@/api-client/models/work";
-import { createQueryString } from "@/shared/create-query-string";
 
 import { HeadingLv1 } from "../_ui/heading";
 import { WORKS_CATEGORY_TEXT } from "./categories";
 import { CATEGORY_IDS } from "./models/category-id";
-import { type WorkCardScrollViewProps } from "./work-card-scroll-view";
 import { WorksShowcase } from "./works-showcase";
 
-const LIMIT = 3;
-
-function mapResponseToWorkCardItemsProps(
-  response: GetWorksResponse,
-  linkCategoryId: string,
-): WorkCardScrollViewProps["items"] {
-  return response.contents.map((work) => ({
-    id: work.id,
-    href: `/works/${work.id}`,
-    thumbnailSrc: work.thumbnail?.url,
-    title: work.siteName,
-    companyName: work.companyName,
-    keywordTagLinks: work.keywords.map((keyword) => {
-      const queryString = createQueryString({
-        category: linkCategoryId,
-        keyword: keyword.id,
-      });
-
-      return {
-        href: `/works?${queryString}`,
-        label: keyword.name,
-      };
-    }),
-  }));
-}
+const CATEGORIES = [
+  { id: CATEGORY_IDS.BRANDING, ...WORKS_CATEGORY_TEXT.branding },
+  { id: CATEGORY_IDS.ONLINE_COMMERCE, ...WORKS_CATEGORY_TEXT.onlineCommerce },
+  {
+    id: CATEGORY_IDS.WEB_COMMUNICATION,
+    ...WORKS_CATEGORY_TEXT.webCommunication,
+  },
+].map((c) => ({ ...c, viewMoreHref: `/works?category=${c.id}` }));
 
 export async function WorksSection() {
-  const [
-    brandingDesignWorksResponse,
-    onlineCommerceWorksResponse,
-    webCommunicationWorksResponse,
-  ] = await Promise.all([
-    getWorks({
-      limit: LIMIT,
-      filters: `categories[contains]${CATEGORY_IDS.BRANDING}`,
+  // 分野ごとに、写真を1枚だけ添える（取得できないときは、文章だけで表示する）
+  const categories = await Promise.all(
+    CATEGORIES.map(async (category) => {
+      const response = await getWorks({
+        limit: 1,
+        filters: `categories[contains]${category.id}`,
+      });
+      return {
+        ...category,
+        imageSrc: response?.contents[0]?.thumbnail?.url,
+      };
     }),
-    getWorks({
-      limit: LIMIT,
-      filters: `categories[contains]${CATEGORY_IDS.ONLINE_COMMERCE}`,
-    }),
-    getWorks({
-      limit: LIMIT,
-      filters: `categories[contains]${CATEGORY_IDS.WEB_COMMUNICATION}`,
-    }),
-  ]);
-
-  if (
-    !brandingDesignWorksResponse ||
-    !onlineCommerceWorksResponse ||
-    !webCommunicationWorksResponse
-  ) {
-    notFound();
-  }
-
-  if (
-    brandingDesignWorksResponse.totalCount === 0 &&
-    onlineCommerceWorksResponse.totalCount === 0 &&
-    webCommunicationWorksResponse.totalCount === 0
-  ) {
-    return null;
-  }
-
-  const categories = [
-    {
-      id: CATEGORY_IDS.BRANDING,
-      ...WORKS_CATEGORY_TEXT.branding,
-      response: brandingDesignWorksResponse,
-    },
-    {
-      id: CATEGORY_IDS.ONLINE_COMMERCE,
-      ...WORKS_CATEGORY_TEXT.onlineCommerce,
-      response: onlineCommerceWorksResponse,
-    },
-    {
-      id: CATEGORY_IDS.WEB_COMMUNICATION,
-      ...WORKS_CATEGORY_TEXT.webCommunication,
-      response: webCommunicationWorksResponse,
-    },
-  ]
-    .filter(({ response }) => response.totalCount > 0)
-    .map(({ id, title, description, response }) => ({
-      id,
-      title,
-      description,
-      viewMoreHref: `/works?category=${id}`,
-      items: mapResponseToWorkCardItemsProps(response, id),
-    }));
+  );
 
   return (
     <section>
-      <HeadingLv1 variant="bordered">Works</HeadingLv1>
+      <HeadingLv1 variant="bordered">What we do</HeadingLv1>
 
       <div className="mt-8 md:mt-14">
         <WorksShowcase categories={categories} />

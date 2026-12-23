@@ -1,0 +1,84 @@
+/* 動きを減らす設定や、四角が広がる演出がないときは、出さない */
+.layer {
+  display: none;
+}
+
+.window {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.column,
+.row {
+  position: absolute;
+  background: #111;
+}
+
+.column {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--at) * (100% - 1px));
+  width: 1px;
+  transform-origin: center;
+}
+
+.row {
+  right: 0;
+  left: 0;
+  top: calc(var(--at) * 100%);
+  height: 1px;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .layer {
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+
+    /* 四角が広がりはじめるのと同時に、中央の線から順に伸びて濃くなる（四角の動きは contain 0%〜14%） */
+    .column,
+    .row {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --gallery;
+      animation-range: contain calc(var(--o) * 0.6%) contain
+        calc(5% + var(--o) * 1%);
+    }
+
+    .column {
+      animation-name: drawColumn;
+    }
+
+    .row {
+      animation-name: drawRow;
+    }
+
+    @keyframes drawColumn {
+      from {
+        transform: scaleY(0);
+        opacity: 0.04;
+      }
+      to {
+        transform: scaleY(1);
+        opacity: 0.62;
+      }
+    }
+
+    @keyframes drawRow {
+      from {
+        transform: scaleX(0);
+        opacity: 0.04;
+      }
+      to {
+        transform: scaleX(1);
+        opacity: 0.62;
+      }
+    }
+  }
+}

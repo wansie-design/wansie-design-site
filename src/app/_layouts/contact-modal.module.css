@@ -1,10 +1,10 @@
-/* パッと浮かぶ：少し小さい状態から、すばやく（0.18秒）元の大きさへ。閉じるときはさらに速く */
+/* パッと浮かぶ：少し小さい状態から、すばやく（0.18秒）元の大きさへ。閉じるときは、ゆっくり下がりながら消える */
 .panel[data-state="open"] {
   animation: contactPopIn 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 .panel[data-state="closed"] {
-  animation: contactPopOut 0.12s ease-in forwards;
+  animation: contactPopOut 0.55s cubic-bezier(0.45, 0, 0.55, 1) forwards;
 }
 
 @keyframes contactPopIn {
@@ -21,7 +21,23 @@
 @keyframes contactPopOut {
   to {
     opacity: 0;
-    scale: 0.98;
+    scale: 0.85;
+    transform: translateY(4rem);
+  }
+}
+
+/* スマホ・タブレットは、右下の丸ボタンへ吸い込まれるように閉じる（位置指定の translate とは別に動かす） */
+@media (max-width: 63.99rem) {
+  .panel {
+    transform-origin: bottom right;
+  }
+
+  @keyframes contactPopOut {
+    to {
+      opacity: 0;
+      scale: 0.2;
+      transform: translateY(4rem);
+    }
   }
 }
 
@@ -30,4 +46,9 @@
   .panel[data-state="closed"] {
     animation: none;
   }
+}
+
+/* 閉じている途中のパネルは、操作を受け付けず、下のページをそのまま触れるようにする */
+.panel[data-state="closed"] {
+  pointer-events: none !important;
 }

@@ -7,8 +7,10 @@ import { join } from "@/shared/design-system/lib/cn";
 import {
   DESCRIPTIONS,
   OGP_IMAGE_PATH,
+  SITE_TITLE,
   SITE_URL,
 } from "@/shared/metadata/constant";
+import { PageTransition } from "@/shared/motion/page-transition";
 import { SmoothScroll } from "@/shared/motion/smooth-scroll";
 
 import { ContactModal } from "./_layouts/contact-modal";
@@ -31,11 +33,11 @@ const dmSerifText = DM_Serif_Text({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "WANSIE DESIGN",
+  title: SITE_TITLE,
   description: DESCRIPTIONS.base,
   openGraph: {
     type: "website",
-    title: "WANSIE DESIGN",
+    title: SITE_TITLE,
     description: DESCRIPTIONS.base,
     images: OGP_IMAGE_PATH,
   },
@@ -58,12 +60,13 @@ export default function RootLayout({
         <SmoothScroll />
         <Header />
         <ContactModal />
-        <main>{children}</main>
-        <div className="mt-auto">
-          <FooterReveal>
-            <Footer />
-          </FooterReveal>
-        </div>
+        {/* フッターより手前に、不透明で置く（下からフッターが現れる演出のため） */}
+        <main className="bg-background relative z-[1]">
+          <PageTransition>{children}</PageTransition>
+        </main>
+        <FooterReveal>
+          <Footer />
+        </FooterReveal>
       </body>
     </html>
   );

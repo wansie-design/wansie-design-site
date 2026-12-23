@@ -1,6 +1,5 @@
 "use client";
 
-import { format, parseISO } from "date-fns";
 import { useRef, useState } from "react";
 
 import { type getNewsRSSItems } from "@/api-client/endpoints/news";
@@ -10,12 +9,21 @@ type SomeRequired<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>;
 
 // ----------------------------------------
 
-type DateFormatTemplate = "yyyy.MM.dd" | "yyyy-MM-dd";
-
-function dateFormat(isoString: string, template: DateFormatTemplate) {
-  const date = parseISO(isoString);
-  return format(date, template);
+// サーバー（UTC）とブラウザで日付がずれないように、日本時間で整える（2026-01-31 の形）
+function dateOf(isoString: string) {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(
+    new Date(isoString),
+  );
 }
+
+// サイト内の記事は同じタブで、外部（note）は新しいタブで開く
+function externalProps(href: string) {
+  return href.startsWith("/")
+    ? {}
+    : { target: "_blank", rel: "noopener noreferrer" };
+}
+
+// ----------------------------------------
 
 export type NewsRSSItem = Exclude<
   Awaited<ReturnType<typeof getNewsRSSItems>>,
@@ -96,15 +104,14 @@ export function TopNewsListView({
           >
             <a
               href={link}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...externalProps(link)}
               className="group flex flex-col gap-y-1 py-6 outline-current sm:grid sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-x-6 md:py-8 lg:grid-cols-[12rem_1fr_auto] lg:[@media(hover:hover)]:pr-[calc(min(24vw,22rem)+2.5rem)]"
             >
               <time
                 className="text-foreground/60 text-xs tracking-[0.08em] tabular-nums"
-                dateTime={dateFormat(isoDate, "yyyy-MM-dd")}
+                dateTime={dateOf(isoDate)}
               >
-                {dateFormat(isoDate, "yyyy.MM.dd")}
+                {dateOf(isoDate).replaceAll("-", ".")}
               </time>
               <div className="transition-transform duration-500 ease-out group-hover:translate-x-1.5 md:text-lg">
                 {title ?? "-"}
@@ -123,8 +130,7 @@ export function TopNewsListView({
         <ViewMore
           as="a"
           href={viewMoreHref}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...externalProps(viewMoreHref)}
           arrow="right"
         />
       </div>

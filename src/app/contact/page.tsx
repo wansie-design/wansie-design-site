@@ -9,11 +9,12 @@ import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 import { ContactForm } from "./_contact-form";
 
 export const metadata: Metadata = {
-  title: "CONTACT | WANSIE DESIGN",
+  alternates: { canonical: "/contact" },
+  title: "制作のご相談・お問い合わせ｜WANSIE DESIGN",
   description: DESCRIPTIONS.contact,
   openGraph: {
     type: "website",
-    title: "CONTACT | WANSIE DESIGN",
+    title: "制作のご相談・お問い合わせ｜WANSIE DESIGN",
     description: DESCRIPTIONS.contact,
     images: OGP_IMAGE_PATH,
   },

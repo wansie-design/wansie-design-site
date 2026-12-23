@@ -5,6 +5,7 @@
 
 .stage {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -16,6 +17,13 @@
   /* 実績1枚の幅：画面の幅と高さに収まる大きさ（縦横比 16:10） */
   --w: min(80vw, calc((100svh - var(--height-header) - 18rem) * 1.6), 60rem);
   --gap: clamp(0.875rem, 2.4vw, 2.25rem);
+}
+
+/* 見出し・実績・下の行をまとめた箱（四角が広がるのに合わせて、大きくなる） */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vh, 2rem);
 }
 
 .logo {
@@ -70,19 +78,26 @@
   transform-origin: left;
 }
 
+.now,
+.headLine {
+  display: none;
+}
+
 /* 動きを減らさない設定：ページ上で長く固定し、スクロールで実績が横に進む */
 @media (prefers-reduced-motion: no-preference) {
   .gallery {
-    min-height: calc(100svh + var(--n) * 55svh);
+    min-height: calc(100lvh + var(--n) * 55svh);
   }
 
   .stage {
     position: sticky;
     /* 暗い面をヘッダーの下まで広げる（ヘッダーは透明になって重なる） */
     top: 0;
-    height: 100svh;
-    min-height: 30rem;
-    padding-block: var(--height-header) 0;
+    /* スマホでツールバーが隠れて画面が伸びても、下に白が出ないように、面は伸びたときの高さにする。
+       中身は、ツールバーが出ているときの高さの中に置く */
+    height: 100lvh;
+    min-height: max(30rem, 100dvh);
+    padding-block: var(--height-header) calc(100lvh - 100svh);
     transform-origin: 50% 100%;
     will-change: transform;
     --sq: clamp(9rem, 24vw, 18rem);
@@ -96,6 +111,12 @@
 
     .stage {
       animation: galleryExpand cubic-bezier(0.65, 0, 0.35, 1) both;
+      animation-timeline: --gallery;
+      animation-range: contain 0% contain 14%;
+    }
+
+    .content {
+      animation: galleryContent cubic-bezier(0.65, 0, 0.35, 1) both;
       animation-timeline: --gallery;
       animation-range: contain 0% contain 14%;
     }
@@ -124,12 +145,126 @@
   }
 }
 
+/* 写真の下の情報（動きを減らす設定では、各カードの下の名前を使う） */
+@media (prefers-reduced-motion: no-preference) {
+  .now {
+    display: block;
+  }
+}
+
+/* PC：写真だけが横に流れ、見出し・情報・下の行は、中央の写真の幅に揃える */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  .stage {
+    --w: min(70vw, calc((100svh - var(--height-header) - 18rem) * 1.6), 60rem);
+  }
+
+  .content {
+    gap: clamp(0.875rem, 2.2svh, 1.5rem);
+  }
+
+  .head,
+  .now,
+  .foot {
+    width: var(--w);
+    min-width: 40rem;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+}
+
+/* スマホ：左右は1本の余白に揃え、「見出し → 写真と情報 → ボタン」の3段に組む */
+@media (prefers-reduced-motion: no-preference) and (max-width: 39.99rem) {
+  .stage {
+    justify-content: flex-start;
+    --w: calc(100vw - 2rem);
+    --gap: 2rem;
+  }
+
+  .content {
+    flex: 1;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 0;
+    padding-block: 0.75rem 1rem;
+  }
+
+  /* 見出しと番号は、下の端を揃えて1行に。下の線で、進み具合を見せる */
+  .head {
+    flex-wrap: wrap;
+    align-items: flex-end;
+    row-gap: 0.75rem;
+  }
+
+  .head p {
+    line-height: 1;
+  }
+
+  .headLine {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: rgb(255 255 255 / 0.25);
+  }
+
+  .headLine > span {
+    display: block;
+    height: 100%;
+    background: #fff;
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  /* 写真と情報は、ひとかたまりで残りの高さの中央に */
+  .track {
+    margin-top: auto;
+  }
+
+  .now {
+    margin-top: 1rem;
+    margin-bottom: auto;
+  }
+
+  /* 右下の丸いContactボタンと、同じ高さで横に並べる */
+  .foot {
+    align-items: center;
+    padding-right: 6.25rem;
+  }
+
+  .bar {
+    display: none;
+  }
+}
+
+/* 背の低い画面では、実績名だけにする */
+@media (max-width: 39.99rem) and (max-height: 40rem) {
+  .extra {
+    display: none;
+  }
+}
+
 @keyframes galleryExpand {
   from {
     clip-path: inset(calc(50% - var(--sq) / 2) calc(50% - var(--sq) / 2));
   }
   to {
     clip-path: inset(0);
+  }
+}
+
+/* 小さいところから大きくなる。最初はロゴを見せるため、少し遅れて浮かび上がる */
+@keyframes galleryContent {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  30% {
+    opacity: 0;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
   }
 }
 

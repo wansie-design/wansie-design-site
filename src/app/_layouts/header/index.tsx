@@ -16,14 +16,14 @@ export function Header() {
       >
         <div className="flex items-center gap-x-3">
           <HeaderHomeLink />
-          <p className="hidden pt-3 text-sm font-semibold lg:inline">
+          <p className="hidden pt-3 text-sm font-semibold xl:inline">
             bring power to your brands.
           </p>
         </div>
-        <MobileDrawer triggerClassName="md:hidden" />
+        <MobileDrawer triggerClassName="lg:hidden" />
         <nav
           aria-label="グローバルナビゲーション"
-          className="hidden items-center gap-x-6 md:flex"
+          className="hidden items-center gap-x-6 lg:flex"
         >
           <ul className="flex gap-x-4">
             {NAV_ITEMS.filter(

@@ -17,12 +17,13 @@ import { WorksSearchBar } from "./_ui/works-search-bar";
 import { WorksSearchResult } from "./_ui/works-search-result";
 
 export const metadata: Metadata = {
-  title: "WORKS | WANSIE DESIGN",
-  description: DESCRIPTIONS.base,
+  alternates: { canonical: "/works" },
+  title: "制作実績（WEBサイト・ブランディング）｜WANSIE DESIGN",
+  description: DESCRIPTIONS.works,
   openGraph: {
     type: "website",
-    title: "WORKS | WANSIE DESIGN",
-    description: DESCRIPTIONS.base,
+    title: "制作実績（WEBサイト・ブランディング）｜WANSIE DESIGN",
+    description: DESCRIPTIONS.works,
     images: OGP_IMAGE_PATH,
   },
 };
@@ -100,7 +101,7 @@ export default async function Page({
         />
       </div>
 
-      <Container wide className="relative pt-24 pb-10 md:pt-40 md:pb-16">
+      <Container wide className="relative pt-24 pb-4 md:pt-40 md:pb-16">
         <ContactBanner />
       </Container>
     </div>

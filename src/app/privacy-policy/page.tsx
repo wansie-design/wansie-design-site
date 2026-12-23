@@ -8,12 +8,13 @@ import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading"
 import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 export const metadata: Metadata = {
-  title: "PRIVACY POLICY | WANSIE DESIGN",
-  description: DESCRIPTIONS.base,
+  alternates: { canonical: "/privacy-policy" },
+  title: "プライバシーポリシー｜WANSIE DESIGN",
+  description: DESCRIPTIONS.privacy,
   openGraph: {
     type: "website",
-    title: "PRIVACY POLICY | WANSIE DESIGN",
-    description: DESCRIPTIONS.base,
+    title: "プライバシーポリシー｜WANSIE DESIGN",
+    description: DESCRIPTIONS.privacy,
     images: OGP_IMAGE_PATH,
   },
 };

@@ -8,12 +8,13 @@ import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading"
 import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 export const metadata: Metadata = {
-  title: "COMPANY | WANSIE DESIGN",
-  description: DESCRIPTIONS.base,
+  alternates: { canonical: "/company" },
+  title: "会社概要｜WANSIE DESIGN",
+  description: DESCRIPTIONS.company,
   openGraph: {
     type: "website",
-    title: "COMPANY | WANSIE DESIGN",
-    description: DESCRIPTIONS.base,
+    title: "会社概要｜WANSIE DESIGN",
+    description: DESCRIPTIONS.company,
     images: OGP_IMAGE_PATH,
   },
 };

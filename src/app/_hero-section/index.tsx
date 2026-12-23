@@ -25,7 +25,7 @@ export function HeroSection() {
           {/* next/image：表示サイズに合わせた軽い画像（AVIF/WebP）を配信し、最初に先読みする */}
           {/* 2枚の写真を、もやっとぼかしながら交互に見せる。下が1枚目、上に2枚目が重なる */}
           <div className={join("absolute inset-0", styles.drift)}>
-            <div className={join("absolute inset-0", styles.first)}>
+            <div className="absolute inset-0">
               <Image
                 src="/images/main-visual-look.jpg"
                 alt=""
@@ -39,6 +39,25 @@ export function HeroSection() {
                   "object-cover object-[50%_50%] sm:object-[50%_36%]",
                   styles.bgMotion,
                 )}
+              />
+            </div>
+            {/* 切り替えの「もや」は、先にぼかした小さい画像を重ねて、濃さだけを変える（軽くするため） */}
+            <div className={join("absolute inset-0", styles.hazeFirst)}>
+              <Image
+                src="/images/main-visual-look-blur.jpg"
+                alt=""
+                fill
+                unoptimized
+                className="object-cover object-[50%_50%] sm:object-[50%_36%]"
+              />
+            </div>
+            <div className={join("absolute inset-0", styles.hazeSecond)}>
+              <Image
+                src="/images/main-visual-new-blur.jpg"
+                alt=""
+                fill
+                unoptimized
+                className="object-cover object-[50%_0%] sm:object-[50%_24%]"
               />
             </div>
             <div className={join("absolute inset-0", styles.second)}>

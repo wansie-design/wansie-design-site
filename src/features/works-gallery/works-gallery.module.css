@@ -187,10 +187,6 @@
       height: var(--ph);
       overflow: hidden;
       background: #111;
-      animation: tileColor linear both;
-      animation-timeline: --gallery;
-      animation-range: contain calc(1% + (5 - var(--i)) * 1%) contain
-        calc(5% + (5 - var(--i)) * 1%);
     }
 
     .tileLabel {
@@ -419,15 +415,6 @@
     translate: calc(var(--x) * -1) calc(var(--y) * -1 + var(--label) / 4);
     /* 合わさるときに、ほんの少しだけ大きくなる */
     scale: 1.08;
-  }
-}
-
-@keyframes tileColor {
-  from {
-    filter: grayscale(1);
-  }
-  to {
-    filter: grayscale(0);
   }
 }
 

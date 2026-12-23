@@ -55,6 +55,18 @@ const HOLD = 0.06;
 // 抜けるとき、画面が小さくなる量（1 → 1 - SHRINK）と、角の丸み(px)
 const SHRINK = 0.08;
 
+function ViewAllLink({ className }: { className: string }) {
+  return (
+    <Link
+      href="/works"
+      className={`inline-flex shrink-0 items-center justify-center gap-x-3 border border-white text-sm font-bold tracking-[0.12em] transition-colors duration-300 hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black ${className}`}
+    >
+      実績をすべて見る
+      <span aria-hidden>→</span>
+    </Link>
+  );
+}
+
 // 実績のギャラリー：最初は画面中央の小さな四角（ロゴ入り）。広がると画面に固定され、スクロールで実績が横に進む。
 // 中央の実績ほど大きく明るく、両脇は小さく暗く。最後は、画面が少し小さくなりながら次の面へ抜ける。
 // 動きを減らす設定のときは、固定せず、横にスワイプして見る並びにする。
@@ -177,9 +189,13 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
 
         <div className={styles.content}>
           <Container wide className={styles.head}>
-            <h2 className="text-2xl font-medium tracking-[0.04em] max-sm:motion-safe:text-[length:min(22vw,11svh)] max-sm:motion-safe:leading-[0.82] max-sm:motion-safe:tracking-[-0.05em] md:text-3xl">
-              Works
-            </h2>
+            <div className="flex items-center gap-x-8">
+              <h2 className="text-2xl font-medium tracking-[0.04em] max-sm:motion-safe:text-[length:min(22vw,11svh)] max-sm:motion-safe:leading-[0.82] max-sm:motion-safe:tracking-[-0.05em] md:text-3xl">
+                Works
+              </h2>
+              {/* 画面が低いPCでも隠れないように、広い画面では見出しの隣に置く */}
+              <ViewAllLink className="h-10 px-5 max-sm:hidden" />
+            </div>
             <p className="text-sm tracking-[0.12em] tabular-nums">
               <span ref={numberRef} className="text-xl md:text-2xl">
                 01
@@ -280,13 +296,7 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
             <span className={styles.bar} aria-hidden="true">
               <span ref={barRef} className={styles.barFill} />
             </span>
-            <Link
-              href="/works"
-              className="inline-flex h-12 shrink-0 items-center justify-center gap-x-3 border border-white px-6 text-sm font-bold tracking-[0.12em] transition-colors duration-300 hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black max-sm:motion-safe:h-[4.5rem] max-sm:motion-safe:flex-1"
-            >
-              実績をすべて見る
-              <span aria-hidden>→</span>
-            </Link>
+            <ViewAllLink className="h-12 px-6 max-sm:motion-safe:h-[4.5rem] max-sm:motion-safe:flex-1 sm:hidden" />
           </Container>
         </div>
       </div>

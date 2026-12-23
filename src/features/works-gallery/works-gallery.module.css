@@ -155,7 +155,8 @@
 /* PC：写真だけが横に流れ、見出し・情報・下の行は、中央の写真の幅に揃える */
 @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
   .stage {
-    --w: min(70vw, calc((100svh - var(--height-header) - 18rem) * 1.6), 60rem);
+    /* 21rem は、見出し・写真の下の情報・進み具合の線と、その間の余白 */
+    --w: min(70vw, calc((100svh - var(--height-header) - 21rem) * 1.6), 60rem);
   }
 
   .content {

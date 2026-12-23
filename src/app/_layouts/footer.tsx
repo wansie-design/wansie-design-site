@@ -10,11 +10,12 @@ const primaryNavItems = [
   { href: "/columns", label: "Column" },
   { href: `/#${IDS.serviceMenu}`, label: "Service menu" },
   { href: `/#${IDS.news}`, label: "News" },
+  { href: "/company", label: "Company" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
 const secondaryNavItems = [
-  { href: "/company", label: "会社概要" },
+  { href: "https://mid-group.jp/", label: "株式会社mid ↗" },
   { href: "https://mid-group.jp/news/privacy", label: "プライバシーポリシー" },
 ] as const;
 

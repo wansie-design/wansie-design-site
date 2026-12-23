@@ -21,7 +21,7 @@ export function AboutUsSection() {
                 Fashion × Web × Branding
               </span>
               <span className="mt-2 block text-lg font-bold tracking-[0.04em] md:text-xl">
-                <span className="inline-block">ファッションからWebまで、</span>
+                <span className="inline-block">服づくりから運用まで、</span>
                 <span className="inline-block">ブランドをひと続きに。</span>
               </span>
             </p>
@@ -29,7 +29,7 @@ export function AboutUsSection() {
           <p className="typography-body-lg m-rise order-3 mt-10 lg:max-w-[640px] lg:pr-8">
             自社でアパレルブランドを運営する私たちが、あなたのブランドの“らしさ”を引き出し、共感されるかたちで発信するお手伝いをいたします。
             <span className="block h-4 sm:hidden" />
-            ロゴやWEBサイト、SNS運用までを一貫してサポート。想いを軸に、必要なツールと導線をワンストップで設計・制作することで、ブランドの世界観を叶えます。
+            服・ユニフォームの企画・生産（OEM）から、ロゴ、WEBサイト、SNS、公開後の運用までを一貫してサポート。想いを軸に、必要なツールと導線をワンストップで設計・制作することで、ブランドの世界観を叶えます。
           </p>
         </div>
       </div>

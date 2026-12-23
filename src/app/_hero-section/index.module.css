@@ -242,6 +242,54 @@
   }
 }
 
+/* 2枚の写真の切り替え（14秒で1往復）。もやっとぼけて入れ替わり、また戻る */
+.first {
+  animation: hazeOut 14s ease-in-out infinite;
+}
+
+.second {
+  opacity: 0;
+  animation: hazeIn 14s ease-in-out infinite;
+}
+
+@keyframes hazeOut {
+  0%,
+  40%,
+  100% {
+    filter: blur(0);
+    transform: scale(1);
+  }
+  50%,
+  90% {
+    filter: blur(28px);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes hazeIn {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+    filter: blur(28px);
+    transform: scale(1.08);
+  }
+  50%,
+  90% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+/* 動きを減らす設定では、1枚目だけを見せる */
+@media (prefers-reduced-motion: reduce) {
+  .first,
+  .second {
+    animation: none;
+  }
+}
+
 /* スクロールすると、MVはその場にとどまって少し暗くなり、次のセクションが上に重なってくる。
    縮めない（ヘッダーや左右の端から離れて見えないように）。対応ブラウザのみ。 */
 @supports (animation-timeline: scroll()) {

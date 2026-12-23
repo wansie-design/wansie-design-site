@@ -40,6 +40,9 @@ export function ContactBanner({
             <p className="border-b border-b-white/25 py-4 tabular-nums">
               費用：50万〜 / 1ヶ月〜6ヶ月
             </p>
+            <p className="border-b border-b-white/25 py-4">
+              公開後の更新・運用もご相談ください
+            </p>
           </div>
           <MagneticButton
             href="/contact"

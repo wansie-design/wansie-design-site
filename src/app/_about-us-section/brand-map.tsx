@@ -4,28 +4,17 @@ import { useEffect, useRef } from "react";
 
 import styles from "./brand-map.module.css";
 
-// ワンストップ支援の図：1本の線が輪になって、ブランド設計から運用までの5つの工程をつなぐ。
+// ワンストップ支援の図：1本の線が輪になって、ブランド設計から運用までの6つの工程をつなぐ。
 const CENTER = { x: 300, y: 232 } as const;
 const R = 162;
 
 const STEPS = [
-  {
-    en: "BRANDING",
-    ja: "ブランド設計",
-    angle: -90,
-  },
-  {
-    en: "DESIGN",
-    ja: "デザイン",
-    angle: -18,
-  },
-  { en: "PHOTO", ja: "撮影", angle: 54 },
-  {
-    en: "WEB / EC",
-    ja: "サイト構築",
-    angle: 126,
-  },
-  { en: "SNS", ja: "運用・発信", angle: 198 },
+  { en: "FASHION", ja: "服づくり・OEM", angle: -90 },
+  { en: "BRANDING", ja: "ブランド設計", angle: -30 },
+  { en: "CREATIVE", ja: "ロゴ・撮影", angle: 30 },
+  { en: "WEB / EC", ja: "サイト構築", angle: 90 },
+  { en: "SNS", ja: "発信", angle: 150 },
+  { en: "OPERATION", ja: "更新・運用", angle: 210 },
 ] as const;
 
 const pointAt = (angle: number) => ({
@@ -76,7 +65,7 @@ export function BrandMap({ className }: { className?: string }) {
     <svg
       ref={svgRef}
       aria-hidden="true"
-      viewBox="0 0 600 460"
+      viewBox="0 0 600 464"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`${styles.map}${className ? ` ${className}` : ""}`}
@@ -109,10 +98,11 @@ export function BrandMap({ className }: { className?: string }) {
       {STEPS.map((step) => {
         const { x, y } = pointAt(step.angle);
         const top = step.angle === -90;
+        const bottom = step.angle === 90;
         const right = x > CENTER.x;
-        const textX = top ? x : right ? x + 16 : x - 16;
-        const textY = top ? y - 34 : y - 2;
-        const anchor = top ? "middle" : right ? "start" : "end";
+        const textX = top || bottom ? x : right ? x + 16 : x - 16;
+        const textY = top ? y - 34 : bottom ? y + 32 : y - 2;
+        const anchor = top || bottom ? "middle" : right ? "start" : "end";
         return (
           <g key={step.en} className={styles.node} data-node="">
             <circle

@@ -40,15 +40,15 @@
       inset: 0;
     }
 
-    /* 四角が広がりはじめるのと同時に、中央の線から順に伸びて濃くなる（四角の動きは contain 0%〜14%） */
+    /* 四角が広がりはじめるのと同時に、中央の線から順に伸びて濃くなる（四角の動きは contain 25%〜36%） */
     .column,
     .row {
       animation-duration: auto;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: --gallery;
-      animation-range: contain calc(var(--o) * 0.6%) contain
-        calc(5% + var(--o) * 1%);
+      animation-range: contain calc(25% + var(--o) * 0.6%) contain
+        calc(30% + var(--o) * 1%);
     }
 
     .column {

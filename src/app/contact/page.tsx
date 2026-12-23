@@ -39,7 +39,7 @@ export default function Page() {
               Wansie Uniform
             </TextLink>
             や、
-            <TextLink externalIcon target="_blank" href="https://mid-group.co/">
+            <TextLink externalIcon target="_blank" href="https://mid-group.jp/">
               株式会社mid
             </TextLink>
             へのお問い合わせは、お手数ですが各サイトよりお願いいたします。

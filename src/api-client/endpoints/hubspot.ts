@@ -25,10 +25,9 @@ export async function submitForm(
       }),
     });
 
-    const json = response.json();
-
-    if ("status" in json && json.status === "error") {
-      handleError(json);
+    // HubSpot が受け付けなかったときは、4xx・5xx で返る。成功と表示しない
+    if (!response.ok) {
+      handleError(await response.text());
       return { ok: false };
     }
 

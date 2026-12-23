@@ -49,7 +49,26 @@ const infoRows = (item: WorksGalleryItem) =>
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
 // 最初の小さな四角が広がる区間（スクロール全体に対する割合。CSS の animation-range と揃える）
-const EXPAND_END = 0.14;
+const EXPAND_END = 0.36;
+// 広がる前に左から並ぶ四角。服づくりから運用まで、ひと続きであることを見せる。
+// 画像は WANSIE・WANSIE UNIFORM のサイトから（Web はサイトの画面、Operation は WANSIE DESIGN の実績2件）
+const TRAIN = [
+  { label: "Fashion", ja: "服づくり・OEM", src: "/images/tiles/fashion.jpg" },
+  {
+    label: "Branding",
+    ja: "ブランド設計",
+    src: "/images/tiles/branding-team.jpg",
+  },
+  { label: "Creative", ja: "ロゴ・撮影", src: "/images/tiles/creative.jpg" },
+  { label: "Web", ja: "サイト構築", src: "/images/tiles/web.jpg" },
+  { label: "SNS", ja: "発信", src: "/images/tiles/sns.jpg" },
+  {
+    label: "Operation",
+    ja: "更新・運用",
+    src: "/images/tiles/operation-works.jpg",
+  },
+] as const;
+
 // 広がったあと・最後に、少し止まる
 const HOLD = 0.06;
 // 抜けるとき、画面が小さくなる量（1 → 1 - SHRINK）と、角の丸み(px)
@@ -175,6 +194,36 @@ export function WorksGallery({ items }: { items: WorksGalleryItem[] }) {
       style={{ "--n": items.length } as CSSProperties}
     >
       <GridDraw />
+      {/* 左から一列に並ぶ → 中央にまとまる → 6枚が重なって少し大きくなる → 少し遅れてロゴの四角がおおいかぶさって広がる */}
+      <div aria-hidden className={styles.trainLayer}>
+        <p className={styles.caption}>服づくりから運用まで、ひと続き。</p>
+        <span className={styles.thread} />
+        <ul className={styles.train}>
+          {TRAIN.map(({ label, ja, src }, i) => (
+            <li
+              key={label}
+              className={styles.tile}
+              style={{ "--i": i } as CSSProperties}
+            >
+              <div className={styles.photo}>
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 48rem) 14vw, 30vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className={styles.tileLabel}>
+                <b>
+                  {pad(i + 1)} {label}
+                </b>
+                <span>{ja}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div ref={stageRef} className={styles.stage}>
         {/* 最初に、中央の四角の中にいるロゴ。四角が広がるあいだに消える */}
         <div aria-hidden className={styles.logo}>

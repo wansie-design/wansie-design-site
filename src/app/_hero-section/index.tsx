@@ -23,23 +23,37 @@ export function HeroSection() {
         {/* 背景写真 */}
         <div aria-hidden className="absolute inset-0">
           {/* next/image：表示サイズに合わせた軽い画像（AVIF/WebP）を配信し、最初に先読みする */}
+          {/* 2枚の写真を、もやっとぼかしながら交互に見せる。下が1枚目、上に2枚目が重なる */}
           <div className={join("absolute inset-0", styles.drift)}>
-            <Image
-              src="/images/main-visual-new.jpg"
-              alt=""
-              fill
-              priority
-              fetchPriority="high"
-              quality={70}
-              sizes="100vw"
-              className={join(
-                "object-cover object-[50%_0%] sm:object-[50%_24%]",
-                styles.bgMotion,
-              )}
-            />
+            <div className={join("absolute inset-0", styles.first)}>
+              <Image
+                src="/images/main-visual-look.jpg"
+                alt=""
+                fill
+                priority
+                fetchPriority="high"
+                quality={70}
+                sizes="100vw"
+                className={join(
+                  // 横長の画面では、人物の顔から膝が入る位置で切り抜く
+                  "object-cover object-[50%_50%] sm:object-[50%_36%]",
+                  styles.bgMotion,
+                )}
+              />
+            </div>
+            <div className={join("absolute inset-0", styles.second)}>
+              <Image
+                src="/images/main-visual-new.jpg"
+                alt=""
+                fill
+                quality={70}
+                sizes="100vw"
+                className="object-cover object-[50%_0%] sm:object-[50%_24%]"
+              />
+            </div>
           </div>
           {/* 文字が読みやすいよう、下だけ少し暗くする */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
           {/* 最初は白い画面。写真が、白からじわっと色づいていく */}
           <div className={styles.veil} />
         </div>
@@ -93,7 +107,7 @@ export function HeroSection() {
                   href="/contact"
                   className="flex h-13 items-center justify-center border border-white bg-white px-2 text-[0.8125rem] font-bold tracking-[0.08em] text-[#111] sm:h-auto sm:bg-transparent sm:px-3.5 sm:py-2 sm:text-xs sm:tracking-[0.12em] sm:text-white sm:transition-colors sm:duration-300 sm:hover:bg-white sm:hover:text-[#111] sm:focus-visible:bg-white sm:focus-visible:text-[#111]"
                 >
-                  制作を相談する →
+                  制作・運用を相談 →
                 </Link>
                 <Link
                   href="/works"

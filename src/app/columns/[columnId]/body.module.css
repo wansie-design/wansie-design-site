@@ -1,3 +1,78 @@
+/* 本文の1列 */
+.column {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* 小見出し：その区切りを読んでいる間、ヘッダーの下に細い帯で残る。次の小見出しが押し上げて入れ替わる */
+.bar {
+  position: sticky;
+  top: var(--height-header);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding-block: 0.875rem;
+  background: #fff;
+  border-bottom: 1px solid rgb(17 17 17 / 0.15);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: auto-phrase;
+}
+
+.number {
+  display: grid;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  background: #111;
+  color: #fff;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 48rem) {
+  .bar {
+    font-size: 1.375rem;
+  }
+}
+
+/* 区切りの中の読み進み具合（対応していないブラウザでは、線を出さない） */
+@supports (animation-timeline: view()) {
+  .section {
+    view-timeline: --section block;
+  }
+
+  .bar::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: #111;
+    transform-origin: left;
+    animation: readProgress linear both;
+    animation-timeline: --section;
+    animation-range: exit-crossing 0% exit-crossing 100%;
+  }
+}
+
+@keyframes readProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* microCMS のリッチエディタで書いた本文の見た目 */
 .body {
   line-height: 2;
@@ -7,15 +82,6 @@
 
 .body > * + * {
   margin-top: 1.5rem;
-}
-
-.body h2 {
-  margin-top: 3.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid currentColor;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.5;
 }
 
 .body h3 {
@@ -37,6 +103,14 @@
 
 .body a {
   text-decoration: underline;
+}
+
+.body > *:first-child {
+  margin-top: 0;
+}
+
+.body figure {
+  margin-block: 2.5rem;
 }
 
 .body img {

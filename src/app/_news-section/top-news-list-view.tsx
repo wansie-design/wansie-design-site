@@ -16,15 +16,6 @@ function dateOf(isoString: string) {
   );
 }
 
-// サイト内の記事は同じタブで、外部（note）は新しいタブで開く
-function externalProps(href: string) {
-  return href.startsWith("/")
-    ? {}
-    : { target: "_blank", rel: "noopener noreferrer" };
-}
-
-// ----------------------------------------
-
 export type NewsRSSItem = Exclude<
   Awaited<ReturnType<typeof getNewsRSSItems>>,
   undefined
@@ -104,7 +95,8 @@ export function TopNewsListView({
           >
             <a
               href={link}
-              {...externalProps(link)}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group flex flex-col gap-y-1 py-6 outline-current sm:grid sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-x-6 md:py-8 lg:grid-cols-[12rem_1fr_auto] lg:[@media(hover:hover)]:pr-[calc(min(24vw,22rem)+2.5rem)]"
             >
               <time
@@ -130,7 +122,8 @@ export function TopNewsListView({
         <ViewMore
           as="a"
           href={viewMoreHref}
-          {...externalProps(viewMoreHref)}
+          target="_blank"
+          rel="noopener noreferrer"
           arrow="right"
         />
       </div>

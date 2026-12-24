@@ -1,6 +1,5 @@
 import { unstable_cache } from "next/cache";
 
-import { getColumns } from "@/api-client/endpoints/column";
 import { getNewsRSSItems } from "@/api-client/endpoints/news";
 import { IDS } from "@/shared/id";
 import { NOTE_MAGAZINE_URL } from "@/shared/note";
@@ -21,42 +20,9 @@ const getCachedNews = unstable_cache(
   { revalidate: 3600 },
 );
 
-// コラムに書き直した note の記事（コラムのID → note の記事ID）。
-// そのコラムが公開されている間は、同じ内容の note 側を News に出さない。
-const REWRITTEN_FROM_NOTE: Record<string, string> = {
-  "21f-j0e-8j4i": "n90ff1597b169",
-  xjay9y59k: "nba500a89011c",
-  apb47swfz: "nc4dc92e380e5",
-  cy32jdj0v8: "n6b61ab09f7c3",
-};
-
+// News は note の記事だけを並べる（自社のコラムは、ヘッダーの Column から読む）
 export async function NewsSection() {
-  const [noteItems, columns] = await Promise.all([
-    getCachedNews().catch(() => undefined),
-    getColumns({ limit: 100 }),
-  ]);
-  // 自社のコラムと note の記事を、新しい順に混ぜる（コラムは、このサイト内で読める）
-  const columnItems = (columns?.contents ?? []).map((column) => ({
-    guid: column.id,
-    link: `/columns/${column.id}`,
-    isoDate: column.publishedAt,
-    title: column.title,
-    "media:thumbnail": column.thumbnail?.url,
-  }));
-  const rewritten = (columns?.contents ?? []).flatMap(
-    (column) => REWRITTEN_FROM_NOTE[column.id] ?? [],
-  );
-  const externalItems = noteItems?.filter(
-    (item) => !rewritten.some((id) => item.link?.includes(`/n/${id}`)),
-  );
-  const items =
-    noteItems || columnItems.length > 0
-      ? [...columnItems, ...(externalItems ?? [])].sort(
-          (a, b) =>
-            new Date(b.isoDate ?? 0).getTime() -
-            new Date(a.isoDate ?? 0).getTime(),
-        )
-      : undefined;
+  const items = await getCachedNews().catch(() => undefined);
 
   return (
     <section>
@@ -67,7 +33,7 @@ export async function NewsSection() {
         <TopNewsListView
           newsRSSItems={items}
           limit={4}
-          viewMoreHref={columnItems.length > 0 ? "/columns" : NOTE_MAGAZINE_URL}
+          viewMoreHref={NOTE_MAGAZINE_URL}
           className="mt-10 md:mt-16"
         />
       ) : (

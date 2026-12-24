@@ -93,7 +93,8 @@
   animation: fadeIn 0.5s ease-out 1.5s both;
 }
 
-/* スクロールで、枠線が何重にも重なって、順に内側へ小さくなる。早く始まり、ゆっくりなめらかに動く */
+/* スクロールで、枠線が何重にも重なって、内側へ小さくなる。
+   全部の線を同じタイミング・同じ速さで動かし、縮む量だけを1割ずつ変える（いつでも等間隔に並ぶ） */
 @supports (animation-timeline: scroll()) {
   .frame,
   .echoes i {
@@ -106,8 +107,7 @@
     animation-range: 0 85svh;
   }
 
-  .echoes i:nth-child(1) {
-    --s: 0.8;
+  .echoes i {
     animation:
       fadeIn 0.5s ease-out 1.5s both,
       echo var(--accel) forwards;
@@ -117,48 +117,24 @@
       0svh 85svh;
   }
 
+  .echoes i:nth-child(1) {
+    --s: 0.8;
+  }
+
   .echoes i:nth-child(2) {
     --s: 0.7;
-    animation:
-      fadeIn 0.5s ease-out 1.5s both,
-      echo var(--accel) forwards;
-    animation-timeline: auto, scroll(root);
-    animation-range:
-      normal,
-      5svh 85svh;
   }
 
   .echoes i:nth-child(3) {
     --s: 0.6;
-    animation:
-      fadeIn 0.5s ease-out 1.5s both,
-      echo var(--accel) forwards;
-    animation-timeline: auto, scroll(root);
-    animation-range:
-      normal,
-      10svh 85svh;
   }
 
   .echoes i:nth-child(4) {
     --s: 0.5;
-    animation:
-      fadeIn 0.5s ease-out 1.5s both,
-      echo var(--accel) forwards;
-    animation-timeline: auto, scroll(root);
-    animation-range:
-      normal,
-      15svh 85svh;
   }
 
   .echoes i:nth-child(5) {
     --s: 0.4;
-    animation:
-      fadeIn 0.5s ease-out 1.5s both,
-      echo var(--accel) forwards;
-    animation-timeline: auto, scroll(root);
-    animation-range:
-      normal,
-      20svh 85svh;
   }
 }
 
@@ -189,7 +165,7 @@
 
 @keyframes frameClose {
   to {
-    transform: scale(0.88);
+    transform: scale(0.9);
   }
 }
 

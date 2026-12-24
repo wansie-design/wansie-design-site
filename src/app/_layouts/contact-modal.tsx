@@ -80,7 +80,7 @@ export function ContactModal() {
           >
             <div className="px-6 pt-5 pb-10 md:px-12 md:pt-8 md:pb-14">
               <div className="flex items-start justify-between">
-                <Dialog.Title className="text-4xl leading-none font-medium tracking-[-0.04em] md:text-6xl">
+                <Dialog.Title className="text-[clamp(2.5rem,9vw,4.5rem)] leading-[0.9] font-bold tracking-[-0.05em] uppercase">
                   Contact
                 </Dialog.Title>
                 <Dialog.Close
@@ -93,11 +93,11 @@ export function ContactModal() {
                   />
                 </Dialog.Close>
               </div>
-              <p className="typography-body-md mt-8">
+              <p className="typography-body-md mt-6">
                 Wansie
                 Designへのお問い合わせは、必要事項を入力の上、下記フォームよりお願いいたします。
               </p>
-              <ContactForm className="mt-10" />
+              <ContactForm className="mt-8" />
             </div>
           </Dialog.Content>
         </Dialog.Portal>

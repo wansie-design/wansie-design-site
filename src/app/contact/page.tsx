@@ -45,7 +45,9 @@ export default function Page() {
             へのお問い合わせは、お手数ですが各サイトよりお願いいたします。
           </p>
         </div>
-        <ContactForm className="mt-14 md:mt-16" />
+        <div className="mx-auto mt-14 max-w-4xl md:mt-16">
+          <ContactForm />
+        </div>
         <div className="mt-14 flex justify-center md:mt-28">
           <Back />
         </div>

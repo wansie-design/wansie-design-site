@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { startTransition, useActionState } from "react";
 import { Form as RHFForm, useForm } from "react-hook-form";
 
-import { Button } from "@/shared/design-system/button";
 import { TextLink } from "@/shared/design-system/text-link";
 
 import { type FormState, sendContactAction } from "./action";
@@ -14,6 +13,7 @@ import {
   FieldDescription,
   FieldErrorText,
   FieldLabel,
+  LabelText,
   RadioGroup,
   TextareaField,
   TextField,
@@ -74,19 +74,16 @@ export function ContactForm({ className }: { className?: string }) {
         }}
         noValidate
       >
-        <div className="flex flex-col gap-y-9 md:gap-y-11">
+        <div className="border-foreground/20 flex flex-col border-b">
           <FormField
             control={form.control}
             name="company"
             render={({ field }) => (
-              <FormItem className="w-full">
+              <FormItem className="border-foreground/20 w-full border-t py-6 md:grid md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
                 <FormLabel as={FieldLabel}>
-                  <span className="text-foreground/40 text-xs tabular-nums">
-                    01
-                  </span>
-                  企業・団体名
+                  <LabelText no="01" en="Company" ja="企業・団体名" />
                 </FormLabel>
-                <div className="mt-2">
+                <div className="mt-3 md:col-start-2 md:row-start-1 md:self-end">
                   <FormControl>
                     <TextField
                       type="text"
@@ -95,7 +92,10 @@ export function ContactForm({ className }: { className?: string }) {
                     />
                   </FormControl>
                 </div>
-                <FormMessage as={FieldErrorText} className="mt-2" />
+                <FormMessage
+                  as={FieldErrorText}
+                  className="mt-2 md:col-start-2"
+                />
               </FormItem>
             )}
           />
@@ -103,19 +103,19 @@ export function ContactForm({ className }: { className?: string }) {
             control={form.control}
             name="firstname"
             render={({ field }) => (
-              <FormItem className="w-full">
+              <FormItem className="border-foreground/20 w-full border-t py-6 md:grid md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
                 <FormLabel as={FieldLabel}>
-                  <span className="text-foreground/40 text-xs tabular-nums">
-                    02
-                  </span>
-                  氏名
+                  <LabelText no="02" en="Name" ja="氏名" />
                 </FormLabel>
-                <div className="mt-2">
+                <div className="mt-3 md:col-start-2 md:row-start-1 md:self-end">
                   <FormControl>
                     <TextField type="text" placeholder="田中 太郎" {...field} />
                   </FormControl>
                 </div>
-                <FormMessage as={FieldErrorText} className="mt-2" />
+                <FormMessage
+                  as={FieldErrorText}
+                  className="mt-2 md:col-start-2"
+                />
               </FormItem>
             )}
           />
@@ -123,14 +123,11 @@ export function ContactForm({ className }: { className?: string }) {
             control={form.control}
             name="email"
             render={({ field }) => (
-              <FormItem className="w-full">
+              <FormItem className="border-foreground/20 w-full border-t py-6 md:grid md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
                 <FormLabel as={FieldLabel}>
-                  <span className="text-foreground/40 text-xs tabular-nums">
-                    03
-                  </span>
-                  メールアドレス
+                  <LabelText no="03" en="Email" ja="メールアドレス" />
                 </FormLabel>
-                <div className="mt-2">
+                <div className="mt-3 md:col-start-2 md:row-start-1 md:self-end">
                   <FormControl>
                     <TextField
                       type="email"
@@ -139,7 +136,10 @@ export function ContactForm({ className }: { className?: string }) {
                     />
                   </FormControl>
                 </div>
-                <FormMessage as={FieldErrorText} className="mt-2" />
+                <FormMessage
+                  as={FieldErrorText}
+                  className="mt-2 md:col-start-2"
+                />
               </FormItem>
             )}
           />
@@ -147,14 +147,11 @@ export function ContactForm({ className }: { className?: string }) {
             control={form.control}
             name="phone"
             render={({ field }) => (
-              <FormItem className="w-full">
+              <FormItem className="border-foreground/20 w-full border-t py-6 md:grid md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
                 <FormLabel as={FieldLabel}>
-                  <span className="text-foreground/40 text-xs tabular-nums">
-                    04
-                  </span>
-                  電話番号
+                  <LabelText no="04" en="Phone" ja="電話番号" />
                 </FormLabel>
-                <div className="mt-2">
+                <div className="mt-3 md:col-start-2 md:row-start-1 md:self-end">
                   <FormControl hasDescription>
                     <TextField
                       type="tel"
@@ -163,10 +160,16 @@ export function ContactForm({ className }: { className?: string }) {
                     />
                   </FormControl>
                 </div>
-                <FormDescription as={FieldDescription} className="mt-2">
+                <FormDescription
+                  as={FieldDescription}
+                  className="mt-2 md:col-start-2"
+                >
                   ハイフンあり
                 </FormDescription>
-                <FormMessage as={FieldErrorText} className="mt-2" />
+                <FormMessage
+                  as={FieldErrorText}
+                  className="mt-2 md:col-start-2"
+                />
               </FormItem>
             )}
           />
@@ -174,23 +177,23 @@ export function ContactForm({ className }: { className?: string }) {
             control={form.control}
             name="requirements"
             render={({ field }) => (
-              <FormItem className="w-full">
+              <FormItem className="border-foreground/20 w-full border-t py-6 md:grid md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
                 <FormLabel as={FieldLabel}>
-                  <span className="text-foreground/40 text-xs tabular-nums">
-                    05
-                  </span>
-                  ご要件
+                  <LabelText no="05" en="Subject" ja="ご要件" />
                 </FormLabel>
-                <div className="mt-2">
+                <div className="mt-3 md:col-start-2 md:row-start-1 md:self-end">
                   <FormControl>
                     <RadioGroup
-                      className="flex flex-wrap gap-2"
+                      className="grid grid-cols-1 pt-px pl-px sm:grid-cols-2"
                       options={REQUIREMENTS_OPTIONS}
                       {...field}
                     />
                   </FormControl>
                 </div>
-                <FormMessage as={FieldErrorText} className="mt-2" />
+                <FormMessage
+                  as={FieldErrorText}
+                  className="mt-2 md:col-start-2"
+                />
               </FormItem>
             )}
           />
@@ -198,28 +201,31 @@ export function ContactForm({ className }: { className?: string }) {
             control={form.control}
             name="message"
             render={({ field }) => (
-              <FormItem className="w-full">
+              <FormItem className="border-foreground/20 w-full border-t py-6 md:grid md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8">
                 <FormLabel as={FieldLabel}>
-                  <span className="text-foreground/40 text-xs tabular-nums">
-                    06
-                  </span>
-                  お問い合わせ内容
+                  <LabelText no="06" en="Message" ja="お問い合わせ内容" />
                 </FormLabel>
-                <div className="mt-2">
+                <div className="mt-3 md:col-start-2 md:row-start-1 md:self-end">
                   <FormControl hasDescription>
                     <TextareaField placeholder="" rows={6} {...field} />
                   </FormControl>
                 </div>
-                <FormDescription as={FieldDescription} className="mt-2">
+                <FormDescription
+                  as={FieldDescription}
+                  className="mt-2 md:col-start-2"
+                >
                   案件の場合は、概要やスケジュール、対象サービスのURLなどご記入ください。
                 </FormDescription>
-                <FormMessage as={FieldErrorText} className="mt-2" />
+                <FormMessage
+                  as={FieldErrorText}
+                  className="mt-2 md:col-start-2"
+                />
               </FormItem>
             )}
           />
         </div>
 
-        <p className="typography-body-md mt-10 md:mt-12">
+        <p className="typography-body-md text-foreground/70 mt-8">
           <TextLink href="https://mid-group.jp/news/handling" target="_blank">
             個人情報の取扱い
           </TextLink>
@@ -233,10 +239,24 @@ export function ContactForm({ className }: { className?: string }) {
         )}
 
         <div className="mt-8 md:mt-10">
-          <Button type="submit" className="w-full gap-x-3" disabled={isPending}>
-            送信する
-            <span aria-hidden>→</span>
-          </Button>
+          <button
+            type="submit"
+            disabled={isPending}
+            className="group border-foreground bg-foreground hover:text-foreground flex w-full cursor-pointer items-center justify-between border px-6 py-5 text-white transition-colors duration-300 hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-default disabled:opacity-40 md:px-8"
+          >
+            <span className="text-2xl leading-none font-bold tracking-[-0.02em] uppercase md:text-3xl">
+              Send
+            </span>
+            <span className="flex items-center gap-x-4 text-sm font-bold tracking-[0.12em]">
+              送信する
+              <span
+                aria-hidden
+                className="text-2xl transition-transform duration-300 group-hover:translate-x-1.5"
+              >
+                →
+              </span>
+            </span>
+          </button>
         </div>
       </RHFForm>
     </Form>

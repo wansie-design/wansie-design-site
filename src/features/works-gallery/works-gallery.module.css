@@ -1,13 +1,6 @@
 /* 既定（動きを減らす設定／スクロール連動なし）：固定せず、横にスワイプして見る並び */
 .gallery {
   position: relative;
-  /* 流れてくる四角で、横スクロールが出ないようにする */
-  overflow-x: clip;
-}
-
-/* 流れる四角は、スクロール連動に対応しているときだけ出す */
-.trainLayer {
-  display: none;
 }
 
 .stage {
@@ -93,19 +86,8 @@
 /* 動きを減らさない設定：ページ上で長く固定し、スクロールで実績が横に進む */
 @media (prefers-reduced-motion: no-preference) {
   .gallery {
-    min-height: calc(230svh + var(--n) * 55svh);
-    --sq: max(clamp(9rem, 24vw, 18rem), calc(var(--t) * 1.35));
-    /* 並ぶ四角の1辺と間隔。狭い画面は3列×2段、広い画面は6列 */
-    --t: min(27vw, 15svh, 11rem);
-    /* 写真は縦長（4:5）。元の写真が切れにくい形にする */
-    --ph: calc(var(--t) * 1.25);
-    --g: 0.75rem;
-    --label: 3.5rem;
-
-    @media (min-width: 64rem) {
-      --t: min(13vw, 13rem, 22svh);
-      --g: 1.25rem;
-    }
+    min-height: calc(100lvh + var(--n) * 55svh);
+    --sq: clamp(9rem, 24vw, 18rem);
   }
 
   .stage {
@@ -127,152 +109,26 @@
       view-timeline: --gallery block;
     }
 
-    /* ロゴの四角：列のあとから中央に来て、そのあと広がる */
     .stage {
-      animation:
-        galleryExpand cubic-bezier(0.65, 0, 0.35, 1) both,
-        galleryArrive cubic-bezier(0.3, 0, 0.3, 1) both;
-      animation-timeline: --gallery, --gallery;
-      animation-range:
-        contain 28% contain 36%,
-        contain 19% contain 26%;
-    }
-
-    /* 並ぶ四角は、黒い面より下に置く（ロゴの四角と、広がる面が上からかぶさる） */
-    .trainLayer {
-      /* 狭い画面は3列×2段、広い画面は6列 */
-      display: block;
-      position: sticky;
-      top: 0;
-      z-index: 0;
-      height: 100lvh;
-      margin-bottom: -100lvh;
-      overflow: hidden;
-      pointer-events: none;
-      animation: trainOut linear both;
+      animation: galleryExpand cubic-bezier(0.65, 0, 0.35, 1) both;
       animation-timeline: --gallery;
-      animation-range: contain 34% contain 36%;
-    }
-
-    .train {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-    }
-
-    .tile {
-      --col: calc(mod(var(--i), 3) - 1);
-      --row: calc(round(down, var(--i) / 3) - 0.5);
-      --x: calc(var(--col) * (var(--t) + var(--g)));
-      --y: calc(var(--row) * (var(--ph) + var(--label)));
-      position: absolute;
-      /* 重なるときの拡大は、写真の中心を基準にする */
-      transform-origin: 50% calc(var(--ph) / 2);
-      top: calc(var(--y) - var(--ph) / 2 - var(--label) / 4);
-      left: calc(var(--x) - var(--t) / 2);
-      width: var(--t);
-      /* 右端のものから順に、左から入ってくる → まとまって中央へ */
-      animation:
-        tileIn cubic-bezier(0.2, 0.7, 0.2, 1) both,
-        tileGather cubic-bezier(0.7, 0, 0.3, 1) both;
-      animation-timeline: --gallery, --gallery;
-      animation-range:
-        entry calc(62% + (5 - var(--i)) * 4%) contain
-          calc(1% + (5 - var(--i)) * 1%),
-        contain 14% contain 21%;
-    }
-
-    .photo {
-      position: relative;
-      height: var(--ph);
-      overflow: hidden;
-      background: #111;
-    }
-
-    .tileLabel {
-      margin-top: 0.5rem;
-      line-height: 1.4;
-      animation: fadeAway linear both;
-      animation-timeline: --gallery;
-      animation-range: contain 13% contain 16%;
-    }
-
-    .tileLabel b {
-      display: block;
-      font-size: 0.6875rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tileLabel span {
-      display: block;
-      font-size: 0.6875rem;
-    }
-
-    .caption {
-      position: absolute;
-      right: 1rem;
-      bottom: calc(50% + var(--ph) + var(--label) + 1rem);
-      left: 1rem;
-      font-size: clamp(1.125rem, 3vw, 2rem);
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-align: center;
-      animation:
-        captionIn linear both,
-        fadeAway linear both;
-      animation-timeline: --gallery, --gallery;
-      animation-range:
-        contain 3% contain 8%,
-        contain 13% contain 17%;
-    }
-
-    /* 6つをつなぐ線（6列のときだけ） */
-    .thread {
-      display: none;
-    }
-
-    @media (min-width: 64rem) {
-      .tile {
-        --col: calc(var(--i) - 2.5);
-        --row: 0;
-      }
-
-      .caption {
-        bottom: calc(50% + var(--ph) / 2 + var(--label) + 2.5rem);
-      }
-
-      .thread {
-        display: block;
-        position: absolute;
-        top: calc(50% - var(--ph) / 2 - var(--label) / 4 - 1.25rem);
-        left: calc(50% - (var(--t) * 6 + var(--g) * 5) / 2);
-        width: calc(var(--t) * 6 + var(--g) * 5);
-        height: 1px;
-        background: #111;
-        transform-origin: left;
-        animation:
-          threadDraw linear both,
-          fadeAway linear both;
-        animation-timeline: --gallery, --gallery;
-        animation-range:
-          contain 2% contain 10%,
-          contain 13% contain 16%;
-      }
+      animation-range: contain 0% contain 14%;
     }
 
     .content {
       animation: galleryContent cubic-bezier(0.65, 0, 0.35, 1) both;
       animation-timeline: --gallery;
-      animation-range: contain 25% contain 36%;
+      animation-range: contain 0% contain 14%;
     }
 
     .logo {
       display: flex;
+      /* iPhoneで描き漏れないように、ロゴは独立した層にしておく */
+      will-change: transform, opacity;
+      backface-visibility: hidden;
       animation: galleryLogo linear both;
       animation-timeline: --gallery;
-      animation-range: contain 25% contain 33%;
+      animation-range: contain 0% contain 10%;
     }
   }
 
@@ -387,60 +243,6 @@
 @media (max-width: 39.99rem) and (max-height: 40rem) {
   .extra {
     display: none;
-  }
-}
-
-/* ロゴの四角は、6枚が合わさったあとに、少し遅れて左から来る */
-@keyframes galleryArrive {
-  from {
-    translate: calc(-50vw - var(--sq)) 0;
-  }
-  to {
-    translate: 0 0;
-  }
-}
-
-@keyframes tileIn {
-  from {
-    transform: translateX(-120vw);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@keyframes tileGather {
-  to {
-    /* 中央で1枚に重なる */
-    translate: calc(var(--x) * -1) calc(var(--y) * -1 + var(--label) / 4);
-    /* 合わさるときに、ほんの少しだけ大きくなる */
-    scale: 1.08;
-  }
-}
-
-@keyframes captionIn {
-  from {
-    opacity: 0;
-    translate: 0 1rem;
-  }
-}
-
-@keyframes threadDraw {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes fadeAway {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes trainOut {
-  to {
-    opacity: 0;
-    visibility: hidden;
   }
 }
 

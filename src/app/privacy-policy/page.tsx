@@ -5,6 +5,7 @@ import { ContactBanner } from "@/features/contact-banner";
 import { Container } from "@/shared/design-system/container";
 import { cn } from "@/shared/design-system/lib/cn";
 import { PagePrimaryHeading } from "@/shared/design-system/page-primary-heading";
+import { TextLink } from "@/shared/design-system/text-link";
 import { DESCRIPTIONS, OGP_IMAGE_PATH } from "@/shared/metadata/constant";
 
 export const metadata: Metadata = {
@@ -87,6 +88,30 @@ export default function Page() {
           </Paragraph>
           <Paragraph>
             SSL(SecureSocketLayer)とはデータを暗号化して通信するセキュリティ機能です。SSLで暗号化することによって個人情報をハッカーやクラッカーから守り、安全に情報を送信することができます。
+          </Paragraph>
+          <Heading3>6. アクセス解析について</Heading3>
+          <Paragraph>
+            当社のウェブサイトでは、サイトの利用状況を把握し改善するために、Google
+            LLCが提供するアクセス解析ツール「Googleアナリティクス」を利用しています。GoogleアナリティクスはCookieを使用して、閲覧したページや参照元などの情報を収集します。この情報に、氏名やメールアドレスなど個人を直接特定する情報は含まれません。
+          </Paragraph>
+          <Paragraph>
+            収集を希望されない場合は、ブラウザの設定でCookieを無効にするか、Googleが提供する
+            <TextLink
+              href="https://tools.google.com/dlpage/gaoptout?hl=ja"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              オプトアウトアドオン
+            </TextLink>
+            をご利用ください。データの取り扱いについては
+            <TextLink
+              href="https://policies.google.com/technologies/partner-sites?hl=ja"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用
+            </TextLink>
+            をご覧ください。
           </Paragraph>
         </div>
         <ContactBanner className="mx-auto mt-10 md:mt-20" />

@@ -3,6 +3,7 @@ import "../shared/design-system/styles/globals.css";
 import type { Metadata } from "next";
 import { DM_Serif_Text, Noto_Sans_JP } from "next/font/google";
 
+import { GoogleAnalytics } from "@/shared/analytics/google-analytics";
 import { join } from "@/shared/design-system/lib/cn";
 import {
   DESCRIPTIONS,
@@ -67,6 +68,7 @@ export default function RootLayout({
         <FooterReveal>
           <Footer />
         </FooterReveal>
+        <GoogleAnalytics />
       </body>
     </html>
   );

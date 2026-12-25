@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { startTransition, useActionState } from "react";
 import { Form as RHFForm, useForm } from "react-hook-form";
 
+import { sendLeadEvent } from "@/shared/analytics/send-lead-event";
 import { TextLink } from "@/shared/design-system/text-link";
 
 import { type FormState, sendContactAction } from "./action";
@@ -55,6 +56,7 @@ export function ContactForm({ className }: { className?: string }) {
       const state = await sendContactAction(_, formData);
 
       if (state === "success") {
+        sendLeadEvent();
         router.push("/contact/thank-you");
       }
 

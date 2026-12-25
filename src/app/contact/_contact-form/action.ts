@@ -17,6 +17,7 @@ export async function sendContactAction(
     phone: formData.get("phone"),
     requirements: formData.get("requirements"),
     message: formData.get("message"),
+    consent: formData.get("consent"),
   } as const satisfies Record<
     keyof ContactFormValues,
     ReturnType<typeof formData.get>

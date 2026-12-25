@@ -48,6 +48,7 @@ export function ContactForm({ className }: { className?: string }) {
       phone: "",
       requirements: undefined,
       message: "",
+      consent: "",
     },
   });
 
@@ -227,12 +228,43 @@ export function ContactForm({ className }: { className?: string }) {
           />
         </div>
 
-        <p className="typography-body-md text-foreground/70 mt-8">
-          <TextLink href="https://mid-group.jp/news/handling" target="_blank">
-            個人情報の取扱い
-          </TextLink>
-          に同意する。
-        </p>
+        <FormField
+          control={form.control}
+          name="consent"
+          render={({ field }) => (
+            <FormItem className="mt-8">
+              <div className="flex items-center gap-x-3">
+                <FormControl>
+                  <input
+                    type="checkbox"
+                    className="accent-foreground size-5 shrink-0 cursor-pointer"
+                    name={field.name}
+                    ref={field.ref}
+                    onBlur={field.onBlur}
+                    checked={field.value === "agreed"}
+                    onChange={(event) =>
+                      field.onChange(event.target.checked ? "agreed" : "")
+                    }
+                  />
+                </FormControl>
+                <FormLabel
+                  as={FieldLabel}
+                  className="typography-body-md cursor-pointer"
+                >
+                  <TextLink
+                    href="https://mid-group.jp/news/handling"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    個人情報の取扱い
+                  </TextLink>
+                  に同意する
+                </FormLabel>
+              </div>
+              <FormMessage as={FieldErrorText} className="mt-2" />
+            </FormItem>
+          )}
+        />
 
         {state === "error" && (
           <div className="mt-8">

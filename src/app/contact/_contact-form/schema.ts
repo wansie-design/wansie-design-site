@@ -87,6 +87,12 @@ export const contactFormSchema = z.object({
     .trim()
     .min(1, { error: "お問い合わせ内容を入力してください。" })
     .max(1000, { error: "お問い合わせ内容は最大1000文字で入力してください。" }),
+  /**
+   * 個人情報の取扱いへの同意（チェックを入れると "agreed"。HubSpotには送らない）
+   */
+  consent: z.string().refine((value) => value === "agreed", {
+    error: "個人情報の取扱いに同意のうえ、チェックを入れてください。",
+  }),
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;
